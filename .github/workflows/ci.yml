@@ -50,7 +50,7 @@ jobs:
         run: node scripts/engine-check.mjs "$RUNNER_TEMP/essai"
       - name: Journaux de l'engine en cas d'échec
         if: failure()
-        run: cd "$RUNNER_TEMP/essai" && poad logs --since 30m | tail -200 || true
+        run: cd "$RUNNER_TEMP/essai" && poad logs since=30m | tail -200 || true
 
   publish:
     needs: [validate, engine]
