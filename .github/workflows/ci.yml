@@ -41,8 +41,10 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/essai" && cd "$RUNNER_TEMP/essai"
           poad init < /dev/null
-          printf '\n[valkey]\nautostart = true\n' >> poad/config.toml
           poad start < /dev/null
+          # Valkey (file des flows) puis redémarrage : le service flows ne démarre qu'avec Valkey
+          poad run valkey < /dev/null
+          poad stop < /dev/null && poad start < /dev/null
           grep '^engine' poad/config.toml
       - name: SQL (pgTAP) et flows sur l'engine réel
         run: node scripts/engine-check.mjs "$RUNNER_TEMP/essai"

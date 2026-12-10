@@ -61,7 +61,13 @@ rmSync(tests, { recursive: true, force: true });
 // --- Flows
 for (const id of ids('flows')) {
   const definition = JSON.parse(readFileSync(join(repo, 'flows', id, 'flow.json'), 'utf8'));
-  const res = await fetch(`${base}/flows/v1/flows/${id}/check`, { method: 'POST', headers: { apikey: service, authorization: `Bearer ${service}`, 'content-type': 'application/json' }, body: JSON.stringify({ definition }) });
+  // Le service flows démarre après Valkey : 502 tant qu'il n'écoute pas, on attend jusqu'à 90 s
+  let res;
+  for (let i = 0; i < 45; i++) {
+    res = await fetch(`${base}/flows/v1/flows/${id}/check`, { method: 'POST', headers: { apikey: service, authorization: `Bearer ${service}`, 'content-type': 'application/json' }, body: JSON.stringify({ definition }) });
+    if (res.status !== 502 && res.status !== 503) break;
+    await new Promise((r) => setTimeout(r, 2000));
+  }
   const body = await res.json().catch(() => ({}));
   const problems = body.problems ?? [];
   const ok = res.ok && (!problems || problems.length === 0);
