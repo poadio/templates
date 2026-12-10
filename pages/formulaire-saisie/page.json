@@ -1,0 +1,387 @@
+{
+  "page": {
+    "title": {
+      "fr": "Demande de congés",
+      "en": "Leave request"
+    },
+    "path": {
+      "fr": "/demande-conges",
+      "en": "/leave-request"
+    }
+  },
+  "rebind": [
+    {
+      "store": "demande",
+      "main": true,
+      "hint": {
+        "fr": "Une fiche à enregistrer (une table de demandes) ; Envoyer appelle save.",
+        "en": "A record to save (a requests table); Send calls save."
+      }
+    }
+  ],
+  "fragment": {
+    "items": [
+      {
+        "id": "titre",
+        "name": "titre",
+        "type": "heading",
+        "x": 4,
+        "y": 0,
+        "w": 16,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Demande de congés",
+            "en": "Leave request"
+          },
+          "level": "h1"
+        }
+      },
+      {
+        "id": "intro",
+        "name": "intro",
+        "type": "text",
+        "x": 4,
+        "y": 1,
+        "w": 16,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Remplissez la demande : votre responsable la reçoit aussitôt.",
+            "en": "Fill in the request: your manager receives it right away."
+          },
+          "tone": "muted"
+        }
+      },
+      {
+        "id": "nom",
+        "name": "nom",
+        "type": "field",
+        "x": 4,
+        "y": 2,
+        "w": 8,
+        "h": 2,
+        "props": {
+          "label": {
+            "fr": "Nom et prénom",
+            "en": "Full name"
+          },
+          "required": true
+        },
+        "data": {
+          "store": "demande",
+          "field": "nom"
+        }
+      },
+      {
+        "id": "email",
+        "name": "email",
+        "type": "field",
+        "x": 12,
+        "y": 2,
+        "w": 8,
+        "h": 2,
+        "props": {
+          "label": {
+            "fr": "E-mail",
+            "en": "Email"
+          },
+          "inputType": "email",
+          "required": true
+        },
+        "data": {
+          "store": "demande",
+          "field": "email"
+        }
+      },
+      {
+        "id": "type",
+        "name": "type",
+        "type": "select",
+        "x": 4,
+        "y": 4,
+        "w": 8,
+        "h": 2,
+        "props": {
+          "label": {
+            "fr": "Type de congé",
+            "en": "Leave type"
+          },
+          "options": {
+            "fr": [
+              "Congés payés",
+              "RTT",
+              "Sans solde",
+              "Événement familial"
+            ],
+            "en": [
+              "Paid leave",
+              "Time off in lieu",
+              "Unpaid",
+              "Family event"
+            ]
+          },
+          "required": true
+        },
+        "data": {
+          "store": "demande",
+          "field": "motif"
+        }
+      },
+      {
+        "id": "jours",
+        "name": "jours",
+        "type": "number",
+        "x": 12,
+        "y": 4,
+        "w": 8,
+        "h": 2,
+        "props": {
+          "label": {
+            "fr": "Nombre de jours",
+            "en": "Number of days"
+          },
+          "min": 0.5,
+          "max": 30,
+          "step": 0.5,
+          "decimals": 1
+        },
+        "data": {
+          "store": "demande",
+          "field": "jours"
+        }
+      },
+      {
+        "id": "debut",
+        "name": "debut",
+        "type": "datepicker",
+        "x": 4,
+        "y": 6,
+        "w": 8,
+        "h": 2,
+        "props": {
+          "label": {
+            "fr": "Du",
+            "en": "From"
+          },
+          "required": true
+        },
+        "data": {
+          "store": "demande",
+          "field": "debut"
+        }
+      },
+      {
+        "id": "fin",
+        "name": "fin",
+        "type": "datepicker",
+        "x": 12,
+        "y": 6,
+        "w": 8,
+        "h": 2,
+        "props": {
+          "label": {
+            "fr": "Au",
+            "en": "To"
+          },
+          "required": true
+        },
+        "data": {
+          "store": "demande",
+          "field": "fin"
+        }
+      },
+      {
+        "id": "commentaire",
+        "name": "commentaire",
+        "type": "textarea",
+        "x": 4,
+        "y": 8,
+        "w": 16,
+        "h": 3,
+        "props": {
+          "label": {
+            "fr": "Commentaire",
+            "en": "Comment"
+          },
+          "placeholder": {
+            "fr": "Un mot pour votre responsable (facultatif)",
+            "en": "A note for your manager (optional)"
+          }
+        },
+        "data": {
+          "store": "demande",
+          "field": "commentaire"
+        }
+      },
+      {
+        "id": "remplacement",
+        "name": "remplacement",
+        "type": "checkbox",
+        "x": 4,
+        "y": 11,
+        "w": 16,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Mon remplacement est organisé",
+            "en": "My cover is arranged"
+          }
+        },
+        "data": {
+          "store": "demande",
+          "field": "remplacement"
+        }
+      },
+      {
+        "id": "annuler",
+        "name": "annuler",
+        "type": "button",
+        "x": 12,
+        "y": 13,
+        "w": 4,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Annuler",
+            "en": "Cancel"
+          },
+          "severity": "secondary",
+          "variant": "outline"
+        },
+        "events": {
+          "click": [
+            {
+              "store": "demande",
+              "method": "revert"
+            }
+          ]
+        }
+      },
+      {
+        "id": "envoyer",
+        "name": "envoyer",
+        "type": "button",
+        "x": 16,
+        "y": 13,
+        "w": 4,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Envoyer",
+            "en": "Send"
+          },
+          "icon": "mail"
+        },
+        "events": {
+          "click": [
+            {
+              "store": "demande",
+              "method": "save",
+              "onSuccess": [
+                {
+                  "ui": "toast",
+                  "severity": "success",
+                  "summary": {
+                    "fr": "Demande envoyée",
+                    "en": "Request sent"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "nonVisual": [
+      {
+        "id": "store-demande",
+        "type": "store",
+        "name": "demande",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "object",
+          "fields": [
+            {
+              "field": "nom",
+              "type": "text",
+              "header": {
+                "fr": "Nom",
+                "en": "Name"
+              }
+            },
+            {
+              "field": "email",
+              "type": "text",
+              "header": {
+                "fr": "E-mail",
+                "en": "Email"
+              }
+            },
+            {
+              "field": "motif",
+              "type": "text",
+              "header": {
+                "fr": "Type de congé",
+                "en": "Leave type"
+              }
+            },
+            {
+              "field": "jours",
+              "type": "number",
+              "default": 1,
+              "header": {
+                "fr": "Jours",
+                "en": "Days"
+              }
+            },
+            {
+              "field": "debut",
+              "type": "date",
+              "header": {
+                "fr": "Début",
+                "en": "Start"
+              }
+            },
+            {
+              "field": "fin",
+              "type": "date",
+              "header": {
+                "fr": "Fin",
+                "en": "End"
+              }
+            },
+            {
+              "field": "commentaire",
+              "type": "text",
+              "header": {
+                "fr": "Commentaire",
+                "en": "Comment"
+              }
+            },
+            {
+              "field": "remplacement",
+              "type": "boolean",
+              "default": false,
+              "header": {
+                "fr": "Remplacement organisé",
+                "en": "Cover arranged"
+              }
+            }
+          ],
+          "data": {
+            "nom": "Camille Durand",
+            "email": "camille.durand@atelier.example",
+            "motif": "Congés payés",
+            "jours": 5,
+            "debut": "2027-02-15",
+            "fin": "2027-02-19",
+            "commentaire": "",
+            "remplacement": true
+          }
+        }
+      }
+    ]
+  }
+}

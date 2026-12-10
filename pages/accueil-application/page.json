@@ -1,0 +1,304 @@
+{
+  "page": {
+    "title": {
+      "fr": "Accueil",
+      "en": "Home"
+    },
+    "path": {
+      "fr": "/accueil",
+      "en": "/home"
+    }
+  },
+  "rebind": [
+    {
+      "store": "nouveautes",
+      "hint": {
+        "fr": "Les nouveautés affichées en bas (titre, date, texte).",
+        "en": "The news shown at the bottom (title, date, text)."
+      }
+    }
+  ],
+  "fragment": {
+    "items": [
+      {
+        "id": "titre",
+        "name": "titre",
+        "type": "heading",
+        "x": 2,
+        "y": 0,
+        "w": 20,
+        "h": 2,
+        "props": {
+          "text": {
+            "fr": "Bienvenue sur l’espace atelier",
+            "en": "Welcome to the workshop space"
+          },
+          "level": "h1",
+          "align": "center",
+          "size": "3xl"
+        }
+      },
+      {
+        "id": "accroche",
+        "name": "accroche",
+        "type": "text",
+        "x": 4,
+        "y": 2,
+        "w": 16,
+        "h": 2,
+        "props": {
+          "text": {
+            "fr": "Vos chantiers, votre planning et vos clients au même endroit. Commencez par ce qui vous attend aujourd’hui.",
+            "en": "Your jobs, your schedule and your customers in one place. Start with what is waiting for you today."
+          },
+          "align": "center",
+          "size": "lg",
+          "tone": "muted"
+        }
+      },
+      {
+        "id": "commencer",
+        "name": "commencer",
+        "type": "button",
+        "x": 7,
+        "y": 4,
+        "w": 5,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Voir mes tâches",
+            "en": "See my tasks"
+          },
+          "icon": "list-checks",
+          "block": true,
+          "size": "lg"
+        }
+      },
+      {
+        "id": "planning",
+        "name": "planning",
+        "type": "button",
+        "x": 12,
+        "y": 4,
+        "w": 5,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Ouvrir le planning",
+            "en": "Open the schedule"
+          },
+          "icon": "calendar-days",
+          "block": true,
+          "size": "lg",
+          "variant": "outline",
+          "severity": "secondary"
+        }
+      },
+      {
+        "id": "encart1",
+        "name": "encart1",
+        "type": "card",
+        "x": 0,
+        "y": 6,
+        "w": 8,
+        "h": 4,
+        "props": {
+          "header": {
+            "fr": "Chantiers",
+            "en": "Jobs"
+          },
+          "subheader": {
+            "fr": "6 en cours",
+            "en": "6 in progress"
+          },
+          "body": {
+            "fr": "Suivez l’avancement, les photos et les comptes rendus de chaque chantier.",
+            "en": "Follow the progress, photos and reports of each job."
+          },
+          "hoverable": true
+        }
+      },
+      {
+        "id": "encart2",
+        "name": "encart2",
+        "type": "card",
+        "x": 8,
+        "y": 6,
+        "w": 8,
+        "h": 4,
+        "props": {
+          "header": {
+            "fr": "Clients",
+            "en": "Customers"
+          },
+          "subheader": {
+            "fr": "128 fiches",
+            "en": "128 records"
+          },
+          "body": {
+            "fr": "Coordonnées, contrats et historique des échanges, à jour pour toute l’équipe.",
+            "en": "Contact details, contracts and history, up to date for the whole team."
+          },
+          "hoverable": true
+        }
+      },
+      {
+        "id": "encart3",
+        "name": "encart3",
+        "type": "card",
+        "x": 16,
+        "y": 6,
+        "w": 8,
+        "h": 4,
+        "props": {
+          "header": {
+            "fr": "Factures",
+            "en": "Invoices"
+          },
+          "subheader": {
+            "fr": "3 à relancer",
+            "en": "3 to chase"
+          },
+          "body": {
+            "fr": "Les factures émises, payées ou en retard, et les relances en un clic.",
+            "en": "Invoices issued, paid or overdue, and reminders in one click."
+          },
+          "hoverable": true
+        }
+      },
+      {
+        "id": "titrenouveautes",
+        "name": "titreNouveautes",
+        "type": "heading",
+        "x": 0,
+        "y": 11,
+        "w": 24,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Nouveautés",
+            "en": "What’s new"
+          },
+          "level": "h2"
+        }
+      },
+      {
+        "id": "listenouveautes",
+        "name": "listeNouveautes",
+        "type": "dataview",
+        "x": 0,
+        "y": 12,
+        "w": 24,
+        "h": 6,
+        "props": {
+          "alwaysShowPaginator": false,
+          "rowsPerPageOptions": "none",
+          "layout": "grid",
+          "gridCols": "1 sm:2 lg:3"
+        },
+        "data": {
+          "store": "nouveautes",
+          "fields": [
+            {
+              "field": "titre",
+              "roles": [
+                "label"
+              ]
+            },
+            {
+              "field": "texte",
+              "roles": [
+                "description"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "nonVisual": [
+      {
+        "id": "store-nouveautes",
+        "type": "store",
+        "name": "nouveautes",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "list",
+          "fields": [
+            {
+              "field": "id",
+              "type": "integer",
+              "hidden": true
+            },
+            {
+              "field": "titre",
+              "type": "text",
+              "header": {
+                "fr": "Titre",
+                "en": "Title"
+              }
+            },
+            {
+              "field": "texte",
+              "type": "text",
+              "header": {
+                "fr": "Texte",
+                "en": "Text"
+              }
+            },
+            {
+              "field": "le",
+              "type": "date",
+              "header": {
+                "fr": "Le",
+                "en": "On"
+              }
+            }
+          ],
+          "data": {
+            "fr": [
+              {
+                "id": 1,
+                "titre": "Export PDF des comptes rendus",
+                "texte": "Un bouton sur chaque chantier, mise en page prête à envoyer.",
+                "le": "2026-12-10"
+              },
+              {
+                "id": 2,
+                "titre": "Rappels de rendez-vous",
+                "texte": "Un SMS la veille pour vos clients, activable dans les paramètres.",
+                "le": "2026-12-02"
+              },
+              {
+                "id": 3,
+                "titre": "Mode hors ligne",
+                "texte": "Saisissez sur le chantier, la synchronisation se fait au retour.",
+                "le": "2026-11-21"
+              }
+            ],
+            "en": [
+              {
+                "id": 1,
+                "titre": "PDF export of reports",
+                "texte": "A button on each job, layout ready to send.",
+                "le": "2026-12-10"
+              },
+              {
+                "id": 2,
+                "titre": "Appointment reminders",
+                "texte": "A text message the day before for your customers, enabled in settings.",
+                "le": "2026-12-02"
+              },
+              {
+                "id": 3,
+                "titre": "Offline mode",
+                "texte": "Enter data on site, it syncs when you are back.",
+                "le": "2026-11-21"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

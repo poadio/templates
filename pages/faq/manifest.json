@@ -1,0 +1,29 @@
+{
+  "type": "page",
+  "id": "faq",
+  "version": 1,
+  "title": {
+    "fr": "Questions fréquentes",
+    "en": "FAQ"
+  },
+  "description": {
+    "fr": "Les questions et leurs réponses, avec une recherche et un filtre par thème.",
+    "en": "Questions and their answers, with a search and a topic filter."
+  },
+  "tags": [
+    "faq",
+    "questions",
+    "aide",
+    "help",
+    "support",
+    "reponses",
+    "answers",
+    "documentation"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "content",
+  "order": 30,
+  "icon": "help-circle"
+}

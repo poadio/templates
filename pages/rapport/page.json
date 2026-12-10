@@ -1,0 +1,479 @@
+{
+  "page": {
+    "title": {
+      "fr": "Rapport trimestriel",
+      "en": "Quarterly report"
+    },
+    "path": {
+      "fr": "/rapport",
+      "en": "/report"
+    }
+  },
+  "rebind": [
+    {
+      "store": "postes",
+      "main": true,
+      "hint": {
+        "fr": "Les lignes du rapport (poste, prévu, réalisé).",
+        "en": "The report rows (item, planned, actual)."
+      }
+    },
+    {
+      "store": "tendance",
+      "hint": {
+        "fr": "La série de la courbe (semaine, valeur).",
+        "en": "The curve series (week, value)."
+      }
+    }
+  ],
+  "fragment": {
+    "items": [
+      {
+        "id": "titre",
+        "name": "titre",
+        "type": "heading",
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Rapport du 4e trimestre 2026",
+            "en": "Q4 2026 report"
+          },
+          "level": "h1"
+        }
+      },
+      {
+        "id": "imprimer",
+        "name": "imprimer",
+        "type": "button",
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Imprimer",
+            "en": "Print"
+          },
+          "icon": "printer",
+          "variant": "outline",
+          "severity": "secondary"
+        },
+        "events": {
+          "click": [
+            {
+              "ui": "print"
+            }
+          ]
+        }
+      },
+      {
+        "id": "synthese",
+        "name": "synthese",
+        "type": "text",
+        "x": 0,
+        "y": 1,
+        "w": 24,
+        "h": 3,
+        "props": {
+          "format": "markdown",
+          "text": {
+            "fr": "**Synthèse.** Le trimestre se termine à **92 % du budget** prévu. Les dépenses de déplacement baissent nettement grâce aux réunions à distance ; la formation dépasse son enveloppe (deux sessions ajoutées en novembre).",
+            "en": "**Summary.** The quarter ends at **92% of the planned budget**. Travel spending drops clearly thanks to remote meetings; training exceeds its envelope (two sessions added in November)."
+          }
+        }
+      },
+      {
+        "id": "budget",
+        "name": "budget",
+        "type": "usage-bar",
+        "x": 0,
+        "y": 4,
+        "w": 14,
+        "h": 4,
+        "props": {
+          "title": {
+            "fr": "Budget consommé",
+            "en": "Budget used"
+          },
+          "unit": "currency",
+          "currency": "EUR",
+          "capacity": "120000"
+        },
+        "data": {
+          "store": "postes",
+          "fields": [
+            {
+              "field": "poste",
+              "roles": [
+                "label"
+              ]
+            },
+            {
+              "field": "realise",
+              "roles": [
+                "value"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "courbe",
+        "name": "courbe",
+        "type": "chart",
+        "x": 14,
+        "y": 4,
+        "w": 10,
+        "h": 7,
+        "props": {
+          "chartType": "line",
+          "series": {
+            "fr": "Dépenses hebdomadaires",
+            "en": "Weekly spending"
+          },
+          "ariaLabel": {
+            "fr": "Dépenses par semaine",
+            "en": "Spending per week"
+          }
+        },
+        "data": {
+          "store": "tendance",
+          "fields": [
+            {
+              "field": "semaine",
+              "roles": [
+                "label"
+              ]
+            },
+            {
+              "field": "montant",
+              "roles": [
+                "value"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "note",
+        "name": "note",
+        "type": "message",
+        "x": 0,
+        "y": 8,
+        "w": 14,
+        "h": 2,
+        "props": {
+          "text": {
+            "fr": "La formation dépasse son budget de 3 200 € : à arbitrer au prochain comité.",
+            "en": "Training is €3,200 over budget: to be decided at the next committee."
+          },
+          "severity": "warning"
+        }
+      },
+      {
+        "id": "titredetail",
+        "name": "titreDetail",
+        "type": "heading",
+        "x": 0,
+        "y": 11,
+        "w": 24,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Détail par poste",
+            "en": "Detail by item"
+          },
+          "level": "h2"
+        }
+      },
+      {
+        "id": "detail",
+        "name": "detail",
+        "type": "table",
+        "x": 0,
+        "y": 12,
+        "w": 24,
+        "h": 8,
+        "props": {
+          "showGrandTotal": true,
+          "grandTotalLabel": {
+            "fr": "Total",
+            "en": "Total"
+          },
+          "showExport": true,
+          "showToolbar": true,
+          "exportFilename": {
+            "fr": "rapport-t4",
+            "en": "report-q4"
+          }
+        },
+        "data": {
+          "store": "postes",
+          "fields": [
+            {
+              "field": "poste",
+              "type": "text",
+              "header": {
+                "fr": "Poste",
+                "en": "Item"
+              }
+            },
+            {
+              "field": "prevu",
+              "type": "number",
+              "header": {
+                "fr": "Prévu",
+                "en": "Planned"
+              },
+              "format": {
+                "currency": "EUR",
+                "decimals": 0
+              }
+            },
+            {
+              "field": "realise",
+              "type": "number",
+              "header": {
+                "fr": "Réalisé",
+                "en": "Actual"
+              },
+              "format": {
+                "currency": "EUR",
+                "decimals": 0
+              }
+            },
+            {
+              "field": "commentaire",
+              "type": "text",
+              "header": {
+                "fr": "Commentaire",
+                "en": "Comment"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "nonVisual": [
+      {
+        "id": "store-postes",
+        "type": "store",
+        "name": "postes",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "list",
+          "fields": [
+            {
+              "field": "id",
+              "type": "integer",
+              "hidden": true
+            },
+            {
+              "field": "poste",
+              "type": "text",
+              "header": {
+                "fr": "Poste",
+                "en": "Item"
+              }
+            },
+            {
+              "field": "prevu",
+              "type": "number",
+              "header": {
+                "fr": "Prévu",
+                "en": "Planned"
+              },
+              "format": {
+                "currency": "EUR",
+                "decimals": 0
+              }
+            },
+            {
+              "field": "realise",
+              "type": "number",
+              "header": {
+                "fr": "Réalisé",
+                "en": "Actual"
+              },
+              "format": {
+                "currency": "EUR",
+                "decimals": 0
+              }
+            },
+            {
+              "field": "commentaire",
+              "type": "text",
+              "header": {
+                "fr": "Commentaire",
+                "en": "Comment"
+              }
+            }
+          ],
+          "data": {
+            "fr": [
+              {
+                "id": 1,
+                "poste": "Salaires",
+                "prevu": 72000,
+                "realise": 71400,
+                "commentaire": "Conforme"
+              },
+              {
+                "id": 2,
+                "poste": "Formation",
+                "prevu": 9000,
+                "realise": 12200,
+                "commentaire": "2 sessions ajoutées"
+              },
+              {
+                "id": 3,
+                "poste": "Déplacements",
+                "prevu": 14000,
+                "realise": 7900,
+                "commentaire": "Réunions à distance"
+              },
+              {
+                "id": 4,
+                "poste": "Logiciels",
+                "prevu": 11000,
+                "realise": 10850,
+                "commentaire": ""
+              },
+              {
+                "id": 5,
+                "poste": "Fournitures",
+                "prevu": 6000,
+                "realise": 4120,
+                "commentaire": ""
+              },
+              {
+                "id": 6,
+                "poste": "Divers",
+                "prevu": 8000,
+                "realise": 3930,
+                "commentaire": ""
+              }
+            ],
+            "en": [
+              {
+                "id": 1,
+                "poste": "Salaries",
+                "prevu": 72000,
+                "realise": 71400,
+                "commentaire": "On target"
+              },
+              {
+                "id": 2,
+                "poste": "Training",
+                "prevu": 9000,
+                "realise": 12200,
+                "commentaire": "2 extra sessions"
+              },
+              {
+                "id": 3,
+                "poste": "Travel",
+                "prevu": 14000,
+                "realise": 7900,
+                "commentaire": "Remote meetings"
+              },
+              {
+                "id": 4,
+                "poste": "Software",
+                "prevu": 11000,
+                "realise": 10850,
+                "commentaire": ""
+              },
+              {
+                "id": 5,
+                "poste": "Supplies",
+                "prevu": 6000,
+                "realise": 4120,
+                "commentaire": ""
+              },
+              {
+                "id": 6,
+                "poste": "Other",
+                "prevu": 8000,
+                "realise": 3930,
+                "commentaire": ""
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "store-tendance",
+        "type": "store",
+        "name": "tendance",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "list",
+          "fields": [
+            {
+              "field": "id",
+              "type": "integer",
+              "hidden": true
+            },
+            {
+              "field": "semaine",
+              "type": "text",
+              "header": {
+                "fr": "Semaine",
+                "en": "Week"
+              }
+            },
+            {
+              "field": "montant",
+              "type": "number",
+              "header": {
+                "fr": "Montant",
+                "en": "Amount"
+              },
+              "format": {
+                "currency": "EUR",
+                "decimals": 0
+              }
+            }
+          ],
+          "data": [
+            {
+              "id": 1,
+              "semaine": "S40",
+              "montant": 9100
+            },
+            {
+              "id": 2,
+              "semaine": "S42",
+              "montant": 8700
+            },
+            {
+              "id": 3,
+              "semaine": "S44",
+              "montant": 9800
+            },
+            {
+              "id": 4,
+              "semaine": "S46",
+              "montant": 8200
+            },
+            {
+              "id": 5,
+              "semaine": "S48",
+              "montant": 7600
+            },
+            {
+              "id": 6,
+              "semaine": "S50",
+              "montant": 7900
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

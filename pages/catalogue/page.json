@@ -1,0 +1,247 @@
+{
+  "page": {
+    "title": {
+      "fr": "Catalogue",
+      "en": "Catalog"
+    },
+    "path": {
+      "fr": "/catalogue",
+      "en": "/catalog"
+    }
+  },
+  "rebind": [
+    {
+      "store": "produits",
+      "main": true,
+      "hint": {
+        "fr": "Vos produits (nom, description, catégorie, prix, image).",
+        "en": "Your products (name, description, category, price, image)."
+      }
+    }
+  ],
+  "fragment": {
+    "items": [
+      {
+        "id": "titre",
+        "name": "titre",
+        "type": "heading",
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Nos formations",
+            "en": "Our courses"
+          },
+          "level": "h1"
+        }
+      },
+      {
+        "id": "intro",
+        "name": "intro",
+        "type": "text",
+        "x": 0,
+        "y": 1,
+        "w": 24,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Des sessions courtes, en présentiel à Lyon ou à distance.",
+            "en": "Short sessions, in Lyon or online."
+          },
+          "tone": "muted"
+        }
+      },
+      {
+        "id": "filtres",
+        "name": "filtres",
+        "type": "filter-bar",
+        "x": 0,
+        "y": 2,
+        "w": 24,
+        "h": 2,
+        "props": {
+          "searchPlaceholder": {
+            "fr": "Rechercher une formation…",
+            "en": "Search courses…"
+          },
+          "filters": {
+            "fr": [
+              "format=Format|choice|Présentiel,À distance",
+              "niveau=Niveau|choice|Débutant,Confirmé"
+            ],
+            "en": [
+              "format=Format|choice|Présentiel,À distance",
+              "niveau=Level|choice|Débutant,Confirmé"
+            ]
+          }
+        },
+        "data": {
+          "store": "produits"
+        }
+      },
+      {
+        "id": "grille",
+        "name": "grille",
+        "type": "dataview",
+        "x": 0,
+        "y": 4,
+        "w": 24,
+        "h": 14,
+        "props": {
+          "layout": "grid",
+          "gridCols": "1 sm:2 lg:3",
+          "paginator": true,
+          "rows": 6,
+          "rowsPerPageOptions": "none",
+          "alwaysShowPaginator": false
+        },
+        "data": {
+          "store": "produits",
+          "fields": [
+            {
+              "field": "nom",
+              "roles": [
+                "label"
+              ]
+            },
+            {
+              "field": "resume",
+              "roles": [
+                "description"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "nonVisual": [
+      {
+        "id": "store-produits",
+        "type": "store",
+        "name": "produits",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "list",
+          "fields": [
+            {
+              "field": "id",
+              "type": "integer",
+              "hidden": true
+            },
+            {
+              "field": "nom",
+              "type": "text",
+              "header": {
+                "fr": "Nom",
+                "en": "Name"
+              }
+            },
+            {
+              "field": "resume",
+              "type": "text",
+              "header": {
+                "fr": "Résumé",
+                "en": "Summary"
+              }
+            },
+            {
+              "field": "format",
+              "type": "text",
+              "header": {
+                "fr": "Format",
+                "en": "Format"
+              }
+            },
+            {
+              "field": "niveau",
+              "type": "text",
+              "header": {
+                "fr": "Niveau",
+                "en": "Level"
+              }
+            },
+            {
+              "field": "prix",
+              "type": "number",
+              "header": {
+                "fr": "Prix",
+                "en": "Price"
+              },
+              "format": {
+                "currency": "EUR",
+                "decimals": 0
+              }
+            },
+            {
+              "field": "duree_jours",
+              "type": "number",
+              "header": {
+                "fr": "Durée (jours)",
+                "en": "Length (days)"
+              }
+            }
+          ],
+          "data": [
+            {
+              "id": 1,
+              "nom": "Tableur : les fonctions essentielles",
+              "resume": "1 jour · 290 € · Sommes, recherches, tableaux croisés.",
+              "format": "Présentiel",
+              "niveau": "Débutant",
+              "prix": 290,
+              "duree_jours": 1
+            },
+            {
+              "id": 2,
+              "nom": "Bases de données pour tous",
+              "resume": "2 jours · 690 € · Tables, relations, premières requêtes.",
+              "format": "À distance",
+              "niveau": "Débutant",
+              "prix": 690,
+              "duree_jours": 2
+            },
+            {
+              "id": 3,
+              "nom": "Concevoir une application métier",
+              "resume": "3 jours · 1 190 € · Écrans, données et droits.",
+              "format": "Présentiel",
+              "niveau": "Confirmé",
+              "prix": 1190,
+              "duree_jours": 3
+            },
+            {
+              "id": 4,
+              "nom": "Tableaux de bord qui parlent",
+              "resume": "1 jour · 340 € · Choisir le bon graphique.",
+              "format": "À distance",
+              "niveau": "Débutant",
+              "prix": 340,
+              "duree_jours": 1
+            },
+            {
+              "id": 5,
+              "nom": "Automatiser ses tâches",
+              "resume": "2 jours · 790 € · Flux, déclencheurs, notifications.",
+              "format": "Présentiel",
+              "niveau": "Confirmé",
+              "prix": 790,
+              "duree_jours": 2
+            },
+            {
+              "id": 6,
+              "nom": "Sécurité des données",
+              "resume": "1 jour · 390 € · Droits, sauvegardes, bonnes pratiques.",
+              "format": "À distance",
+              "niveau": "Confirmé",
+              "prix": 390,
+              "duree_jours": 1
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

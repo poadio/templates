@@ -1,0 +1,410 @@
+{
+  "page": {
+    "title": {
+      "fr": "Notifications",
+      "en": "Notifications"
+    },
+    "path": {
+      "fr": "/notifications",
+      "en": "/notifications"
+    }
+  },
+  "rebind": [
+    {
+      "store": "notifications",
+      "main": true,
+      "hint": {
+        "fr": "Les notifications de l’utilisateur (titre, texte, date, lue).",
+        "en": "The user’s notifications (title, text, date, read)."
+      }
+    },
+    {
+      "store": "preferences",
+      "hint": {
+        "fr": "Les réglages d’envoi de l’utilisateur.",
+        "en": "The user’s delivery settings."
+      }
+    }
+  ],
+  "fragment": {
+    "items": [
+      {
+        "id": "titre",
+        "name": "titre",
+        "type": "heading",
+        "x": 0,
+        "y": 0,
+        "w": 10,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Notifications",
+            "en": "Notifications"
+          },
+          "level": "h1"
+        }
+      },
+      {
+        "id": "nonlues",
+        "name": "nonLues",
+        "type": "badge",
+        "x": 10,
+        "y": 0,
+        "w": 2,
+        "h": 1,
+        "props": {
+          "value": "3",
+          "severity": "danger"
+        }
+      },
+      {
+        "id": "filtre",
+        "name": "filtre",
+        "type": "segmented",
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 1,
+        "props": {
+          "options": {
+            "fr": [
+              "Toutes",
+              "Non lues"
+            ],
+            "en": [
+              "All",
+              "Unread"
+            ]
+          },
+          "size": "sm"
+        }
+      },
+      {
+        "id": "toutlu",
+        "name": "toutLu",
+        "type": "button",
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Tout marquer comme lu",
+            "en": "Mark all as read"
+          },
+          "icon": "check-check",
+          "variant": "text",
+          "severity": "secondary"
+        },
+        "events": {
+          "click": [
+            {
+              "ui": "toast",
+              "severity": "success",
+              "summary": {
+                "fr": "Notifications lues",
+                "en": "Notifications read"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "liste",
+        "name": "liste",
+        "type": "dataview",
+        "x": 0,
+        "y": 2,
+        "w": 16,
+        "h": 14,
+        "props": {
+          "alwaysShowPaginator": false,
+          "rowsPerPageOptions": "none",
+          "layout": "list",
+          "emptyMessage": {
+            "fr": "Aucune notification.",
+            "en": "No notifications."
+          }
+        },
+        "data": {
+          "store": "notifications",
+          "fields": [
+            {
+              "field": "titre",
+              "roles": [
+                "label"
+              ]
+            },
+            {
+              "field": "texte",
+              "roles": [
+                "description"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "reglages",
+        "name": "reglages",
+        "type": "fieldset",
+        "x": 16,
+        "y": 2,
+        "w": 8,
+        "h": 6,
+        "props": {
+          "legend": {
+            "fr": "Recevoir",
+            "en": "Receive"
+          },
+          "body": ""
+        }
+      },
+      {
+        "id": "parmail",
+        "name": "parMail",
+        "type": "switch",
+        "x": 17,
+        "y": 3,
+        "w": 6,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Par e-mail",
+            "en": "By email"
+          }
+        },
+        "data": {
+          "store": "preferences",
+          "field": "email"
+        }
+      },
+      {
+        "id": "parsms",
+        "name": "parSms",
+        "type": "switch",
+        "x": 17,
+        "y": 4,
+        "w": 6,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Par SMS",
+            "en": "By text message"
+          }
+        },
+        "data": {
+          "store": "preferences",
+          "field": "sms"
+        }
+      },
+      {
+        "id": "dansappli",
+        "name": "dansAppli",
+        "type": "switch",
+        "x": 17,
+        "y": 5,
+        "w": 6,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Dans l’application",
+            "en": "In the app"
+          }
+        },
+        "data": {
+          "store": "preferences",
+          "field": "appli"
+        }
+      },
+      {
+        "id": "silence",
+        "name": "silence",
+        "type": "switch",
+        "x": 17,
+        "y": 6,
+        "w": 6,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Silence la nuit (22 h – 7 h)",
+            "en": "Quiet at night (10 pm – 7 am)"
+          }
+        },
+        "data": {
+          "store": "preferences",
+          "field": "silence_nuit"
+        }
+      }
+    ],
+    "nonVisual": [
+      {
+        "id": "store-notifications",
+        "type": "store",
+        "name": "notifications",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "list",
+          "fields": [
+            {
+              "field": "id",
+              "type": "integer",
+              "hidden": true
+            },
+            {
+              "field": "titre",
+              "type": "text",
+              "header": {
+                "fr": "Titre",
+                "en": "Title"
+              }
+            },
+            {
+              "field": "texte",
+              "type": "text",
+              "header": {
+                "fr": "Texte",
+                "en": "Text"
+              }
+            },
+            {
+              "field": "le",
+              "type": "datetime",
+              "header": {
+                "fr": "Le",
+                "en": "On"
+              }
+            },
+            {
+              "field": "lue",
+              "type": "boolean",
+              "header": {
+                "fr": "Lue",
+                "en": "Read"
+              }
+            }
+          ],
+          "data": {
+            "fr": [
+              {
+                "id": 1,
+                "titre": "Nouvelle commande C-1052",
+                "texte": "Hôtel Beauséjour · 6 420 € · il y a 10 min",
+                "le": "2026-12-10T09:50:00",
+                "lue": false
+              },
+              {
+                "id": 2,
+                "titre": "Rendez-vous demain à 14 h",
+                "texte": "Démo Domaine Chapuis, en visio",
+                "le": "2026-12-09T18:00:00",
+                "lue": false
+              },
+              {
+                "id": 3,
+                "titre": "Facture C-1031 payée",
+                "texte": "Cabinet Roux · 3 150 €",
+                "le": "2026-12-09T11:12:00",
+                "lue": false
+              },
+              {
+                "id": 4,
+                "titre": "Hugo vous a mentionnée",
+                "texte": "« @Camille peux-tu relire le compte rendu ? »",
+                "le": "2026-12-08T16:30:00",
+                "lue": true
+              },
+              {
+                "id": 5,
+                "titre": "Sauvegarde terminée",
+                "texte": "Toutes les données, 1,2 Go",
+                "le": "2026-12-08T03:00:00",
+                "lue": true
+              }
+            ],
+            "en": [
+              {
+                "id": 1,
+                "titre": "New order C-1052",
+                "texte": "Hôtel Beauséjour · €6,420 · 10 min ago",
+                "le": "2026-12-10T09:50:00",
+                "lue": false
+              },
+              {
+                "id": 2,
+                "titre": "Appointment tomorrow at 2 pm",
+                "texte": "Domaine Chapuis demo, video call",
+                "le": "2026-12-09T18:00:00",
+                "lue": false
+              },
+              {
+                "id": 3,
+                "titre": "Invoice C-1031 paid",
+                "texte": "Cabinet Roux · €3,150",
+                "le": "2026-12-09T11:12:00",
+                "lue": false
+              },
+              {
+                "id": 4,
+                "titre": "Hugo mentioned you",
+                "texte": "“@Camille can you proofread the minutes?”",
+                "le": "2026-12-08T16:30:00",
+                "lue": true
+              },
+              {
+                "id": 5,
+                "titre": "Backup finished",
+                "texte": "All data, 1.2 GB",
+                "le": "2026-12-08T03:00:00",
+                "lue": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "store-preferences",
+        "type": "store",
+        "name": "preferences",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "object",
+          "fields": [
+            {
+              "field": "email",
+              "type": "boolean",
+              "default": true,
+              "header": {
+                "fr": "E-mail",
+                "en": "Email"
+              }
+            },
+            {
+              "field": "sms",
+              "type": "boolean",
+              "default": false
+            },
+            {
+              "field": "appli",
+              "type": "boolean",
+              "default": true
+            },
+            {
+              "field": "silence_nuit",
+              "type": "boolean",
+              "default": true
+            }
+          ],
+          "data": {
+            "email": true,
+            "sms": false,
+            "appli": true,
+            "silence_nuit": true
+          }
+        }
+      }
+    ]
+  }
+}

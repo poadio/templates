@@ -1,0 +1,388 @@
+{
+  "page": {
+    "title": {
+      "fr": "Contact",
+      "en": "Contact"
+    },
+    "path": {
+      "fr": "/contact",
+      "en": "/contact"
+    }
+  },
+  "rebind": [
+    {
+      "store": "message",
+      "main": true,
+      "hint": {
+        "fr": "Les messages reçus (une table où insérer) ; Envoyer appelle save.",
+        "en": "The received messages (a table to insert into); Send calls save."
+      }
+    },
+    {
+      "store": "adresse",
+      "hint": {
+        "fr": "Le lieu affiché sur la carte (latitude, longitude).",
+        "en": "The place shown on the map (latitude, longitude)."
+      }
+    }
+  ],
+  "fragment": {
+    "items": [
+      {
+        "id": "titre",
+        "name": "titre",
+        "type": "heading",
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Nous contacter",
+            "en": "Contact us"
+          },
+          "level": "h1"
+        }
+      },
+      {
+        "id": "intro",
+        "name": "intro",
+        "type": "text",
+        "x": 0,
+        "y": 1,
+        "w": 24,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Une question, un devis ? Nous répondons sous un jour ouvré.",
+            "en": "A question, a quote? We answer within one working day."
+          },
+          "tone": "muted"
+        }
+      },
+      {
+        "id": "nom",
+        "name": "nom",
+        "type": "field",
+        "x": 0,
+        "y": 2,
+        "w": 7,
+        "h": 2,
+        "props": {
+          "label": {
+            "fr": "Nom",
+            "en": "Name"
+          },
+          "required": true
+        },
+        "data": {
+          "store": "message",
+          "field": "nom"
+        }
+      },
+      {
+        "id": "email",
+        "name": "email",
+        "type": "field",
+        "x": 7,
+        "y": 2,
+        "w": 7,
+        "h": 2,
+        "props": {
+          "label": {
+            "fr": "E-mail",
+            "en": "Email"
+          },
+          "inputType": "email",
+          "required": true
+        },
+        "data": {
+          "store": "message",
+          "field": "email"
+        }
+      },
+      {
+        "id": "sujet",
+        "name": "sujet",
+        "type": "select",
+        "x": 0,
+        "y": 4,
+        "w": 14,
+        "h": 2,
+        "props": {
+          "label": {
+            "fr": "Sujet",
+            "en": "Subject"
+          },
+          "options": {
+            "fr": [
+              "Demande de devis",
+              "Question sur une commande",
+              "Partenariat",
+              "Autre"
+            ],
+            "en": [
+              "Quote request",
+              "Question about an order",
+              "Partnership",
+              "Other"
+            ]
+          }
+        },
+        "data": {
+          "store": "message",
+          "field": "sujet"
+        }
+      },
+      {
+        "id": "texte",
+        "name": "texte",
+        "type": "textarea",
+        "x": 0,
+        "y": 6,
+        "w": 14,
+        "h": 4,
+        "props": {
+          "label": {
+            "fr": "Message",
+            "en": "Message"
+          },
+          "required": true,
+          "placeholder": {
+            "fr": "Décrivez votre besoin en quelques lignes",
+            "en": "Describe your need in a few lines"
+          }
+        },
+        "data": {
+          "store": "message",
+          "field": "texte"
+        }
+      },
+      {
+        "id": "rgpd",
+        "name": "rgpd",
+        "type": "checkbox",
+        "x": 0,
+        "y": 10,
+        "w": 14,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "J’accepte que mes données servent à me répondre",
+            "en": "I agree that my data is used to answer me"
+          }
+        },
+        "data": {
+          "store": "message",
+          "field": "accord"
+        }
+      },
+      {
+        "id": "envoyer",
+        "name": "envoyer",
+        "type": "button",
+        "x": 9,
+        "y": 11,
+        "w": 5,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Envoyer",
+            "en": "Send"
+          },
+          "icon": "mail"
+        },
+        "events": {
+          "click": [
+            {
+              "store": "message",
+              "method": "save",
+              "onSuccess": [
+                {
+                  "ui": "toast",
+                  "severity": "success",
+                  "summary": {
+                    "fr": "Message envoyé, merci !",
+                    "en": "Message sent, thank you!"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "coordonnees",
+        "name": "coordonnees",
+        "type": "card",
+        "x": 15,
+        "y": 2,
+        "w": 9,
+        "h": 4,
+        "props": {
+          "header": {
+            "fr": "Atelier Durand",
+            "en": "Atelier Durand"
+          },
+          "subheader": {
+            "fr": "Du lundi au vendredi, 8 h – 18 h",
+            "en": "Monday to Friday, 8 am – 6 pm"
+          },
+          "body": {
+            "fr": "12 rue de la République, 69002 Lyon\n04 78 00 00 00 · contact@atelier.example",
+            "en": "12 rue de la République, 69002 Lyon, France\n+33 4 78 00 00 00 · contact@atelier.example"
+          }
+        }
+      },
+      {
+        "id": "carte",
+        "name": "carte",
+        "type": "map",
+        "x": 15,
+        "y": 6,
+        "w": 9,
+        "h": 6,
+        "props": {
+          "zoom": 15,
+          "fitToData": "load",
+          "fitMaxZoom": 15,
+          "cooperativeGestures": true
+        },
+        "data": {
+          "store": "adresse",
+          "fields": [
+            {
+              "field": "nom",
+              "roles": [
+                "label"
+              ]
+            },
+            {
+              "field": "latitude",
+              "roles": [
+                "latitude"
+              ]
+            },
+            {
+              "field": "longitude",
+              "roles": [
+                "longitude"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "nonVisual": [
+      {
+        "id": "store-message",
+        "type": "store",
+        "name": "message",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "object",
+          "fields": [
+            {
+              "field": "nom",
+              "type": "text",
+              "header": {
+                "fr": "Nom",
+                "en": "Name"
+              }
+            },
+            {
+              "field": "email",
+              "type": "text",
+              "header": {
+                "fr": "E-mail",
+                "en": "Email"
+              }
+            },
+            {
+              "field": "sujet",
+              "type": "text",
+              "header": {
+                "fr": "Sujet",
+                "en": "Subject"
+              }
+            },
+            {
+              "field": "texte",
+              "type": "text",
+              "header": {
+                "fr": "Texte",
+                "en": "Text"
+              }
+            },
+            {
+              "field": "accord",
+              "type": "boolean",
+              "default": false,
+              "header": {
+                "fr": "Accord",
+                "en": "Consent"
+              }
+            }
+          ],
+          "data": {
+            "nom": "",
+            "email": "",
+            "sujet": "",
+            "texte": "",
+            "accord": false
+          }
+        }
+      },
+      {
+        "id": "store-adresse",
+        "type": "store",
+        "name": "adresse",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "list",
+          "fields": [
+            {
+              "field": "id",
+              "type": "integer",
+              "hidden": true
+            },
+            {
+              "field": "nom",
+              "type": "text",
+              "header": {
+                "fr": "Nom",
+                "en": "Name"
+              }
+            },
+            {
+              "field": "latitude",
+              "type": "number",
+              "header": {
+                "fr": "Latitude",
+                "en": "Latitude"
+              }
+            },
+            {
+              "field": "longitude",
+              "type": "number",
+              "header": {
+                "fr": "Longitude",
+                "en": "Longitude"
+              }
+            }
+          ],
+          "data": [
+            {
+              "id": 1,
+              "nom": "Atelier Durand",
+              "latitude": 45.7606,
+              "longitude": 4.8357
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "page",
+  "id": "recherche-resultats",
+  "version": 1,
+  "title": {
+    "fr": "Recherche et résultats",
+    "en": "Search and results"
+  },
+  "description": {
+    "fr": "Une barre de recherche avec facettes, et les résultats en fiches.",
+    "en": "A search bar with facets, and the results as cards."
+  },
+  "tags": [
+    "recherche",
+    "search",
+    "resultats",
+    "results",
+    "facettes",
+    "facets",
+    "annuaire",
+    "directory"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "data",
+  "order": 60,
+  "icon": "search"
+}

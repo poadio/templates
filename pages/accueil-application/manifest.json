@@ -1,0 +1,30 @@
+{
+  "type": "page",
+  "id": "accueil-application",
+  "version": 1,
+  "title": {
+    "fr": "Accueil d’application",
+    "en": "App home"
+  },
+  "description": {
+    "fr": "Une page d’accueil : titre, accroche, actions principales, trois encarts et les nouveautés.",
+    "en": "A home page: title, tagline, main actions, three highlights and what’s new."
+  },
+  "tags": [
+    "accueil",
+    "home",
+    "landing",
+    "bienvenue",
+    "welcome",
+    "hero",
+    "tableau",
+    "portail",
+    "portal"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "content",
+  "order": 20,
+  "icon": "home"
+}

@@ -1,0 +1,24 @@
+{
+  "type": "sql",
+  "id": "trigger-date-modification",
+  "version": 1,
+  "kind": "function",
+  "title": {
+    "fr": "Trigger : date de modification",
+    "en": "Trigger: last-modified date"
+  },
+  "description": {
+    "fr": "updated_at tenu à jour par la base à chaque modification, quel que soit le client qui écrit.",
+    "en": "updated_at kept up to date by the database on every update, whichever client writes."
+  },
+  "tags": [
+    "trigger",
+    "updated_at",
+    "date",
+    "horodatage",
+    "timestamp",
+    "fonction"
+  ],
+  "min_engine": "0.92.58",
+  "license": "MIT"
+}

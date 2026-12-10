@@ -1,0 +1,24 @@
+{
+  "type": "sql",
+  "id": "rls-equipe",
+  "version": 1,
+  "kind": "policy",
+  "title": {
+    "fr": "RLS : membres d’une équipe",
+    "en": "RLS: team members"
+  },
+  "description": {
+    "fr": "Documents partagés par équipe : les membres lisent et écrivent, les administrateurs suppriment. Fonction d’appartenance hors API, sans récursion.",
+    "en": "Documents shared per team: members read and write, admins delete. Membership helper kept out of the API, no recursion."
+  },
+  "tags": [
+    "rls",
+    "équipe",
+    "team",
+    "membres",
+    "members",
+    "rôles"
+  ],
+  "min_engine": "0.92.58",
+  "license": "MIT"
+}

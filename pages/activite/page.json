@@ -1,0 +1,421 @@
+{
+  "page": {
+    "title": {
+      "fr": "Activité",
+      "en": "Activity"
+    },
+    "path": {
+      "fr": "/activite",
+      "en": "/activity"
+    }
+  },
+  "rebind": [
+    {
+      "store": "evenements",
+      "main": true,
+      "hint": {
+        "fr": "Les évènements (date, titre, détail, couleur).",
+        "en": "The events (date, title, detail, color)."
+      }
+    },
+    {
+      "store": "commentaires",
+      "hint": {
+        "fr": "Les commentaires de l’équipe (texte, auteur, date).",
+        "en": "Team comments (text, author, date)."
+      }
+    }
+  ],
+  "fragment": {
+    "items": [
+      {
+        "id": "titre",
+        "name": "titre",
+        "type": "heading",
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Activité de l’équipe",
+            "en": "Team activity"
+          },
+          "level": "h1"
+        }
+      },
+      {
+        "id": "intro",
+        "name": "intro",
+        "type": "text",
+        "x": 0,
+        "y": 1,
+        "w": 24,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Ce qui a bougé ces derniers jours.",
+            "en": "What moved in the last few days."
+          },
+          "tone": "muted"
+        }
+      },
+      {
+        "id": "nbevenements",
+        "name": "nbEvenements",
+        "type": "kpi",
+        "x": 0,
+        "y": 2,
+        "w": 8,
+        "h": 3,
+        "props": {
+          "label": {
+            "fr": "Évènements cette semaine",
+            "en": "Events this week"
+          },
+          "aggregate": "count",
+          "trend": "none",
+          "caption": ""
+        },
+        "data": {
+          "store": "evenements",
+          "field": "titre"
+        }
+      },
+      {
+        "id": "resolus",
+        "name": "resolus",
+        "type": "kpi",
+        "x": 8,
+        "y": 2,
+        "w": 8,
+        "h": 3,
+        "props": {
+          "label": {
+            "fr": "Tickets résolus",
+            "en": "Tickets solved"
+          },
+          "value": "14",
+          "previous": "11",
+          "caption": {
+            "fr": "vs semaine dernière",
+            "en": "vs last week"
+          }
+        }
+      },
+      {
+        "id": "delai",
+        "name": "delai",
+        "type": "kpi",
+        "x": 16,
+        "y": 2,
+        "w": 8,
+        "h": 3,
+        "props": {
+          "label": {
+            "fr": "Délai moyen de réponse",
+            "en": "Average response time"
+          },
+          "value": "3.2",
+          "suffix": " h",
+          "previous": "4.1",
+          "goodWhen": "down",
+          "caption": {
+            "fr": "vs semaine dernière",
+            "en": "vs last week"
+          }
+        }
+      },
+      {
+        "id": "fil",
+        "name": "fil",
+        "type": "timeline",
+        "x": 0,
+        "y": 5,
+        "w": 14,
+        "h": 13,
+        "props": {
+          "layout": "vertical"
+        },
+        "data": {
+          "store": "evenements",
+          "fields": [
+            {
+              "field": "titre",
+              "roles": [
+                "label"
+              ]
+            },
+            {
+              "field": "quand",
+              "roles": [
+                "start"
+              ]
+            },
+            {
+              "field": "detail",
+              "roles": [
+                "description"
+              ]
+            },
+            {
+              "field": "couleur",
+              "roles": [
+                "color"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "discussion",
+        "name": "discussion",
+        "type": "comments",
+        "x": 14,
+        "y": 5,
+        "w": 10,
+        "h": 13,
+        "props": {
+          "title": {
+            "fr": "Commentaires",
+            "en": "Comments"
+          },
+          "order": "desc"
+        },
+        "data": {
+          "store": "commentaires",
+          "fields": [
+            {
+              "field": "texte",
+              "roles": [
+                "description"
+              ]
+            },
+            {
+              "field": "auteur",
+              "roles": [
+                "label"
+              ]
+            },
+            {
+              "field": "le",
+              "roles": [
+                "start"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "nonVisual": [
+      {
+        "id": "store-evenements",
+        "type": "store",
+        "name": "evenements",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "list",
+          "fields": [
+            {
+              "field": "id",
+              "type": "integer",
+              "hidden": true
+            },
+            {
+              "field": "quand",
+              "type": "datetime",
+              "header": {
+                "fr": "Quand",
+                "en": "When"
+              }
+            },
+            {
+              "field": "titre",
+              "type": "text",
+              "header": {
+                "fr": "Titre",
+                "en": "Title"
+              }
+            },
+            {
+              "field": "detail",
+              "type": "text",
+              "header": {
+                "fr": "Détail",
+                "en": "Detail"
+              }
+            },
+            {
+              "field": "couleur",
+              "type": "text",
+              "header": {
+                "fr": "Couleur",
+                "en": "Color"
+              }
+            }
+          ],
+          "data": {
+            "fr": [
+              {
+                "id": 1,
+                "quand": "2026-12-10T09:12:00",
+                "titre": "Version 2.4 mise en ligne",
+                "detail": "Par Hugo · 3 correctifs, export PDF",
+                "couleur": "success"
+              },
+              {
+                "id": 2,
+                "quand": "2026-12-09T16:40:00",
+                "titre": "Nouveau client : Domaine Chapuis",
+                "detail": "Par Sarah · contrat Sérénité",
+                "couleur": "primary"
+              },
+              {
+                "id": 3,
+                "quand": "2026-12-09T11:05:00",
+                "titre": "Incident résolu",
+                "detail": "Par Julien · lenteurs de la recherche",
+                "couleur": "warning"
+              },
+              {
+                "id": 4,
+                "quand": "2026-12-08T14:20:00",
+                "titre": "Réunion de lancement",
+                "detail": "Projet « Nouveau site »",
+                "couleur": "info"
+              },
+              {
+                "id": 5,
+                "quand": "2026-12-07T10:00:00",
+                "titre": "Sauvegarde mensuelle vérifiée",
+                "detail": "Restauration testée en 12 min",
+                "couleur": "neutral"
+              }
+            ],
+            "en": [
+              {
+                "id": 1,
+                "quand": "2026-12-10T09:12:00",
+                "titre": "Version 2.4 released",
+                "detail": "By Hugo · 3 fixes, PDF export",
+                "couleur": "success"
+              },
+              {
+                "id": 2,
+                "quand": "2026-12-09T16:40:00",
+                "titre": "New customer: Domaine Chapuis",
+                "detail": "By Sarah · Serenity contract",
+                "couleur": "primary"
+              },
+              {
+                "id": 3,
+                "quand": "2026-12-09T11:05:00",
+                "titre": "Incident solved",
+                "detail": "By Julien · slow search",
+                "couleur": "warning"
+              },
+              {
+                "id": 4,
+                "quand": "2026-12-08T14:20:00",
+                "titre": "Kick-off meeting",
+                "detail": "“New website” project",
+                "couleur": "info"
+              },
+              {
+                "id": 5,
+                "quand": "2026-12-07T10:00:00",
+                "titre": "Monthly backup checked",
+                "detail": "Restore tested in 12 min",
+                "couleur": "neutral"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "store-commentaires",
+        "type": "store",
+        "name": "commentaires",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "list",
+          "fields": [
+            {
+              "field": "id",
+              "type": "integer",
+              "hidden": true
+            },
+            {
+              "field": "texte",
+              "type": "text",
+              "header": {
+                "fr": "Texte",
+                "en": "Text"
+              }
+            },
+            {
+              "field": "auteur",
+              "type": "text",
+              "header": {
+                "fr": "Auteur",
+                "en": "Author"
+              }
+            },
+            {
+              "field": "le",
+              "type": "datetime",
+              "header": {
+                "fr": "Le",
+                "en": "On"
+              }
+            }
+          ],
+          "data": {
+            "fr": [
+              {
+                "id": 1,
+                "texte": "Bravo pour la 2.4, l’export PDF est très attendu.",
+                "auteur": "Claire",
+                "le": "2026-12-10T09:30:00"
+              },
+              {
+                "id": 2,
+                "texte": "Je prépare la démo pour le Domaine Chapuis jeudi.",
+                "auteur": "Sarah",
+                "le": "2026-12-09T17:02:00"
+              },
+              {
+                "id": 3,
+                "texte": "La recherche répond de nouveau en moins de 200 ms.",
+                "auteur": "Julien",
+                "le": "2026-12-09T11:20:00"
+              }
+            ],
+            "en": [
+              {
+                "id": 1,
+                "texte": "Well done on 2.4, PDF export was much awaited.",
+                "auteur": "Claire",
+                "le": "2026-12-10T09:30:00"
+              },
+              {
+                "id": 2,
+                "texte": "Preparing the Domaine Chapuis demo for Thursday.",
+                "auteur": "Sarah",
+                "le": "2026-12-09T17:02:00"
+              },
+              {
+                "id": 3,
+                "texte": "Search answers in under 200 ms again.",
+                "auteur": "Julien",
+                "le": "2026-12-09T11:20:00"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

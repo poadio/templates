@@ -1,0 +1,30 @@
+{
+  "type": "page",
+  "id": "profil",
+  "version": 1,
+  "title": {
+    "fr": "Profil",
+    "en": "Profile"
+  },
+  "description": {
+    "fr": "L’utilisateur et ses informations : photo, nom, coordonnées, présentation, enregistrement.",
+    "en": "The user and their details: photo, name, contact details, bio, saving."
+  },
+  "tags": [
+    "profil",
+    "profile",
+    "compte",
+    "account",
+    "utilisateur",
+    "user",
+    "avatar",
+    "moi",
+    "me"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "account",
+  "order": 10,
+  "icon": "user"
+}

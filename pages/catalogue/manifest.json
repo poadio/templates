@@ -1,0 +1,32 @@
+{
+  "type": "page",
+  "id": "catalogue",
+  "version": 1,
+  "title": {
+    "fr": "Catalogue",
+    "en": "Catalog"
+  },
+  "description": {
+    "fr": "Des fiches en grille avec recherche et filtres : produits, offres, ressources.",
+    "en": "Cards in a grid with search and filters: products, offers, resources."
+  },
+  "tags": [
+    "catalogue",
+    "catalog",
+    "galerie",
+    "gallery",
+    "cartes",
+    "cards",
+    "produits",
+    "products",
+    "boutique",
+    "shop",
+    "grille"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "content",
+  "order": 10,
+  "icon": "grid-2x2"
+}

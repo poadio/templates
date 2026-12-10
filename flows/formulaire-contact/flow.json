@@ -1,0 +1,124 @@
+{
+  "name": "formulaire-contact",
+  "title": "Formulaire de contact",
+  "inputs": [
+    {
+      "name": "email",
+      "type": "text",
+      "required": false,
+      "description": "Adresse de la personne qui écrit"
+    },
+    {
+      "name": "nom",
+      "type": "text",
+      "required": false,
+      "default": "",
+      "description": "Son nom"
+    },
+    {
+      "name": "message",
+      "type": "text",
+      "required": true,
+      "description": "Le message"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "name": "recu",
+      "type": "trigger",
+      "trigger": {
+        "kind": "webhook",
+        "limit": 30
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "s2",
+      "name": "adresse",
+      "type": "if",
+      "params": {
+        "left": "{{ input.email }}",
+        "op": "contains",
+        "right": "@"
+      },
+      "position": {
+        "x": 260,
+        "y": 0
+      }
+    },
+    {
+      "id": "s3",
+      "name": "prevenir",
+      "type": "email",
+      "params": {
+        "to": "{{ vars.CONTACT_EMAIL }}",
+        "replyTo": "{{ input.email }}",
+        "subject": "Contact : {{ = coalesce(input.nom, input.email) }}",
+        "text": "{{ input.message }}\n\n— {{ input.nom }} <{{ input.email }}>",
+        "tag": "contact"
+      },
+      "retry": {
+        "count": 2,
+        "delaySeconds": 30,
+        "backoff": "exponential"
+      },
+      "position": {
+        "x": 520,
+        "y": -80
+      }
+    },
+    {
+      "id": "s4",
+      "name": "reponse",
+      "type": "set",
+      "params": {
+        "values": {
+          "ok": true
+        }
+      },
+      "position": {
+        "x": 780,
+        "y": -80
+      }
+    },
+    {
+      "id": "s5",
+      "name": "refus",
+      "type": "set",
+      "params": {
+        "values": {
+          "ok": false,
+          "erreur": "adresse e-mail manquante ou invalide"
+        }
+      },
+      "position": {
+        "x": 520,
+        "y": 80
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "s1",
+      "to": "s2"
+    },
+    {
+      "from": "s2",
+      "port": "true",
+      "to": "s3"
+    },
+    {
+      "from": "s3",
+      "to": "s4"
+    },
+    {
+      "from": "s2",
+      "port": "false",
+      "to": "s5"
+    }
+  ]
+}

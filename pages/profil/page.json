@@ -1,0 +1,331 @@
+{
+  "page": {
+    "title": {
+      "fr": "Mon profil",
+      "en": "My profile"
+    },
+    "path": {
+      "fr": "/profil",
+      "en": "/profile"
+    }
+  },
+  "rebind": [
+    {
+      "store": "profil",
+      "main": true,
+      "hint": {
+        "fr": "La fiche de l’utilisateur connecté (une table profils filtrée sur user.id).",
+        "en": "The signed-in user’s record (a profiles table filtered on user.id)."
+      }
+    }
+  ],
+  "fragment": {
+    "items": [
+      {
+        "id": "photo",
+        "name": "photo",
+        "type": "avatar",
+        "x": 0,
+        "y": 0,
+        "w": 2,
+        "h": 2,
+        "props": {
+          "size": "lg",
+          "text": "Camille Durand"
+        }
+      },
+      {
+        "id": "nomaffiche",
+        "name": "nomAffiche",
+        "type": "heading",
+        "x": 2,
+        "y": 0,
+        "w": 14,
+        "h": 1,
+        "props": {
+          "level": "h1"
+        },
+        "data": {
+          "store": "profil",
+          "field": "nom"
+        }
+      },
+      {
+        "id": "poste",
+        "name": "poste",
+        "type": "text",
+        "x": 2,
+        "y": 1,
+        "w": 14,
+        "h": 1,
+        "props": {
+          "tone": "muted"
+        },
+        "data": {
+          "store": "profil",
+          "field": "poste"
+        }
+      },
+      {
+        "id": "role",
+        "name": "role",
+        "type": "tag",
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 1,
+        "props": {
+          "value": {
+            "fr": "Administratrice",
+            "en": "Administrator"
+          },
+          "severity": "info",
+          "rounded": true
+        }
+      },
+      {
+        "id": "separation",
+        "name": "separation",
+        "type": "divider",
+        "x": 0,
+        "y": 2,
+        "w": 24,
+        "h": 1,
+        "props": {}
+      },
+      {
+        "id": "nom",
+        "name": "nom",
+        "type": "field",
+        "x": 0,
+        "y": 3,
+        "w": 12,
+        "h": 2,
+        "props": {
+          "label": {
+            "fr": "Nom complet",
+            "en": "Full name"
+          },
+          "required": true
+        },
+        "data": {
+          "store": "profil",
+          "field": "nom"
+        }
+      },
+      {
+        "id": "postechamp",
+        "name": "posteChamp",
+        "type": "field",
+        "x": 12,
+        "y": 3,
+        "w": 12,
+        "h": 2,
+        "props": {
+          "label": {
+            "fr": "Poste",
+            "en": "Job title"
+          }
+        },
+        "data": {
+          "store": "profil",
+          "field": "poste"
+        }
+      },
+      {
+        "id": "email",
+        "name": "email",
+        "type": "field",
+        "x": 0,
+        "y": 5,
+        "w": 12,
+        "h": 2,
+        "props": {
+          "label": {
+            "fr": "E-mail",
+            "en": "Email"
+          },
+          "inputType": "email",
+          "readonly": true,
+          "hint": {
+            "fr": "Pour la changer, écrivez à l’administrateur.",
+            "en": "To change it, write to the administrator."
+          }
+        },
+        "data": {
+          "store": "profil",
+          "field": "email"
+        }
+      },
+      {
+        "id": "telephone",
+        "name": "telephone",
+        "type": "field",
+        "x": 12,
+        "y": 5,
+        "w": 12,
+        "h": 2,
+        "props": {
+          "label": {
+            "fr": "Téléphone",
+            "en": "Phone"
+          },
+          "inputType": "tel"
+        },
+        "data": {
+          "store": "profil",
+          "field": "telephone"
+        }
+      },
+      {
+        "id": "bio",
+        "name": "bio",
+        "type": "textarea",
+        "x": 0,
+        "y": 7,
+        "w": 24,
+        "h": 3,
+        "props": {
+          "label": {
+            "fr": "Présentation",
+            "en": "About me"
+          },
+          "maxLength": 400
+        },
+        "data": {
+          "store": "profil",
+          "field": "bio"
+        }
+      },
+      {
+        "id": "annuler",
+        "name": "annuler",
+        "type": "button",
+        "x": 14,
+        "y": 10,
+        "w": 5,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Annuler",
+            "en": "Cancel"
+          },
+          "variant": "outline",
+          "severity": "secondary"
+        },
+        "events": {
+          "click": [
+            {
+              "store": "profil",
+              "method": "revert"
+            }
+          ]
+        }
+      },
+      {
+        "id": "enregistrer",
+        "name": "enregistrer",
+        "type": "button",
+        "x": 19,
+        "y": 10,
+        "w": 5,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Enregistrer",
+            "en": "Save"
+          },
+          "icon": "save"
+        },
+        "events": {
+          "click": [
+            {
+              "store": "profil",
+              "method": "save",
+              "onSuccess": [
+                {
+                  "ui": "toast",
+                  "severity": "success",
+                  "summary": {
+                    "fr": "Profil enregistré",
+                    "en": "Profile saved"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "nonVisual": [
+      {
+        "id": "store-profil",
+        "type": "store",
+        "name": "profil",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "object",
+          "fields": [
+            {
+              "field": "nom",
+              "type": "text",
+              "header": {
+                "fr": "Nom",
+                "en": "Name"
+              }
+            },
+            {
+              "field": "poste",
+              "type": "text",
+              "header": {
+                "fr": "Poste",
+                "en": "Item"
+              }
+            },
+            {
+              "field": "email",
+              "type": "text",
+              "header": {
+                "fr": "E-mail",
+                "en": "Email"
+              }
+            },
+            {
+              "field": "telephone",
+              "type": "text",
+              "header": {
+                "fr": "Téléphone",
+                "en": "Phone"
+              }
+            },
+            {
+              "field": "bio",
+              "type": "text",
+              "header": {
+                "fr": "Présentation",
+                "en": "About me"
+              }
+            }
+          ],
+          "data": {
+            "fr": {
+              "nom": "Camille Durand",
+              "poste": "Responsable des opérations",
+              "email": "camille.durand@atelier.example",
+              "telephone": "06 12 34 56 78",
+              "bio": "Douze ans dans la maintenance du bâtiment. J’organise les plannings et je suis votre contact pour les contrats."
+            },
+            "en": {
+              "nom": "Camille Durand",
+              "poste": "Operations manager",
+              "email": "camille.durand@atelier.example",
+              "telephone": "+33 6 12 34 56 78",
+              "bio": "Twelve years in building maintenance. I organise schedules and I am your contact for contracts."
+            }
+          }
+        }
+      }
+    ]
+  }
+}

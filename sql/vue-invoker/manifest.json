@@ -1,0 +1,24 @@
+{
+  "type": "sql",
+  "id": "vue-invoker",
+  "version": 1,
+  "kind": "view",
+  "title": {
+    "fr": "Vue servie par l’API (security_invoker)",
+    "en": "API-served view (security_invoker)"
+  },
+  "description": {
+    "fr": "Une vue d’agrégats mensuels qui respecte le RLS de l’appelant grâce à security_invoker, condition pour que poad la serve.",
+    "en": "A monthly aggregate view that honours the caller’s RLS through security_invoker, which poad requires to serve it."
+  },
+  "tags": [
+    "vue",
+    "view",
+    "security_invoker",
+    "agrégat",
+    "rls",
+    "api"
+  ],
+  "min_engine": "0.92.58",
+  "license": "MIT"
+}

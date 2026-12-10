@@ -1,0 +1,31 @@
+{
+  "type": "page",
+  "id": "kanban",
+  "version": 1,
+  "title": {
+    "fr": "Kanban",
+    "en": "Kanban"
+  },
+  "description": {
+    "fr": "Les tâches en colonnes par statut, à faire glisser d’une colonne à l’autre.",
+    "en": "Tasks in columns by status, dragged from one column to the next."
+  },
+  "tags": [
+    "kanban",
+    "taches",
+    "tasks",
+    "tableau",
+    "board",
+    "colonnes",
+    "statut",
+    "projet",
+    "project",
+    "agile"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "organization",
+  "order": 10,
+  "icon": "kanban"
+}

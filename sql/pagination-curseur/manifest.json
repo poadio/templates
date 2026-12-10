@@ -1,0 +1,24 @@
+{
+  "type": "sql",
+  "id": "pagination-curseur",
+  "version": 1,
+  "kind": "query",
+  "title": {
+    "fr": "Pagination par curseur",
+    "en": "Cursor (keyset) pagination"
+  },
+  "description": {
+    "fr": "Lire page après page à partir de la dernière ligne vue plutôt qu’avec OFFSET : rapide et stable quand des lignes arrivent.",
+    "en": "Read page after page from the last row seen instead of OFFSET: fast and stable while rows keep arriving."
+  },
+  "tags": [
+    "pagination",
+    "keyset",
+    "curseur",
+    "cursor",
+    "performance",
+    "index"
+  ],
+  "min_engine": "0.92.58",
+  "license": "MIT"
+}

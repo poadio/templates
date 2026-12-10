@@ -1,0 +1,29 @@
+{
+  "type": "page",
+  "id": "parametres",
+  "version": 1,
+  "title": {
+    "fr": "Paramètres",
+    "en": "Settings"
+  },
+  "description": {
+    "fr": "Les réglages rangés en sections : compte, notifications, préférences, avec un seul enregistrement.",
+    "en": "Settings grouped in sections: account, notifications, preferences, with a single save."
+  },
+  "tags": [
+    "parametres",
+    "settings",
+    "reglages",
+    "preferences",
+    "options",
+    "configuration",
+    "notifications",
+    "langue"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "account",
+  "order": 20,
+  "icon": "settings"
+}

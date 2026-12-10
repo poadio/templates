@@ -1,0 +1,24 @@
+{
+  "type": "sql",
+  "id": "rpc-statistiques",
+  "version": 1,
+  "kind": "function",
+  "title": {
+    "fr": "Fonction RPC : statistiques",
+    "en": "RPC function: statistics"
+  },
+  "description": {
+    "fr": "Une fonction en lecture appelée par l’API (client.rpc) qui rend un JSON de comptes, en gardant le RLS (security invoker) et fermée aux anonymes.",
+    "en": "A read-only function called through the API (client.rpc) returning JSON counts, keeping RLS (security invoker) and closed to anonymous users."
+  },
+  "tags": [
+    "rpc",
+    "fonction",
+    "function",
+    "json",
+    "statistiques",
+    "api"
+  ],
+  "min_engine": "0.92.58",
+  "license": "MIT"
+}

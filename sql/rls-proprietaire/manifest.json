@@ -1,0 +1,24 @@
+{
+  "type": "sql",
+  "id": "rls-proprietaire",
+  "version": 1,
+  "kind": "policy",
+  "title": {
+    "fr": "RLS : propriétaire de la ligne",
+    "en": "RLS: row owner"
+  },
+  "description": {
+    "fr": "Chaque utilisateur ne voit, ne crée, ne modifie et ne supprime que ses propres lignes (owner_id = auth.uid()).",
+    "en": "Each user only reads, creates, updates and deletes their own rows (owner_id = auth.uid())."
+  },
+  "tags": [
+    "rls",
+    "politique",
+    "policy",
+    "propriétaire",
+    "owner",
+    "auth.uid"
+  ],
+  "min_engine": "0.92.58",
+  "license": "MIT"
+}

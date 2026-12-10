@@ -1,0 +1,24 @@
+{
+  "type": "flow",
+  "id": "rapport-hebdomadaire",
+  "version": 1,
+  "title": {
+    "fr": "Rapport hebdomadaire par e-mail",
+    "en": "Weekly e-mail report"
+  },
+  "description": {
+    "fr": "Chaque lundi à 7 h, compte les comptes créés et les connexions de la semaine dans la base du projet, puis envoie le résumé par e-mail (RAPPORT_EMAIL).",
+    "en": "Every Monday at 7 a.m., counts the accounts created and the sign-ins of the week in the project database, then e-mails the summary (RAPPORT_EMAIL)."
+  },
+  "tags": [
+    "cron",
+    "rapport",
+    "report",
+    "sql",
+    "postgres",
+    "e-mail",
+    "hebdomadaire"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT"
+}

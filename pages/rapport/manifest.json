@@ -1,0 +1,30 @@
+{
+  "type": "page",
+  "id": "rapport",
+  "version": 1,
+  "title": {
+    "fr": "Rapport",
+    "en": "Report"
+  },
+  "description": {
+    "fr": "Un rapport à lire et imprimer : synthèse, budget consommé, courbe et tableau détaillé avec total.",
+    "en": "A report to read and print: summary, budget used, curve and detailed table with total."
+  },
+  "tags": [
+    "rapport",
+    "report",
+    "bilan",
+    "synthese",
+    "summary",
+    "budget",
+    "imprimer",
+    "print",
+    "export"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "steering",
+  "order": 20,
+  "icon": "file-spreadsheet"
+}

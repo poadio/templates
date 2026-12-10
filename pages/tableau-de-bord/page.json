@@ -1,0 +1,649 @@
+{
+  "page": {
+    "title": {
+      "fr": "Tableau de bord",
+      "en": "Dashboard"
+    },
+    "path": {
+      "fr": "/tableau-de-bord",
+      "en": "/dashboard"
+    }
+  },
+  "rebind": [
+    {
+      "store": "commandes",
+      "main": true,
+      "hint": {
+        "fr": "Vos commandes (montant, canal, date, client) : les chiffres clés en font la somme.",
+        "en": "Your orders (amount, channel, date, customer): the key figures add them up."
+      }
+    },
+    {
+      "store": "ventesMois",
+      "hint": {
+        "fr": "Une vue ou une fonction qui totalise par mois (mois, montant).",
+        "en": "A view or function totalling by month (month, amount)."
+      }
+    },
+    {
+      "store": "canaux",
+      "hint": {
+        "fr": "Total par canal (canal, montant).",
+        "en": "Total by channel (channel, amount)."
+      }
+    }
+  ],
+  "fragment": {
+    "items": [
+      {
+        "id": "titre",
+        "name": "titre",
+        "type": "heading",
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Activité de décembre",
+            "en": "December activity"
+          },
+          "level": "h1"
+        }
+      },
+      {
+        "id": "periode",
+        "name": "periode",
+        "type": "segmented",
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 1,
+        "props": {
+          "options": {
+            "fr": [
+              "Mois",
+              "Trimestre",
+              "Année"
+            ],
+            "en": [
+              "Month",
+              "Quarter",
+              "Year"
+            ]
+          },
+          "size": "sm"
+        }
+      },
+      {
+        "id": "chiffre",
+        "name": "chiffre",
+        "type": "kpi",
+        "x": 0,
+        "y": 1,
+        "w": 6,
+        "h": 3,
+        "props": {
+          "label": {
+            "fr": "Chiffre d’affaires",
+            "en": "Revenue"
+          },
+          "format": "currency",
+          "currency": "EUR",
+          "decimals": 0,
+          "aggregate": "sum",
+          "previous": "43680",
+          "caption": {
+            "fr": "vs novembre",
+            "en": "vs November"
+          }
+        },
+        "data": {
+          "store": "commandes",
+          "field": "montant"
+        }
+      },
+      {
+        "id": "nombre",
+        "name": "nombre",
+        "type": "kpi",
+        "x": 6,
+        "y": 1,
+        "w": 6,
+        "h": 3,
+        "props": {
+          "label": {
+            "fr": "Commandes",
+            "en": "Orders"
+          },
+          "aggregate": "count",
+          "previous": "8",
+          "caption": {
+            "fr": "vs novembre",
+            "en": "vs November"
+          }
+        },
+        "data": {
+          "store": "commandes",
+          "field": "montant"
+        }
+      },
+      {
+        "id": "panier",
+        "name": "panier",
+        "type": "kpi",
+        "x": 12,
+        "y": 1,
+        "w": 6,
+        "h": 3,
+        "props": {
+          "label": {
+            "fr": "Panier moyen",
+            "en": "Average order"
+          },
+          "format": "currency",
+          "currency": "EUR",
+          "decimals": 0,
+          "aggregate": "avg",
+          "previous": "4900",
+          "caption": {
+            "fr": "vs novembre",
+            "en": "vs November"
+          }
+        },
+        "data": {
+          "store": "commandes",
+          "field": "montant"
+        }
+      },
+      {
+        "id": "retours",
+        "name": "retours",
+        "type": "kpi",
+        "x": 18,
+        "y": 1,
+        "w": 6,
+        "h": 3,
+        "props": {
+          "label": {
+            "fr": "Taux de retour",
+            "en": "Return rate"
+          },
+          "format": "percent",
+          "decimals": 1,
+          "value": "0.024",
+          "previous": "0.031",
+          "goodWhen": "down",
+          "caption": {
+            "fr": "vs novembre",
+            "en": "vs November"
+          }
+        }
+      },
+      {
+        "id": "evolution",
+        "name": "evolution",
+        "type": "chart",
+        "x": 0,
+        "y": 4,
+        "w": 16,
+        "h": 8,
+        "props": {
+          "chartType": "bar",
+          "series": {
+            "fr": "Chiffre d’affaires",
+            "en": "Revenue"
+          },
+          "ariaLabel": {
+            "fr": "Chiffre d’affaires des six derniers mois",
+            "en": "Revenue over the last six months"
+          }
+        },
+        "data": {
+          "store": "ventesMois",
+          "fields": [
+            {
+              "field": "mois",
+              "roles": [
+                "label"
+              ]
+            },
+            {
+              "field": "montant",
+              "roles": [
+                "value"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "repartition",
+        "name": "repartition",
+        "type": "chart",
+        "x": 16,
+        "y": 4,
+        "w": 8,
+        "h": 8,
+        "props": {
+          "chartType": "doughnut",
+          "series": {
+            "fr": "Par canal",
+            "en": "By channel"
+          },
+          "ariaLabel": {
+            "fr": "Répartition par canal",
+            "en": "Split by channel"
+          }
+        },
+        "data": {
+          "store": "canaux",
+          "fields": [
+            {
+              "field": "canal",
+              "roles": [
+                "label"
+              ]
+            },
+            {
+              "field": "montant",
+              "roles": [
+                "value"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "titredernieres",
+        "name": "titreDernieres",
+        "type": "heading",
+        "x": 0,
+        "y": 12,
+        "w": 24,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Dernières commandes",
+            "en": "Latest orders"
+          },
+          "level": "h2"
+        }
+      },
+      {
+        "id": "dernieres",
+        "name": "dernieres",
+        "type": "table",
+        "x": 0,
+        "y": 13,
+        "w": 24,
+        "h": 7,
+        "props": {
+          "dense": true
+        },
+        "data": {
+          "store": "commandes",
+          "fields": [
+            {
+              "field": "numero",
+              "type": "text",
+              "header": {
+                "fr": "N°",
+                "en": "No."
+              }
+            },
+            {
+              "field": "date",
+              "type": "date",
+              "header": {
+                "fr": "Date",
+                "en": "Date"
+              }
+            },
+            {
+              "field": "client",
+              "type": "text",
+              "header": {
+                "fr": "Client",
+                "en": "Customer"
+              }
+            },
+            {
+              "field": "canal",
+              "type": "text",
+              "header": {
+                "fr": "Canal",
+                "en": "Channel"
+              }
+            },
+            {
+              "field": "montant",
+              "type": "number",
+              "header": {
+                "fr": "Montant",
+                "en": "Amount"
+              },
+              "format": {
+                "currency": "EUR",
+                "decimals": 0
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "nonVisual": [
+      {
+        "id": "store-commandes",
+        "type": "store",
+        "name": "commandes",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "list",
+          "fields": [
+            {
+              "field": "id",
+              "type": "integer",
+              "hidden": true
+            },
+            {
+              "field": "numero",
+              "type": "text",
+              "header": {
+                "fr": "N°",
+                "en": "No."
+              }
+            },
+            {
+              "field": "client",
+              "type": "text",
+              "header": {
+                "fr": "Client",
+                "en": "Customer"
+              }
+            },
+            {
+              "field": "canal",
+              "type": "text",
+              "header": {
+                "fr": "Canal",
+                "en": "Channel"
+              }
+            },
+            {
+              "field": "date",
+              "type": "date",
+              "header": {
+                "fr": "Date",
+                "en": "Date"
+              }
+            },
+            {
+              "field": "montant",
+              "type": "number",
+              "header": {
+                "fr": "Montant",
+                "en": "Amount"
+              },
+              "format": {
+                "currency": "EUR",
+                "decimals": 0
+              }
+            }
+          ],
+          "data": [
+            {
+              "id": 1,
+              "numero": "C-1052",
+              "client": "Hôtel Beauséjour",
+              "canal": "Boutique en ligne",
+              "date": "2026-12-09",
+              "montant": 6420
+            },
+            {
+              "id": 2,
+              "numero": "C-1051",
+              "client": "Cabinet Roux",
+              "canal": "Commercial",
+              "date": "2026-12-08",
+              "montant": 3150
+            },
+            {
+              "id": 3,
+              "numero": "C-1050",
+              "client": "Atelier Vernet",
+              "canal": "Boutique en ligne",
+              "date": "2026-12-08",
+              "montant": 5890
+            },
+            {
+              "id": 4,
+              "numero": "C-1049",
+              "client": "Pharmacie du Parc",
+              "canal": "Revendeur",
+              "date": "2026-12-05",
+              "montant": 4210
+            },
+            {
+              "id": 5,
+              "numero": "C-1048",
+              "client": "Boulangerie Martin",
+              "canal": "Commercial",
+              "date": "2026-12-04",
+              "montant": 7600
+            },
+            {
+              "id": 6,
+              "numero": "C-1047",
+              "client": "Menuiserie Charvet",
+              "canal": "Revendeur",
+              "date": "2026-12-03",
+              "montant": 2980
+            },
+            {
+              "id": 7,
+              "numero": "C-1046",
+              "client": "Crèche Les Petits Pas",
+              "canal": "Boutique en ligne",
+              "date": "2026-12-02",
+              "montant": 3870
+            },
+            {
+              "id": 8,
+              "numero": "C-1045",
+              "client": "Domaine Chapuis",
+              "canal": "Commercial",
+              "date": "2026-12-02",
+              "montant": 9120
+            },
+            {
+              "id": 9,
+              "numero": "C-1044",
+              "client": "Garage des Alpes",
+              "canal": "Boutique en ligne",
+              "date": "2026-12-01",
+              "montant": 5680
+            }
+          ]
+        }
+      },
+      {
+        "id": "store-ventesmois",
+        "type": "store",
+        "name": "ventesMois",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "list",
+          "fields": [
+            {
+              "field": "id",
+              "type": "integer",
+              "hidden": true
+            },
+            {
+              "field": "mois",
+              "type": "text",
+              "header": {
+                "fr": "Mois",
+                "en": "Month"
+              }
+            },
+            {
+              "field": "montant",
+              "type": "number",
+              "header": {
+                "fr": "Montant",
+                "en": "Amount"
+              },
+              "format": {
+                "currency": "EUR",
+                "decimals": 0
+              }
+            }
+          ],
+          "data": {
+            "fr": [
+              {
+                "id": 1,
+                "mois": "Juil.",
+                "montant": 31200
+              },
+              {
+                "id": 2,
+                "mois": "Août",
+                "montant": 24800
+              },
+              {
+                "id": 3,
+                "mois": "Sept.",
+                "montant": 38900
+              },
+              {
+                "id": 4,
+                "mois": "Oct.",
+                "montant": 41500
+              },
+              {
+                "id": 5,
+                "mois": "Nov.",
+                "montant": 43680
+              },
+              {
+                "id": 6,
+                "mois": "Déc.",
+                "montant": 48920
+              }
+            ],
+            "en": [
+              {
+                "id": 1,
+                "mois": "Jul",
+                "montant": 31200
+              },
+              {
+                "id": 2,
+                "mois": "Aug",
+                "montant": 24800
+              },
+              {
+                "id": 3,
+                "mois": "Sep",
+                "montant": 38900
+              },
+              {
+                "id": 4,
+                "mois": "Oct",
+                "montant": 41500
+              },
+              {
+                "id": 5,
+                "mois": "Nov",
+                "montant": 43680
+              },
+              {
+                "id": 6,
+                "mois": "Dec",
+                "montant": 48920
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "store-canaux",
+        "type": "store",
+        "name": "canaux",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "list",
+          "fields": [
+            {
+              "field": "id",
+              "type": "integer",
+              "hidden": true
+            },
+            {
+              "field": "canal",
+              "type": "text",
+              "header": {
+                "fr": "Canal",
+                "en": "Channel"
+              }
+            },
+            {
+              "field": "montant",
+              "type": "number",
+              "header": {
+                "fr": "Montant",
+                "en": "Amount"
+              },
+              "format": {
+                "currency": "EUR",
+                "decimals": 0
+              }
+            }
+          ],
+          "data": {
+            "fr": [
+              {
+                "id": 1,
+                "canal": "Boutique en ligne",
+                "montant": 21860
+              },
+              {
+                "id": 2,
+                "canal": "Commercial",
+                "montant": 19870
+              },
+              {
+                "id": 3,
+                "canal": "Revendeur",
+                "montant": 7190
+              }
+            ],
+            "en": [
+              {
+                "id": 1,
+                "canal": "Online shop",
+                "montant": 21860
+              },
+              {
+                "id": 2,
+                "canal": "Sales team",
+                "montant": 19870
+              },
+              {
+                "id": 3,
+                "canal": "Reseller",
+                "montant": 7190
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

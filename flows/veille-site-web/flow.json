@@ -1,0 +1,86 @@
+{
+  "name": "veille-site-web",
+  "title": "Veille d’un site web",
+  "steps": [
+    {
+      "id": "s1",
+      "name": "horloge",
+      "type": "trigger",
+      "trigger": {
+        "kind": "cron",
+        "expression": "*/15 * * * *",
+        "timezone": "Europe/Paris"
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "s2",
+      "name": "appel",
+      "type": "connector",
+      "connector": "http-request@1.2.1",
+      "params": {
+        "url": "{{ vars.VEILLE_URL }}",
+        "method": "GET",
+        "fail_on_error": false,
+        "public_only": true
+      },
+      "retry": {
+        "count": 1,
+        "delaySeconds": 20,
+        "backoff": "fixed"
+      },
+      "timeoutSeconds": 60,
+      "position": {
+        "x": 260,
+        "y": 0
+      }
+    },
+    {
+      "id": "s3",
+      "name": "enPanne",
+      "type": "if",
+      "params": {
+        "left": "{{ steps.appel.status }}",
+        "op": "ne",
+        "right": 200
+      },
+      "position": {
+        "x": 520,
+        "y": 0
+      }
+    },
+    {
+      "id": "s4",
+      "name": "alerte",
+      "type": "email",
+      "params": {
+        "to": "{{ vars.VEILLE_EMAIL }}",
+        "subject": "Site injoignable : {{ vars.VEILLE_URL }}",
+        "text": "L’adresse {{ vars.VEILLE_URL }} a répondu {{ steps.appel.status }} (exécution {{ execution.id }}).",
+        "tag": "veille"
+      },
+      "position": {
+        "x": 780,
+        "y": -60
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "s1",
+      "to": "s2"
+    },
+    {
+      "from": "s2",
+      "to": "s3"
+    },
+    {
+      "from": "s3",
+      "port": "true",
+      "to": "s4"
+    }
+  ]
+}

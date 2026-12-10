@@ -1,0 +1,345 @@
+{
+  "page": {
+    "title": {
+      "fr": "Inventaire",
+      "en": "Inventory"
+    },
+    "path": {
+      "fr": "/inventaire",
+      "en": "/inventory"
+    }
+  },
+  "rebind": [
+    {
+      "store": "articles",
+      "main": true,
+      "hint": {
+        "fr": "Une table modifiable (droits d’écriture dans les politiques RLS).",
+        "en": "A writable table (write rights in the RLS policies)."
+      }
+    }
+  ],
+  "fragment": {
+    "items": [
+      {
+        "id": "titre",
+        "name": "titre",
+        "type": "heading",
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Inventaire",
+            "en": "Inventory"
+          },
+          "level": "h1"
+        }
+      },
+      {
+        "id": "ajouter",
+        "name": "ajouter",
+        "type": "button",
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Ajouter un article",
+            "en": "Add an item"
+          },
+          "icon": "plus",
+          "variant": "outline",
+          "severity": "secondary"
+        },
+        "events": {
+          "click": [
+            {
+              "store": "articles",
+              "method": "insert"
+            }
+          ]
+        }
+      },
+      {
+        "id": "enregistrer",
+        "name": "enregistrer",
+        "type": "button",
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Enregistrer",
+            "en": "Save"
+          },
+          "icon": "save"
+        },
+        "events": {
+          "click": [
+            {
+              "store": "articles",
+              "method": "save",
+              "onSuccess": [
+                {
+                  "ui": "toast",
+                  "severity": "success",
+                  "summary": {
+                    "fr": "Inventaire enregistré",
+                    "en": "Inventory saved"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "intro",
+        "name": "intro",
+        "type": "text",
+        "x": 0,
+        "y": 1,
+        "w": 24,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Double-cliquez une cellule pour la modifier ; Entrée valide, Échap annule.",
+            "en": "Double-click a cell to edit it; Enter confirms, Escape cancels."
+          },
+          "tone": "muted"
+        }
+      },
+      {
+        "id": "tableau",
+        "name": "tableau",
+        "type": "table",
+        "x": 0,
+        "y": 2,
+        "w": 24,
+        "h": 13,
+        "props": {
+          "editMode": "cell",
+          "showToolbar": true,
+          "showSearch": true,
+          "showExport": true,
+          "exportFilename": {
+            "fr": "inventaire",
+            "en": "inventory"
+          },
+          "showGrandTotal": true,
+          "grandTotalLabel": {
+            "fr": "Total",
+            "en": "Total"
+          },
+          "dense": true
+        },
+        "data": {
+          "store": "articles",
+          "fields": [
+            {
+              "field": "reference",
+              "type": "text",
+              "header": {
+                "fr": "Référence",
+                "en": "Reference"
+              }
+            },
+            {
+              "field": "designation",
+              "type": "text",
+              "header": {
+                "fr": "Désignation",
+                "en": "Description"
+              }
+            },
+            {
+              "field": "emplacement",
+              "type": "text",
+              "header": {
+                "fr": "Emplacement",
+                "en": "Location"
+              }
+            },
+            {
+              "field": "quantite",
+              "type": "integer",
+              "header": {
+                "fr": "Quantité",
+                "en": "Quantity"
+              }
+            },
+            {
+              "field": "prix_unitaire",
+              "type": "number",
+              "header": {
+                "fr": "Prix unitaire",
+                "en": "Unit price"
+              },
+              "format": {
+                "currency": "EUR",
+                "decimals": 2
+              }
+            },
+            {
+              "field": "seuil",
+              "type": "integer",
+              "header": {
+                "fr": "Seuil d’alerte",
+                "en": "Alert threshold"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "nonVisual": [
+      {
+        "id": "store-articles",
+        "type": "store",
+        "name": "articles",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "list",
+          "fields": [
+            {
+              "field": "id",
+              "type": "integer",
+              "hidden": true
+            },
+            {
+              "field": "reference",
+              "type": "text",
+              "header": {
+                "fr": "Référence",
+                "en": "Reference"
+              }
+            },
+            {
+              "field": "designation",
+              "type": "text",
+              "header": {
+                "fr": "Désignation",
+                "en": "Description"
+              }
+            },
+            {
+              "field": "emplacement",
+              "type": "text",
+              "header": {
+                "fr": "Emplacement",
+                "en": "Location"
+              }
+            },
+            {
+              "field": "quantite",
+              "type": "integer",
+              "header": {
+                "fr": "Quantité",
+                "en": "Quantity"
+              }
+            },
+            {
+              "field": "prix_unitaire",
+              "type": "number",
+              "header": {
+                "fr": "Prix unitaire",
+                "en": "Unit price"
+              },
+              "format": {
+                "currency": "EUR",
+                "decimals": 2
+              }
+            },
+            {
+              "field": "seuil",
+              "type": "integer",
+              "header": {
+                "fr": "Seuil d’alerte",
+                "en": "Alert threshold"
+              }
+            }
+          ],
+          "data": [
+            {
+              "id": 1,
+              "reference": "VIS-4X40",
+              "designation": "Vis bois 4 × 40 (boîte de 200)",
+              "emplacement": "A1",
+              "quantite": 36,
+              "prix_unitaire": 7.9,
+              "seuil": 10
+            },
+            {
+              "id": 2,
+              "reference": "CHV-8",
+              "designation": "Chevilles nylon 8 mm (100)",
+              "emplacement": "A2",
+              "quantite": 18,
+              "prix_unitaire": 5.4,
+              "seuil": 10
+            },
+            {
+              "id": 3,
+              "reference": "GAI-ICTA20",
+              "designation": "Gaine ICTA 20 mm (50 m)",
+              "emplacement": "B1",
+              "quantite": 6,
+              "prix_unitaire": 24.5,
+              "seuil": 4
+            },
+            {
+              "id": 4,
+              "reference": "CAB-25",
+              "designation": "Câble R2V 3G2,5 (100 m)",
+              "emplacement": "B2",
+              "quantite": 3,
+              "prix_unitaire": 139,
+              "seuil": 2
+            },
+            {
+              "id": 5,
+              "reference": "DISJ-16",
+              "designation": "Disjoncteur 16 A",
+              "emplacement": "C1",
+              "quantite": 42,
+              "prix_unitaire": 8.6,
+              "seuil": 20
+            },
+            {
+              "id": 6,
+              "reference": "INT-DIFF",
+              "designation": "Interrupteur différentiel 40 A 30 mA",
+              "emplacement": "C2",
+              "quantite": 7,
+              "prix_unitaire": 52,
+              "seuil": 5
+            },
+            {
+              "id": 7,
+              "reference": "SIL-TR",
+              "designation": "Silicone transparent 310 ml",
+              "emplacement": "D1",
+              "quantite": 24,
+              "prix_unitaire": 6.2,
+              "seuil": 12
+            },
+            {
+              "id": 8,
+              "reference": "MAS-RUB",
+              "designation": "Ruban de masquage 48 mm",
+              "emplacement": "D2",
+              "quantite": 15,
+              "prix_unitaire": 3.8,
+              "seuil": 10
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "flow",
+  "id": "aiguillage-demandes",
+  "version": 1,
+  "title": {
+    "fr": "Aiguillage des demandes",
+    "en": "Request routing"
+  },
+  "description": {
+    "fr": "Lancé depuis une application par un utilisateur connecté : la demande est aiguillée selon son type (incident, question, autre) et le flow rend la file et le délai de réponse annoncés.",
+    "en": "Started from an application by a signed-in user: the request is routed by type (incident, question, other) and the flow returns the queue and the promised response time."
+  },
+  "tags": [
+    "client",
+    "application",
+    "switch",
+    "aiguillage",
+    "routing",
+    "support"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT"
+}

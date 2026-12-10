@@ -1,0 +1,339 @@
+{
+  "page": {
+    "title": {
+      "fr": "Mes tâches",
+      "en": "My tasks"
+    },
+    "path": {
+      "fr": "/taches",
+      "en": "/tasks"
+    }
+  },
+  "rebind": [
+    {
+      "store": "taches",
+      "main": true,
+      "hint": {
+        "fr": "Les tâches (fait, titre, priorité, échéance) ; cocher enregistre.",
+        "en": "The tasks (done, title, priority, due date); ticking saves."
+      }
+    },
+    {
+      "store": "avancement",
+      "hint": {
+        "fr": "Une fiche avec le pourcentage fait (une vue qui compte).",
+        "en": "One record with the percentage done (a counting view)."
+      }
+    }
+  ],
+  "fragment": {
+    "items": [
+      {
+        "id": "titre",
+        "name": "titre",
+        "type": "heading",
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Mes tâches",
+            "en": "My tasks"
+          },
+          "level": "h1"
+        }
+      },
+      {
+        "id": "ajouter",
+        "name": "ajouter",
+        "type": "button",
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Ajouter une tâche",
+            "en": "Add a task"
+          },
+          "icon": "plus"
+        },
+        "events": {
+          "click": [
+            {
+              "store": "taches",
+              "method": "insert"
+            }
+          ]
+        }
+      },
+      {
+        "id": "avancementbarre",
+        "name": "avancementBarre",
+        "type": "progress",
+        "x": 0,
+        "y": 1,
+        "w": 24,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Avancement de la semaine",
+            "en": "This week’s progress"
+          },
+          "severity": "success"
+        },
+        "data": {
+          "store": "avancement",
+          "field": "pourcentage"
+        }
+      },
+      {
+        "id": "liste",
+        "name": "liste",
+        "type": "table",
+        "x": 0,
+        "y": 2,
+        "w": 24,
+        "h": 12,
+        "props": {
+          "editMode": "cell",
+          "editOnClick": "single",
+          "hoverable": true,
+          "emptyMessage": {
+            "fr": "Tout est fait. Bravo !",
+            "en": "All done. Well done!"
+          }
+        },
+        "data": {
+          "store": "taches",
+          "fields": [
+            {
+              "field": "fait",
+              "type": "boolean",
+              "header": {
+                "fr": "Fait",
+                "en": "Done"
+              }
+            },
+            {
+              "field": "titre",
+              "type": "text",
+              "header": {
+                "fr": "Titre",
+                "en": "Title"
+              }
+            },
+            {
+              "field": "priorite",
+              "type": "text",
+              "header": {
+                "fr": "Priorité",
+                "en": "Priority"
+              }
+            },
+            {
+              "field": "echeance",
+              "type": "date",
+              "header": {
+                "fr": "Échéance",
+                "en": "Due date"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "enregistrer",
+        "name": "enregistrer",
+        "type": "button",
+        "x": 18,
+        "y": 14,
+        "w": 6,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Enregistrer",
+            "en": "Save"
+          },
+          "icon": "save",
+          "variant": "outline",
+          "severity": "secondary"
+        },
+        "events": {
+          "click": [
+            {
+              "store": "taches",
+              "method": "save"
+            }
+          ]
+        }
+      }
+    ],
+    "nonVisual": [
+      {
+        "id": "store-taches",
+        "type": "store",
+        "name": "taches",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "list",
+          "fields": [
+            {
+              "field": "id",
+              "type": "integer",
+              "hidden": true
+            },
+            {
+              "field": "fait",
+              "type": "boolean",
+              "header": {
+                "fr": "Fait",
+                "en": "Done"
+              }
+            },
+            {
+              "field": "titre",
+              "type": "text",
+              "header": {
+                "fr": "Titre",
+                "en": "Title"
+              }
+            },
+            {
+              "field": "priorite",
+              "type": "text",
+              "header": {
+                "fr": "Priorité",
+                "en": "Priority"
+              }
+            },
+            {
+              "field": "echeance",
+              "type": "date",
+              "header": {
+                "fr": "Échéance",
+                "en": "Due date"
+              }
+            }
+          ],
+          "data": {
+            "fr": [
+              {
+                "id": 1,
+                "fait": true,
+                "titre": "Envoyer le devis à l’Atelier Vernet",
+                "priorite": "Haute",
+                "echeance": "2026-12-08"
+              },
+              {
+                "id": 2,
+                "fait": true,
+                "titre": "Relancer la facture C-1031",
+                "priorite": "Normale",
+                "echeance": "2026-12-09"
+              },
+              {
+                "id": 3,
+                "fait": false,
+                "titre": "Préparer la démo du jeudi",
+                "priorite": "Haute",
+                "echeance": "2026-12-10"
+              },
+              {
+                "id": 4,
+                "fait": false,
+                "titre": "Commander les disjoncteurs",
+                "priorite": "Normale",
+                "echeance": "2026-12-11"
+              },
+              {
+                "id": 5,
+                "fait": false,
+                "titre": "Mettre à jour le planning de janvier",
+                "priorite": "Basse",
+                "echeance": "2026-12-15"
+              },
+              {
+                "id": 6,
+                "fait": false,
+                "titre": "Rédiger le compte rendu du comité",
+                "priorite": "Normale",
+                "echeance": "2026-12-16"
+              }
+            ],
+            "en": [
+              {
+                "id": 1,
+                "fait": true,
+                "titre": "Send the quote to Atelier Vernet",
+                "priorite": "High",
+                "echeance": "2026-12-08"
+              },
+              {
+                "id": 2,
+                "fait": true,
+                "titre": "Chase invoice C-1031",
+                "priorite": "Normal",
+                "echeance": "2026-12-09"
+              },
+              {
+                "id": 3,
+                "fait": false,
+                "titre": "Prepare Thursday’s demo",
+                "priorite": "High",
+                "echeance": "2026-12-10"
+              },
+              {
+                "id": 4,
+                "fait": false,
+                "titre": "Order the circuit breakers",
+                "priorite": "Normal",
+                "echeance": "2026-12-11"
+              },
+              {
+                "id": 5,
+                "fait": false,
+                "titre": "Update the January schedule",
+                "priorite": "Low",
+                "echeance": "2026-12-15"
+              },
+              {
+                "id": 6,
+                "fait": false,
+                "titre": "Write the committee minutes",
+                "priorite": "Normal",
+                "echeance": "2026-12-16"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "store-avancement",
+        "type": "store",
+        "name": "avancement",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "object",
+          "fields": [
+            {
+              "field": "pourcentage",
+              "type": "number",
+              "default": 33,
+              "header": {
+                "fr": "Fait (%)",
+                "en": "Done (%)"
+              }
+            }
+          ],
+          "data": {
+            "pourcentage": 33
+          }
+        }
+      }
+    ]
+  }
+}

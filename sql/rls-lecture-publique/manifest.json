@@ -1,0 +1,24 @@
+{
+  "type": "sql",
+  "id": "rls-lecture-publique",
+  "version": 1,
+  "kind": "policy",
+  "title": {
+    "fr": "RLS : lecture publique, écriture authentifiée",
+    "en": "RLS: public read, authenticated write"
+  },
+  "description": {
+    "fr": "Tout le monde lit ce qui est publié, même sans compte ; seuls les utilisateurs connectés écrivent, chacun ses lignes.",
+    "en": "Everyone reads published rows, even without an account; only signed-in users write, each their own rows."
+  },
+  "tags": [
+    "rls",
+    "public",
+    "anon",
+    "lecture",
+    "read",
+    "blog"
+  ],
+  "min_engine": "0.92.58",
+  "license": "MIT"
+}

@@ -1,0 +1,10 @@
+select function_exposed('public.stats_taches', 'authenticated');
+select function_not_exposed('public.stats_taches', array['anon']);
+select create_user('alice');
+select create_user('bob');
+select act_as('alice');
+insert into public.taches_equipe (statut) values ('a_faire'), ('fait'), ('fait');
+select act_as('bob');
+insert into public.taches_equipe (statut) values ('en_cours');
+select act_as('alice');
+select is((select public.stats_taches() -> 'par_statut'), '{"a_faire": 1, "fait": 2}'::jsonb, 'Alice compte ses tâches seulement');

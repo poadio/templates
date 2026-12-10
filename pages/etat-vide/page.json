@@ -1,0 +1,147 @@
+{
+  "page": {
+    "title": {
+      "fr": "Projets",
+      "en": "Projects"
+    },
+    "path": {
+      "fr": "/projets",
+      "en": "/projects"
+    }
+  },
+  "rebind": [
+    {
+      "store": "projets",
+      "main": true,
+      "hint": {
+        "fr": "La table qui reste vide au début : l’encart disparaît dès la première ligne.",
+        "en": "The table that is empty at first: the box goes away with the first row."
+      }
+    }
+  ],
+  "fragment": {
+    "items": [
+      {
+        "id": "titre",
+        "name": "titre",
+        "type": "heading",
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Projets",
+            "en": "Projects"
+          },
+          "level": "h1"
+        }
+      },
+      {
+        "id": "nouveau",
+        "name": "nouveau",
+        "type": "button",
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Nouveau projet",
+            "en": "New project"
+          },
+          "icon": "plus"
+        },
+        "events": {
+          "click": [
+            {
+              "store": "projets",
+              "method": "insert"
+            }
+          ]
+        }
+      },
+      {
+        "id": "vide",
+        "name": "vide",
+        "type": "empty-state",
+        "x": 4,
+        "y": 2,
+        "w": 16,
+        "h": 8,
+        "props": {
+          "icon": "folder-plus",
+          "size": "lg",
+          "title": {
+            "fr": "Aucun projet pour l’instant",
+            "en": "No projects yet"
+          },
+          "text": {
+            "fr": "Créez votre premier projet : vous y rangerez tâches, documents et échanges avec le client.",
+            "en": "Create your first project: it will hold tasks, documents and exchanges with the customer."
+          },
+          "actionLabel": {
+            "fr": "Créer un projet",
+            "en": "Create a project"
+          },
+          "actionIcon": "plus"
+        },
+        "data": {
+          "store": "projets"
+        },
+        "events": {
+          "click": [
+            {
+              "store": "projets",
+              "method": "insert"
+            }
+          ]
+        }
+      }
+    ],
+    "nonVisual": [
+      {
+        "id": "store-projets",
+        "type": "store",
+        "name": "projets",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "list",
+          "fields": [
+            {
+              "field": "id",
+              "type": "integer",
+              "hidden": true
+            },
+            {
+              "field": "nom",
+              "type": "text",
+              "header": {
+                "fr": "Nom",
+                "en": "Name"
+              }
+            },
+            {
+              "field": "client",
+              "type": "text",
+              "header": {
+                "fr": "Client",
+                "en": "Customer"
+              }
+            },
+            {
+              "field": "echeance",
+              "type": "date",
+              "header": {
+                "fr": "Échéance",
+                "en": "Due date"
+              }
+            }
+          ],
+          "data": []
+        }
+      }
+    ]
+  }
+}

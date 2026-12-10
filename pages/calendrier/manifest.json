@@ -1,0 +1,30 @@
+{
+  "type": "page",
+  "id": "calendrier",
+  "version": 1,
+  "title": {
+    "fr": "Calendrier",
+    "en": "Calendar"
+  },
+  "description": {
+    "fr": "Les rendez-vous du mois, en vue mois, semaine ou agenda, et les prochains à côté.",
+    "en": "The month’s appointments, in month, week or agenda view, with the next ones alongside."
+  },
+  "tags": [
+    "calendrier",
+    "calendar",
+    "planning",
+    "agenda",
+    "rendez-vous",
+    "appointments",
+    "evenements",
+    "events",
+    "reservation"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "organization",
+  "order": 20,
+  "icon": "calendar-days"
+}
