@@ -1,0 +1,163 @@
+{
+  "name": "aiguillage-demandes",
+  "title": "Aiguillage des demandes",
+  "inputs": [
+    {
+      "name": "type",
+      "type": "text",
+      "required": true,
+      "description": "incident, question ou autre"
+    },
+    {
+      "name": "sujet",
+      "type": "text",
+      "required": true,
+      "description": "Le sujet de la demande"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "name": "demande",
+      "type": "trigger",
+      "trigger": {
+        "kind": "client",
+        "allow": "authenticated",
+        "limit": 60
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "s2",
+      "name": "selonType",
+      "type": "switch",
+      "params": {
+        "value": "{{ input.type }}",
+        "cases": [
+          {
+            "id": "incident",
+            "equals": "incident"
+          },
+          {
+            "id": "question",
+            "equals": "question"
+          }
+        ]
+      },
+      "position": {
+        "x": 260,
+        "y": 0
+      }
+    },
+    {
+      "id": "s3",
+      "name": "urgent",
+      "type": "set",
+      "params": {
+        "values": {
+          "file": "support",
+          "delai_heures": 4
+        }
+      },
+      "position": {
+        "x": 520,
+        "y": -120
+      }
+    },
+    {
+      "id": "s4",
+      "name": "faq",
+      "type": "set",
+      "params": {
+        "values": {
+          "file": "accueil",
+          "delai_heures": 24
+        }
+      },
+      "position": {
+        "x": 520,
+        "y": 0
+      }
+    },
+    {
+      "id": "s5",
+      "name": "divers",
+      "type": "set",
+      "params": {
+        "values": {
+          "file": "tri",
+          "delai_heures": 72
+        }
+      },
+      "position": {
+        "x": 520,
+        "y": 120
+      }
+    },
+    {
+      "id": "s6",
+      "name": "ensemble",
+      "type": "merge",
+      "position": {
+        "x": 780,
+        "y": 0
+      }
+    },
+    {
+      "id": "s7",
+      "name": "reponse",
+      "type": "set",
+      "params": {
+        "values": {
+          "sujet": "{{ input.sujet }}",
+          "demandeur": "{{ = coalesce(trigger.caller.email, 'inconnu') }}",
+          "aiguillage": "{{ steps.ensemble.inputs }}"
+        }
+      },
+      "position": {
+        "x": 1040,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "s1",
+      "to": "s2"
+    },
+    {
+      "from": "s2",
+      "port": "incident",
+      "to": "s3"
+    },
+    {
+      "from": "s2",
+      "port": "question",
+      "to": "s4"
+    },
+    {
+      "from": "s2",
+      "port": "default",
+      "to": "s5"
+    },
+    {
+      "from": "s3",
+      "to": "s6"
+    },
+    {
+      "from": "s4",
+      "to": "s6"
+    },
+    {
+      "from": "s5",
+      "to": "s6"
+    },
+    {
+      "from": "s6",
+      "to": "s7"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "page",
+  "id": "liste-taches",
+  "version": 1,
+  "title": {
+    "fr": "Liste de tâches",
+    "en": "To-do list"
+  },
+  "description": {
+    "fr": "Les tâches à cocher, avec priorité, échéance et l’avancement en haut.",
+    "en": "Tasks to tick off, with priority, due date and progress at the top."
+  },
+  "tags": [
+    "taches",
+    "tasks",
+    "todo",
+    "a faire",
+    "checklist",
+    "liste",
+    "echeance",
+    "due",
+    "priorite"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "organization",
+  "order": 30,
+  "icon": "list-checks"
+}

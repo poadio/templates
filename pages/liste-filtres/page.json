@@ -1,0 +1,367 @@
+{
+  "page": {
+    "title": {
+      "fr": "Clients",
+      "en": "Customers"
+    },
+    "path": {
+      "fr": "/clients",
+      "en": "/customers"
+    }
+  },
+  "rebind": [
+    {
+      "store": "clients",
+      "main": true,
+      "hint": {
+        "fr": "Vos lignes (une table du projet) : le tableau et les filtres suivent.",
+        "en": "Your rows (a project table): the table and filters follow."
+      }
+    }
+  ],
+  "fragment": {
+    "items": [
+      {
+        "id": "titre",
+        "name": "titre",
+        "type": "heading",
+        "x": 0,
+        "y": 0,
+        "w": 14,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Clients",
+            "en": "Customers"
+          },
+          "level": "h1"
+        }
+      },
+      {
+        "id": "nouveau",
+        "name": "nouveau",
+        "type": "button",
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Nouveau client",
+            "en": "New customer"
+          },
+          "icon": "plus"
+        },
+        "events": {
+          "click": [
+            {
+              "store": "clients",
+              "method": "insert"
+            }
+          ]
+        }
+      },
+      {
+        "id": "intro",
+        "name": "intro",
+        "type": "text",
+        "x": 0,
+        "y": 1,
+        "w": 18,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Tous vos clients, avec leur ville, leur statut et leur chiffre d’affaires de l’année.",
+            "en": "All your customers, with their city, status and revenue for the year."
+          },
+          "tone": "muted"
+        }
+      },
+      {
+        "id": "filtres",
+        "name": "filtres",
+        "type": "filter-bar",
+        "x": 0,
+        "y": 2,
+        "w": 24,
+        "h": 2,
+        "props": {
+          "searchPlaceholder": {
+            "fr": "Rechercher un client…",
+            "en": "Search customers…"
+          },
+          "filters": {
+            "fr": [
+              "ville=Ville|choice|Lyon,Grenoble,Annecy,Valence",
+              "statut=Statut|choice|Actif,Prospect,Inactif"
+            ],
+            "en": [
+              "ville=City|choice|Lyon,Grenoble,Annecy,Valence",
+              "statut=Status|choice|Actif,Prospect,Inactif"
+            ]
+          }
+        },
+        "data": {
+          "store": "clients"
+        }
+      },
+      {
+        "id": "tableau",
+        "name": "tableau",
+        "type": "table",
+        "x": 0,
+        "y": 4,
+        "w": 24,
+        "h": 11,
+        "props": {
+          "paginator": true,
+          "rows": 10,
+          "rowsPerPageOptions": "none",
+          "editMode": "row",
+          "emptyMessage": {
+            "fr": "Aucun client ne correspond.",
+            "en": "No customer matches."
+          }
+        },
+        "data": {
+          "store": "clients",
+          "fields": [
+            {
+              "field": "nom",
+              "type": "text",
+              "header": {
+                "fr": "Nom",
+                "en": "Name"
+              }
+            },
+            {
+              "field": "ville",
+              "type": "text",
+              "header": {
+                "fr": "Ville",
+                "en": "City"
+              }
+            },
+            {
+              "field": "statut",
+              "type": "text",
+              "header": {
+                "fr": "Statut",
+                "en": "Status"
+              }
+            },
+            {
+              "field": "telephone",
+              "type": "text",
+              "header": {
+                "fr": "Téléphone",
+                "en": "Phone"
+              }
+            },
+            {
+              "field": "ca_annee",
+              "type": "number",
+              "header": {
+                "fr": "CA 2026",
+                "en": "2026 revenue"
+              },
+              "format": {
+                "currency": "EUR",
+                "decimals": 0
+              }
+            },
+            {
+              "field": "client_depuis",
+              "type": "date",
+              "header": {
+                "fr": "Client depuis",
+                "en": "Customer since"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "nonVisual": [
+      {
+        "id": "store-clients",
+        "type": "store",
+        "name": "clients",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "list",
+          "fields": [
+            {
+              "field": "id",
+              "type": "integer",
+              "hidden": true
+            },
+            {
+              "field": "nom",
+              "type": "text",
+              "header": {
+                "fr": "Nom",
+                "en": "Name"
+              }
+            },
+            {
+              "field": "ville",
+              "type": "text",
+              "header": {
+                "fr": "Ville",
+                "en": "City"
+              }
+            },
+            {
+              "field": "statut",
+              "type": "text",
+              "header": {
+                "fr": "Statut",
+                "en": "Status"
+              }
+            },
+            {
+              "field": "telephone",
+              "type": "text",
+              "header": {
+                "fr": "Téléphone",
+                "en": "Phone"
+              }
+            },
+            {
+              "field": "ca_annee",
+              "type": "number",
+              "header": {
+                "fr": "CA 2026",
+                "en": "2026 revenue"
+              },
+              "format": {
+                "currency": "EUR",
+                "decimals": 0
+              }
+            },
+            {
+              "field": "client_depuis",
+              "type": "date",
+              "header": {
+                "fr": "Client depuis",
+                "en": "Customer since"
+              }
+            }
+          ],
+          "data": [
+            {
+              "id": 1,
+              "nom": "Boulangerie Martin",
+              "ville": "Lyon",
+              "statut": "Actif",
+              "telephone": "04 78 12 45 90",
+              "ca_annee": 18400,
+              "client_depuis": "2021-03-15"
+            },
+            {
+              "id": 2,
+              "nom": "Garage des Alpes",
+              "ville": "Grenoble",
+              "statut": "Prospect",
+              "telephone": "04 76 33 08 21",
+              "ca_annee": 0,
+              "client_depuis": "2026-11-02"
+            },
+            {
+              "id": 3,
+              "nom": "Cabinet Roux",
+              "ville": "Lyon",
+              "statut": "Actif",
+              "telephone": "04 72 60 11 37",
+              "ca_annee": 7250,
+              "client_depuis": "2019-06-01"
+            },
+            {
+              "id": 4,
+              "nom": "Fromagerie Paget",
+              "ville": "Annecy",
+              "statut": "Inactif",
+              "telephone": "04 50 45 72 18",
+              "ca_annee": 2980,
+              "client_depuis": "2018-09-20"
+            },
+            {
+              "id": 5,
+              "nom": "Atelier Vernet",
+              "ville": "Valence",
+              "statut": "Actif",
+              "telephone": "04 75 43 19 66",
+              "ca_annee": 12600,
+              "client_depuis": "2022-01-10"
+            },
+            {
+              "id": 6,
+              "nom": "Pharmacie du Parc",
+              "ville": "Grenoble",
+              "statut": "Actif",
+              "telephone": "04 76 87 52 03",
+              "ca_annee": 9840,
+              "client_depuis": "2020-05-04"
+            },
+            {
+              "id": 7,
+              "nom": "Librairie Mots Passants",
+              "ville": "Lyon",
+              "statut": "Prospect",
+              "telephone": "04 78 28 90 14",
+              "ca_annee": 0,
+              "client_depuis": "2026-10-18"
+            },
+            {
+              "id": 8,
+              "nom": "Hôtel Beauséjour",
+              "ville": "Annecy",
+              "statut": "Actif",
+              "telephone": "04 50 51 23 77",
+              "ca_annee": 23100,
+              "client_depuis": "2017-04-22"
+            },
+            {
+              "id": 9,
+              "nom": "Menuiserie Charvet",
+              "ville": "Valence",
+              "statut": "Actif",
+              "telephone": "04 75 81 30 49",
+              "ca_annee": 6420,
+              "client_depuis": "2023-02-27"
+            },
+            {
+              "id": 10,
+              "nom": "Opticien Lumière",
+              "ville": "Lyon",
+              "statut": "Inactif",
+              "telephone": "04 72 41 66 85",
+              "ca_annee": 1560,
+              "client_depuis": "2019-11-08"
+            },
+            {
+              "id": 11,
+              "nom": "Crèche Les Petits Pas",
+              "ville": "Grenoble",
+              "statut": "Actif",
+              "telephone": "04 76 09 14 52",
+              "ca_annee": 4300,
+              "client_depuis": "2024-08-30"
+            },
+            {
+              "id": 12,
+              "nom": "Domaine Chapuis",
+              "ville": "Valence",
+              "statut": "Prospect",
+              "telephone": "04 75 02 77 31",
+              "ca_annee": 0,
+              "client_depuis": "2026-12-01"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

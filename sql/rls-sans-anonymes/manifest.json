@@ -1,0 +1,24 @@
+{
+  "type": "sql",
+  "id": "rls-sans-anonymes",
+  "version": 1,
+  "kind": "policy",
+  "title": {
+    "fr": "RLS : exclure les connexions anonymes",
+    "en": "RLS: exclude anonymous sign-ins"
+  },
+  "description": {
+    "fr": "Une politique restrictive refuse l’écriture aux sessions anonymes (is_anonymous du jeton), qui ont pourtant le rôle authenticated.",
+    "en": "A restrictive policy denies writes to anonymous sessions (the token’s is_anonymous), which do have the authenticated role."
+  },
+  "tags": [
+    "rls",
+    "anonyme",
+    "anonymous",
+    "is_anonymous",
+    "restrictive",
+    "sécurité"
+  ],
+  "min_engine": "0.92.58",
+  "license": "MIT"
+}

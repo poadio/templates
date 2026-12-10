@@ -1,0 +1,328 @@
+{
+  "page": {
+    "title": {
+      "fr": "Projet",
+      "en": "Project"
+    },
+    "path": {
+      "fr": "/projet",
+      "en": "/project"
+    }
+  },
+  "rebind": [
+    {
+      "store": "taches",
+      "main": true,
+      "hint": {
+        "fr": "Les tâches (titre, statut = colonne, ordre).",
+        "en": "The tasks (title, status = column, order)."
+      }
+    }
+  ],
+  "fragment": {
+    "items": [
+      {
+        "id": "titre",
+        "name": "titre",
+        "type": "heading",
+        "x": 0,
+        "y": 0,
+        "w": 14,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Projet « Nouveau site »",
+            "en": "“New website” project"
+          },
+          "level": "h1"
+        }
+      },
+      {
+        "id": "equipe",
+        "name": "equipe",
+        "type": "avatar-group",
+        "x": 14,
+        "y": 0,
+        "w": 4,
+        "h": 1,
+        "props": {
+          "names": {
+            "fr": [
+              "Camille Durand",
+              "Hugo Ferrand",
+              "Sarah Kone",
+              "Julien Morel"
+            ],
+            "en": [
+              "Camille Durand",
+              "Hugo Ferrand",
+              "Sarah Kone",
+              "Julien Morel"
+            ]
+          },
+          "size": "sm"
+        }
+      },
+      {
+        "id": "ajouter",
+        "name": "ajouter",
+        "type": "button",
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Nouvelle tâche",
+            "en": "New task"
+          },
+          "icon": "plus"
+        },
+        "events": {
+          "click": [
+            {
+              "store": "taches",
+              "method": "insert"
+            }
+          ]
+        }
+      },
+      {
+        "id": "intro",
+        "name": "intro",
+        "type": "text",
+        "x": 0,
+        "y": 1,
+        "w": 24,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Faites glisser une carte pour changer son statut.",
+            "en": "Drag a card to change its status."
+          },
+          "tone": "muted"
+        }
+      },
+      {
+        "id": "tableau",
+        "name": "tableau",
+        "type": "taskboard",
+        "x": 0,
+        "y": 2,
+        "w": 24,
+        "h": 14,
+        "props": {},
+        "data": {
+          "store": "taches",
+          "fields": [
+            {
+              "field": "titre",
+              "roles": [
+                "label"
+              ]
+            },
+            {
+              "field": "statut",
+              "roles": [
+                "status"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "nonVisual": [
+      {
+        "id": "store-taches",
+        "type": "store",
+        "name": "taches",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "list",
+          "fields": [
+            {
+              "field": "id",
+              "type": "integer",
+              "hidden": true
+            },
+            {
+              "field": "titre",
+              "type": "text",
+              "header": {
+                "fr": "Titre",
+                "en": "Title"
+              }
+            },
+            {
+              "field": "statut",
+              "type": "text",
+              "header": {
+                "fr": "Statut",
+                "en": "Status"
+              }
+            },
+            {
+              "field": "ordre",
+              "type": "integer",
+              "header": {
+                "fr": "Ordre",
+                "en": "Order"
+              }
+            },
+            {
+              "field": "responsable",
+              "type": "text",
+              "header": {
+                "fr": "Responsable",
+                "en": "Owner"
+              }
+            },
+            {
+              "field": "echeance",
+              "type": "date",
+              "header": {
+                "fr": "Échéance",
+                "en": "Due date"
+              }
+            }
+          ],
+          "data": {
+            "fr": [
+              {
+                "id": 1,
+                "titre": "Rédiger la FAQ",
+                "statut": "À faire",
+                "ordre": 1,
+                "responsable": "Camille",
+                "echeance": "2026-12-18"
+              },
+              {
+                "id": 2,
+                "titre": "Photos des produits",
+                "statut": "À faire",
+                "ordre": 2,
+                "responsable": "Sarah",
+                "echeance": "2026-12-20"
+              },
+              {
+                "id": 3,
+                "titre": "Mentions légales",
+                "statut": "À faire",
+                "ordre": 3,
+                "responsable": "Julien",
+                "echeance": "2027-01-05"
+              },
+              {
+                "id": 4,
+                "titre": "Maquette de l’accueil",
+                "statut": "En cours",
+                "ordre": 1,
+                "responsable": "Hugo",
+                "echeance": "2026-12-12"
+              },
+              {
+                "id": 5,
+                "titre": "Formulaire de contact",
+                "statut": "En cours",
+                "ordre": 2,
+                "responsable": "Julien",
+                "echeance": "2026-12-15"
+              },
+              {
+                "id": 6,
+                "titre": "Relecture des textes",
+                "statut": "En revue",
+                "ordre": 1,
+                "responsable": "Camille",
+                "echeance": "2026-12-11"
+              },
+              {
+                "id": 7,
+                "titre": "Nom de domaine",
+                "statut": "Fait",
+                "ordre": 1,
+                "responsable": "Hugo",
+                "echeance": "2026-12-01"
+              },
+              {
+                "id": 8,
+                "titre": "Charte graphique",
+                "statut": "Fait",
+                "ordre": 2,
+                "responsable": "Sarah",
+                "echeance": "2026-11-28"
+              }
+            ],
+            "en": [
+              {
+                "id": 1,
+                "titre": "Write the FAQ",
+                "statut": "To do",
+                "ordre": 1,
+                "responsable": "Camille",
+                "echeance": "2026-12-18"
+              },
+              {
+                "id": 2,
+                "titre": "Product photos",
+                "statut": "To do",
+                "ordre": 2,
+                "responsable": "Sarah",
+                "echeance": "2026-12-20"
+              },
+              {
+                "id": 3,
+                "titre": "Legal notice",
+                "statut": "To do",
+                "ordre": 3,
+                "responsable": "Julien",
+                "echeance": "2027-01-05"
+              },
+              {
+                "id": 4,
+                "titre": "Home page mock-up",
+                "statut": "In progress",
+                "ordre": 1,
+                "responsable": "Hugo",
+                "echeance": "2026-12-12"
+              },
+              {
+                "id": 5,
+                "titre": "Contact form",
+                "statut": "In progress",
+                "ordre": 2,
+                "responsable": "Julien",
+                "echeance": "2026-12-15"
+              },
+              {
+                "id": 6,
+                "titre": "Proofreading",
+                "statut": "In review",
+                "ordre": 1,
+                "responsable": "Camille",
+                "echeance": "2026-12-11"
+              },
+              {
+                "id": 7,
+                "titre": "Domain name",
+                "statut": "Done",
+                "ordre": 1,
+                "responsable": "Hugo",
+                "echeance": "2026-12-01"
+              },
+              {
+                "id": 8,
+                "titre": "Brand guidelines",
+                "statut": "Done",
+                "ordre": 2,
+                "responsable": "Sarah",
+                "echeance": "2026-11-28"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

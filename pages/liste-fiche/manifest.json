@@ -1,0 +1,30 @@
+{
+  "type": "page",
+  "id": "liste-fiche",
+  "version": 1,
+  "title": {
+    "fr": "Liste et fiche",
+    "en": "List and record"
+  },
+  "description": {
+    "fr": "Maître/détail : la liste à gauche, la fiche choisie à droite, modifiable et enregistrée.",
+    "en": "Master/detail: the list on the left, the chosen record on the right, editable and saved."
+  },
+  "tags": [
+    "maitre",
+    "detail",
+    "master",
+    "fiche",
+    "record",
+    "formulaire",
+    "form",
+    "interventions",
+    "tickets"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "data",
+  "order": 20,
+  "icon": "columns"
+}

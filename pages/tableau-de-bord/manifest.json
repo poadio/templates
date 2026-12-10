@@ -1,0 +1,30 @@
+{
+  "type": "page",
+  "id": "tableau-de-bord",
+  "version": 1,
+  "title": {
+    "fr": "Tableau de bord",
+    "en": "Dashboard"
+  },
+  "description": {
+    "fr": "Quatre chiffres clés, l’évolution sur six mois, la répartition par canal et les dernières commandes.",
+    "en": "Four key figures, the six-month trend, the split by channel and the latest orders."
+  },
+  "tags": [
+    "tableau de bord",
+    "dashboard",
+    "kpi",
+    "indicateurs",
+    "graphique",
+    "chart",
+    "pilotage",
+    "ventes",
+    "sales"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "steering",
+  "order": 10,
+  "icon": "layout-dashboard"
+}

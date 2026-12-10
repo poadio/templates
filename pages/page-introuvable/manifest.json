@@ -1,0 +1,28 @@
+{
+  "type": "page",
+  "id": "page-introuvable",
+  "version": 1,
+  "title": {
+    "fr": "Page introuvable",
+    "en": "Page not found"
+  },
+  "description": {
+    "fr": "L’erreur 404, polie : ce qui s’est passé et le chemin du retour.",
+    "en": "The 404 error, politely: what happened and the way back."
+  },
+  "tags": [
+    "404",
+    "introuvable",
+    "not found",
+    "erreur",
+    "error",
+    "systeme",
+    "system"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "system",
+  "order": 20,
+  "icon": "file-search"
+}

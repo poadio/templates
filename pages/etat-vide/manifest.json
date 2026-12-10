@@ -1,0 +1,29 @@
+{
+  "type": "page",
+  "id": "etat-vide",
+  "version": 1,
+  "title": {
+    "fr": "État vide",
+    "en": "Empty state"
+  },
+  "description": {
+    "fr": "Ce que voit l’utilisateur tant qu’il n’y a rien : une illustration, une phrase, l’action pour commencer.",
+    "en": "What the user sees while there is nothing yet: an illustration, a sentence, the action to start."
+  },
+  "tags": [
+    "vide",
+    "empty",
+    "aucun",
+    "nothing",
+    "premier",
+    "first",
+    "onboarding",
+    "demarrage"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "system",
+  "order": 10,
+  "icon": "inbox"
+}

@@ -1,0 +1,31 @@
+{
+  "type": "page",
+  "id": "acces-refuse",
+  "version": 1,
+  "title": {
+    "fr": "Accès refusé",
+    "en": "Access denied"
+  },
+  "description": {
+    "fr": "Quand l’utilisateur n’a pas le droit de voir une page : l’explication et qui contacter.",
+    "en": "When the user may not see a page: the explanation and who to contact."
+  },
+  "tags": [
+    "403",
+    "acces",
+    "access",
+    "refuse",
+    "denied",
+    "droits",
+    "permissions",
+    "interdit",
+    "forbidden",
+    "systeme"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "system",
+  "order": 30,
+  "icon": "lock"
+}

@@ -1,0 +1,322 @@
+{
+  "page": {
+    "title": {
+      "fr": "Planning",
+      "en": "Schedule"
+    },
+    "path": {
+      "fr": "/planning",
+      "en": "/schedule"
+    }
+  },
+  "rebind": [
+    {
+      "store": "rendezVous",
+      "main": true,
+      "hint": {
+        "fr": "Les rendez-vous (titre, début, fin, couleur).",
+        "en": "The appointments (title, start, end, color)."
+      }
+    }
+  ],
+  "fragment": {
+    "items": [
+      {
+        "id": "titre",
+        "name": "titre",
+        "type": "heading",
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Planning de décembre",
+            "en": "December schedule"
+          },
+          "level": "h1"
+        }
+      },
+      {
+        "id": "ajouter",
+        "name": "ajouter",
+        "type": "button",
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Nouveau rendez-vous",
+            "en": "New appointment"
+          },
+          "icon": "plus"
+        },
+        "events": {
+          "click": [
+            {
+              "store": "rendezVous",
+              "method": "insert"
+            }
+          ]
+        }
+      },
+      {
+        "id": "calendrier",
+        "name": "calendrier",
+        "type": "calendar",
+        "x": 0,
+        "y": 1,
+        "w": 17,
+        "h": 15,
+        "props": {
+          "view": "month",
+          "date": "2026-12-01",
+          "frenchHolidays": true,
+          "editable": true
+        },
+        "data": {
+          "store": "rendezVous",
+          "fields": [
+            {
+              "field": "titre",
+              "roles": [
+                "label"
+              ]
+            },
+            {
+              "field": "debut",
+              "roles": [
+                "start"
+              ]
+            },
+            {
+              "field": "fin",
+              "roles": [
+                "end"
+              ]
+            },
+            {
+              "field": "couleur",
+              "roles": [
+                "color"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "prochains",
+        "name": "prochains",
+        "type": "dataview",
+        "x": 17,
+        "y": 1,
+        "w": 7,
+        "h": 15,
+        "props": {
+          "alwaysShowPaginator": false,
+          "rowsPerPageOptions": "none",
+          "layout": "list",
+          "emptyMessage": {
+            "fr": "Rien de prévu.",
+            "en": "Nothing planned."
+          }
+        },
+        "data": {
+          "store": "rendezVous",
+          "fields": [
+            {
+              "field": "titre",
+              "roles": [
+                "label"
+              ]
+            },
+            {
+              "field": "lieu",
+              "roles": [
+                "description"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "nonVisual": [
+      {
+        "id": "store-rendezvous",
+        "type": "store",
+        "name": "rendezVous",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "list",
+          "fields": [
+            {
+              "field": "id",
+              "type": "integer",
+              "hidden": true
+            },
+            {
+              "field": "titre",
+              "type": "text",
+              "header": {
+                "fr": "Titre",
+                "en": "Title"
+              }
+            },
+            {
+              "field": "debut",
+              "type": "datetime",
+              "header": {
+                "fr": "Début",
+                "en": "Start"
+              }
+            },
+            {
+              "field": "fin",
+              "type": "datetime",
+              "header": {
+                "fr": "Fin",
+                "en": "End"
+              }
+            },
+            {
+              "field": "lieu",
+              "type": "text",
+              "header": {
+                "fr": "Lieu",
+                "en": "Place"
+              }
+            },
+            {
+              "field": "couleur",
+              "type": "text",
+              "header": {
+                "fr": "Couleur",
+                "en": "Color"
+              }
+            }
+          ],
+          "data": {
+            "fr": [
+              {
+                "id": 1,
+                "titre": "Visite chantier Garnier",
+                "debut": "2026-12-02T09:00:00",
+                "fin": "2026-12-02T11:00:00",
+                "lieu": "Brignais",
+                "couleur": "primary"
+              },
+              {
+                "id": 2,
+                "titre": "Point hebdo",
+                "debut": "2026-12-07T10:00:00",
+                "fin": "2026-12-07T11:00:00",
+                "lieu": "Salle Rhône",
+                "couleur": "info"
+              },
+              {
+                "id": 3,
+                "titre": "Démo Domaine Chapuis",
+                "debut": "2026-12-10T14:00:00",
+                "fin": "2026-12-10T15:30:00",
+                "lieu": "Visio",
+                "couleur": "success"
+              },
+              {
+                "id": 4,
+                "titre": "Formation sécurité",
+                "debut": "2026-12-14T09:00:00",
+                "fin": "2026-12-14T17:00:00",
+                "lieu": "Centre de formation",
+                "couleur": "warning"
+              },
+              {
+                "id": 5,
+                "titre": "Point hebdo",
+                "debut": "2026-12-14T10:00:00",
+                "fin": "2026-12-14T11:00:00",
+                "lieu": "Salle Rhône",
+                "couleur": "info"
+              },
+              {
+                "id": 6,
+                "titre": "Livraison matériel",
+                "debut": "2026-12-16T08:00:00",
+                "fin": "2026-12-16T09:00:00",
+                "lieu": "Dépôt",
+                "couleur": "primary"
+              },
+              {
+                "id": 7,
+                "titre": "Repas de fin d’année",
+                "debut": "2026-12-18T12:30:00",
+                "fin": "2026-12-18T15:00:00",
+                "lieu": "Le Bouchon des Filles",
+                "couleur": "danger"
+              }
+            ],
+            "en": [
+              {
+                "id": 1,
+                "titre": "Garnier site visit",
+                "debut": "2026-12-02T09:00:00",
+                "fin": "2026-12-02T11:00:00",
+                "lieu": "Brignais",
+                "couleur": "primary"
+              },
+              {
+                "id": 2,
+                "titre": "Weekly meeting",
+                "debut": "2026-12-07T10:00:00",
+                "fin": "2026-12-07T11:00:00",
+                "lieu": "Rhône room",
+                "couleur": "info"
+              },
+              {
+                "id": 3,
+                "titre": "Domaine Chapuis demo",
+                "debut": "2026-12-10T14:00:00",
+                "fin": "2026-12-10T15:30:00",
+                "lieu": "Video call",
+                "couleur": "success"
+              },
+              {
+                "id": 4,
+                "titre": "Safety training",
+                "debut": "2026-12-14T09:00:00",
+                "fin": "2026-12-14T17:00:00",
+                "lieu": "Training centre",
+                "couleur": "warning"
+              },
+              {
+                "id": 5,
+                "titre": "Weekly meeting",
+                "debut": "2026-12-14T10:00:00",
+                "fin": "2026-12-14T11:00:00",
+                "lieu": "Rhône room",
+                "couleur": "info"
+              },
+              {
+                "id": 6,
+                "titre": "Equipment delivery",
+                "debut": "2026-12-16T08:00:00",
+                "fin": "2026-12-16T09:00:00",
+                "lieu": "Depot",
+                "couleur": "primary"
+              },
+              {
+                "id": 7,
+                "titre": "End-of-year lunch",
+                "debut": "2026-12-18T12:30:00",
+                "fin": "2026-12-18T15:00:00",
+                "lieu": "Le Bouchon des Filles",
+                "couleur": "danger"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

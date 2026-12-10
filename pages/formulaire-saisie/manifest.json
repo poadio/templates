@@ -1,0 +1,30 @@
+{
+  "type": "page",
+  "id": "formulaire-saisie",
+  "version": 1,
+  "title": {
+    "fr": "Formulaire de saisie",
+    "en": "Entry form"
+  },
+  "description": {
+    "fr": "Un formulaire centré : champs obligatoires, liste de choix, date, commentaire et validation.",
+    "en": "A centered form: required fields, choice list, date, comment and submission."
+  },
+  "tags": [
+    "formulaire",
+    "form",
+    "saisie",
+    "entry",
+    "inscription",
+    "demande",
+    "request",
+    "champs",
+    "fields"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "data",
+  "order": 40,
+  "icon": "clipboard-list"
+}

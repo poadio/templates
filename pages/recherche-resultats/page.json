@@ -1,0 +1,240 @@
+{
+  "page": {
+    "title": {
+      "fr": "Annuaire",
+      "en": "Directory"
+    },
+    "path": {
+      "fr": "/annuaire",
+      "en": "/directory"
+    }
+  },
+  "rebind": [
+    {
+      "store": "fiches",
+      "main": true,
+      "hint": {
+        "fr": "Les lignes cherchées (nom, description, catégorie, ville).",
+        "en": "The searched rows (name, description, category, city)."
+      }
+    }
+  ],
+  "fragment": {
+    "items": [
+      {
+        "id": "titre",
+        "name": "titre",
+        "type": "heading",
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Annuaire des partenaires",
+            "en": "Partner directory"
+          },
+          "level": "h1"
+        }
+      },
+      {
+        "id": "intro",
+        "name": "intro",
+        "type": "text",
+        "x": 0,
+        "y": 1,
+        "w": 24,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Cherchez par nom, métier ou ville.",
+            "en": "Search by name, trade or city."
+          },
+          "tone": "muted"
+        }
+      },
+      {
+        "id": "recherche",
+        "name": "recherche",
+        "type": "filter-bar",
+        "x": 0,
+        "y": 2,
+        "w": 24,
+        "h": 2,
+        "props": {
+          "searchPlaceholder": {
+            "fr": "Nom, métier, ville…",
+            "en": "Name, trade, city…"
+          },
+          "filters": {
+            "fr": [
+              "categorie=Métier|choice|Électricité,Plomberie,Menuiserie,Peinture",
+              "ville=Ville|choice|Lyon,Villeurbanne,Vénissieux,Bron"
+            ],
+            "en": [
+              "categorie=Trade|choice|Électricité,Plomberie,Menuiserie,Peinture",
+              "ville=City|choice|Lyon,Villeurbanne,Vénissieux,Bron"
+            ]
+          }
+        },
+        "data": {
+          "store": "fiches"
+        }
+      },
+      {
+        "id": "resultats",
+        "name": "resultats",
+        "type": "dataview",
+        "x": 0,
+        "y": 4,
+        "w": 24,
+        "h": 12,
+        "props": {
+          "layout": "grid",
+          "paginator": true,
+          "rows": 9,
+          "rowsPerPageOptions": "none",
+          "alwaysShowPaginator": false,
+          "showLayoutSwitch": true,
+          "emptyMessage": {
+            "fr": "Aucun résultat : essayez un autre mot.",
+            "en": "No results: try another word."
+          }
+        },
+        "data": {
+          "store": "fiches",
+          "fields": [
+            {
+              "field": "nom",
+              "roles": [
+                "label"
+              ]
+            },
+            {
+              "field": "description",
+              "roles": [
+                "description"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "nonVisual": [
+      {
+        "id": "store-fiches",
+        "type": "store",
+        "name": "fiches",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "list",
+          "fields": [
+            {
+              "field": "id",
+              "type": "integer",
+              "hidden": true
+            },
+            {
+              "field": "nom",
+              "type": "text",
+              "header": {
+                "fr": "Nom",
+                "en": "Name"
+              }
+            },
+            {
+              "field": "categorie",
+              "type": "text",
+              "header": {
+                "fr": "Métier",
+                "en": "Trade"
+              }
+            },
+            {
+              "field": "ville",
+              "type": "text",
+              "header": {
+                "fr": "Ville",
+                "en": "City"
+              }
+            },
+            {
+              "field": "description",
+              "type": "text",
+              "header": {
+                "fr": "Description",
+                "en": "Description"
+              }
+            }
+          ],
+          "data": [
+            {
+              "id": 1,
+              "nom": "Élec’Pro Services",
+              "categorie": "Électricité",
+              "ville": "Lyon",
+              "description": "Mise aux normes, tableaux électriques, bornes de recharge."
+            },
+            {
+              "id": 2,
+              "nom": "Plomberie Gauthier",
+              "categorie": "Plomberie",
+              "ville": "Villeurbanne",
+              "description": "Dépannage sous 24 h, salles de bains clés en main."
+            },
+            {
+              "id": 3,
+              "nom": "Bois & Forme",
+              "categorie": "Menuiserie",
+              "ville": "Bron",
+              "description": "Escaliers, placards sur mesure, parquet massif."
+            },
+            {
+              "id": 4,
+              "nom": "Couleurs du Rhône",
+              "categorie": "Peinture",
+              "ville": "Lyon",
+              "description": "Peinture intérieure, ravalement, papiers peints."
+            },
+            {
+              "id": 5,
+              "nom": "Watt Else",
+              "categorie": "Électricité",
+              "ville": "Vénissieux",
+              "description": "Domotique, éclairage LED, alarmes."
+            },
+            {
+              "id": 6,
+              "nom": "Aqua Confort",
+              "categorie": "Plomberie",
+              "ville": "Lyon",
+              "description": "Chauffe-eau, adoucisseurs, entretien de chaudières."
+            },
+            {
+              "id": 7,
+              "nom": "L’Établi",
+              "categorie": "Menuiserie",
+              "ville": "Villeurbanne",
+              "description": "Fenêtres bois et alu, portes d’entrée."
+            },
+            {
+              "id": 8,
+              "nom": "Atelier Pigment",
+              "categorie": "Peinture",
+              "ville": "Bron",
+              "description": "Décoration, enduits à la chaux, patines."
+            },
+            {
+              "id": 9,
+              "nom": "Courant Continu",
+              "categorie": "Électricité",
+              "ville": "Lyon",
+              "description": "Photovoltaïque, diagnostic, rénovation."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

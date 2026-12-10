@@ -1,0 +1,31 @@
+{
+  "type": "page",
+  "id": "tableau-editable",
+  "version": 1,
+  "title": {
+    "fr": "Tableau éditable",
+    "en": "Editable table"
+  },
+  "description": {
+    "fr": "Saisie directe dans les cellules, ajout de lignes, totaux et export.",
+    "en": "Direct editing in cells, adding rows, totals and export."
+  },
+  "tags": [
+    "tableau",
+    "table",
+    "editable",
+    "saisie",
+    "grille",
+    "grid",
+    "inventaire",
+    "inventory",
+    "stock",
+    "export"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "data",
+  "order": 70,
+  "icon": "table-properties"
+}

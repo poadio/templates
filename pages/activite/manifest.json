@@ -1,0 +1,31 @@
+{
+  "type": "page",
+  "id": "activite",
+  "version": 1,
+  "title": {
+    "fr": "Activité",
+    "en": "Activity"
+  },
+  "description": {
+    "fr": "Le fil de ce qui s’est passé, en chronologie, avec quelques chiffres et des commentaires.",
+    "en": "The feed of what happened, as a timeline, with a few figures and comments."
+  },
+  "tags": [
+    "activite",
+    "activity",
+    "chronologie",
+    "timeline",
+    "journal",
+    "log",
+    "fil",
+    "feed",
+    "historique",
+    "commentaires"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "steering",
+  "order": 30,
+  "icon": "activity"
+}

@@ -1,0 +1,23 @@
+{
+  "type": "flow",
+  "id": "formulaire-contact",
+  "version": 1,
+  "title": {
+    "fr": "Formulaire de contact",
+    "en": "Contact form"
+  },
+  "description": {
+    "fr": "Un webhook reçoit le formulaire d’un site ; s’il porte une adresse, le message part par e-mail à l’équipe (variable CONTACT_EMAIL), sinon le flow rend une erreur claire.",
+    "en": "A webhook receives a website form; when it carries an address the message is e-mailed to the team (CONTACT_EMAIL variable), otherwise the flow returns a clear error."
+  },
+  "tags": [
+    "webhook",
+    "formulaire",
+    "form",
+    "e-mail",
+    "contact",
+    "site"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT"
+}

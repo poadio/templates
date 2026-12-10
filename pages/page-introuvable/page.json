@@ -1,0 +1,53 @@
+{
+  "page": {
+    "title": {
+      "fr": "Page introuvable",
+      "en": "Page not found"
+    },
+    "path": {
+      "fr": "/introuvable",
+      "en": "/not-found"
+    }
+  },
+  "rebind": [],
+  "fragment": {
+    "items": [
+      {
+        "id": "erreur",
+        "name": "erreur",
+        "type": "empty-state",
+        "x": 4,
+        "y": 2,
+        "w": 16,
+        "h": 8,
+        "props": {
+          "icon": "file-search",
+          "size": "lg",
+          "bordered": false,
+          "whenEmpty": false,
+          "title": {
+            "fr": "Cette page n’existe pas",
+            "en": "This page does not exist"
+          },
+          "text": {
+            "fr": "L’adresse est peut-être mal écrite, ou la page a été déplacée. Erreur 404.",
+            "en": "The address may be mistyped, or the page has moved. Error 404."
+          },
+          "actionLabel": {
+            "fr": "Retour à l’accueil",
+            "en": "Back to home"
+          },
+          "actionIcon": "home"
+        },
+        "events": {
+          "click": [
+            {
+              "ui": "navigate",
+              "page": "$home"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

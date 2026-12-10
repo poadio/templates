@@ -1,0 +1,30 @@
+{
+  "type": "page",
+  "id": "contact",
+  "version": 1,
+  "title": {
+    "fr": "Contact",
+    "en": "Contact"
+  },
+  "description": {
+    "fr": "Un formulaire de contact, les coordonnées et la carte de l’adresse.",
+    "en": "A contact form, the contact details and a map of the address."
+  },
+  "tags": [
+    "contact",
+    "formulaire",
+    "form",
+    "message",
+    "adresse",
+    "address",
+    "carte",
+    "map",
+    "coordonnees"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "content",
+  "order": 40,
+  "icon": "mail"
+}

@@ -1,0 +1,587 @@
+{
+  "page": {
+    "title": {
+      "fr": "Ouverture de compte",
+      "en": "Account opening"
+    },
+    "path": {
+      "fr": "/ouverture-compte",
+      "en": "/account-opening"
+    }
+  },
+  "rebind": [
+    {
+      "store": "ouverture",
+      "main": true,
+      "hint": {
+        "fr": "Une fiche à enregistrer (une table de demandes d’ouverture) ; Envoyer appelle save.",
+        "en": "A record to save (an account requests table); Send calls save."
+      }
+    }
+  ],
+  "fragment": {
+    "items": [
+      {
+        "id": "titre",
+        "name": "titre",
+        "type": "heading",
+        "x": 4,
+        "y": 0,
+        "w": 16,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Ouverture de compte professionnel",
+            "en": "Business account opening"
+          },
+          "level": "h1"
+        }
+      },
+      {
+        "id": "intro",
+        "name": "intro",
+        "type": "text",
+        "x": 4,
+        "y": 1,
+        "w": 16,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Quatre étapes, cinq minutes. Vous pouvez revenir à une étape en cliquant dessus.",
+            "en": "Four steps, five minutes. Click a step to go back to it."
+          },
+          "tone": "muted"
+        }
+      },
+      {
+        "id": "parcours",
+        "name": "parcours",
+        "type": "stepper",
+        "x": 4,
+        "y": 2,
+        "w": 16,
+        "h": 11,
+        "props": {
+          "clickable": true
+        },
+        "panes": [
+          {
+            "id": "etape-societe",
+            "title": {
+              "fr": "Société",
+              "en": "Company"
+            },
+            "icon": "building-2",
+            "grid": {
+              "items": [
+                {
+                  "id": "raisonsociale",
+                  "name": "raisonSociale",
+                  "type": "field",
+                  "x": 0,
+                  "y": 0,
+                  "w": 24,
+                  "h": 2,
+                  "props": {
+                    "label": {
+                      "fr": "Raison sociale",
+                      "en": "Company name"
+                    },
+                    "required": true
+                  },
+                  "data": {
+                    "store": "ouverture",
+                    "field": "societe"
+                  }
+                },
+                {
+                  "id": "siret",
+                  "name": "siret",
+                  "type": "field",
+                  "x": 0,
+                  "y": 2,
+                  "w": 12,
+                  "h": 2,
+                  "props": {
+                    "label": {
+                      "fr": "SIRET",
+                      "en": "Company number"
+                    },
+                    "required": true
+                  },
+                  "data": {
+                    "store": "ouverture",
+                    "field": "siret"
+                  }
+                },
+                {
+                  "id": "secteur",
+                  "name": "secteur",
+                  "type": "select",
+                  "x": 12,
+                  "y": 2,
+                  "w": 12,
+                  "h": 2,
+                  "props": {
+                    "label": {
+                      "fr": "Secteur",
+                      "en": "Industry"
+                    },
+                    "options": {
+                      "fr": [
+                        "Bâtiment",
+                        "Commerce",
+                        "Santé",
+                        "Services",
+                        "Industrie"
+                      ],
+                      "en": [
+                        "Construction",
+                        "Retail",
+                        "Health",
+                        "Services",
+                        "Manufacturing"
+                      ]
+                    }
+                  },
+                  "data": {
+                    "store": "ouverture",
+                    "field": "secteur"
+                  }
+                },
+                {
+                  "id": "adressesociete",
+                  "name": "adresseSociete",
+                  "type": "field",
+                  "x": 0,
+                  "y": 4,
+                  "w": 24,
+                  "h": 2,
+                  "props": {
+                    "label": {
+                      "fr": "Adresse",
+                      "en": "Address"
+                    }
+                  },
+                  "data": {
+                    "store": "ouverture",
+                    "field": "adresse"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "etape-contact",
+            "title": {
+              "fr": "Contact",
+              "en": "Contact"
+            },
+            "icon": "user",
+            "grid": {
+              "items": [
+                {
+                  "id": "contactnom",
+                  "name": "contactNom",
+                  "type": "field",
+                  "x": 0,
+                  "y": 0,
+                  "w": 12,
+                  "h": 2,
+                  "props": {
+                    "label": {
+                      "fr": "Nom et prénom",
+                      "en": "Full name"
+                    },
+                    "required": true
+                  },
+                  "data": {
+                    "store": "ouverture",
+                    "field": "contact"
+                  }
+                },
+                {
+                  "id": "contactposte",
+                  "name": "contactPoste",
+                  "type": "field",
+                  "x": 12,
+                  "y": 0,
+                  "w": 12,
+                  "h": 2,
+                  "props": {
+                    "label": {
+                      "fr": "Fonction",
+                      "en": "Job title"
+                    }
+                  },
+                  "data": {
+                    "store": "ouverture",
+                    "field": "fonction"
+                  }
+                },
+                {
+                  "id": "contactemail",
+                  "name": "contactEmail",
+                  "type": "field",
+                  "x": 0,
+                  "y": 2,
+                  "w": 12,
+                  "h": 2,
+                  "props": {
+                    "label": {
+                      "fr": "E-mail",
+                      "en": "Email"
+                    },
+                    "inputType": "email",
+                    "required": true
+                  },
+                  "data": {
+                    "store": "ouverture",
+                    "field": "email"
+                  }
+                },
+                {
+                  "id": "contacttelephone",
+                  "name": "contactTelephone",
+                  "type": "field",
+                  "x": 12,
+                  "y": 2,
+                  "w": 12,
+                  "h": 2,
+                  "props": {
+                    "label": {
+                      "fr": "Téléphone",
+                      "en": "Phone"
+                    },
+                    "inputType": "tel"
+                  },
+                  "data": {
+                    "store": "ouverture",
+                    "field": "telephone"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "etape-formule",
+            "title": {
+              "fr": "Formule",
+              "en": "Plan"
+            },
+            "icon": "badge-check",
+            "grid": {
+              "items": [
+                {
+                  "id": "formulechoisie",
+                  "name": "formuleChoisie",
+                  "type": "radio",
+                  "x": 0,
+                  "y": 0,
+                  "w": 12,
+                  "h": 4,
+                  "props": {
+                    "label": {
+                      "fr": "Formule",
+                      "en": "Plan"
+                    },
+                    "options": {
+                      "fr": [
+                        "Essentiel — 29 € / mois",
+                        "Pro — 59 € / mois",
+                        "Équipe — 119 € / mois"
+                      ],
+                      "en": [
+                        "Essential — €29 / month",
+                        "Pro — €59 / month",
+                        "Team — €119 / month"
+                      ]
+                    }
+                  },
+                  "data": {
+                    "store": "ouverture",
+                    "field": "formule"
+                  }
+                },
+                {
+                  "id": "demarrage",
+                  "name": "demarrage",
+                  "type": "datepicker",
+                  "x": 12,
+                  "y": 0,
+                  "w": 12,
+                  "h": 2,
+                  "props": {
+                    "label": {
+                      "fr": "Début souhaité",
+                      "en": "Preferred start"
+                    }
+                  },
+                  "data": {
+                    "store": "ouverture",
+                    "field": "debut"
+                  }
+                },
+                {
+                  "id": "facturationannuelle",
+                  "name": "facturationAnnuelle",
+                  "type": "checkbox",
+                  "x": 12,
+                  "y": 2,
+                  "w": 12,
+                  "h": 1,
+                  "props": {
+                    "label": {
+                      "fr": "Facturation annuelle (deux mois offerts)",
+                      "en": "Yearly billing (two months free)"
+                    }
+                  },
+                  "data": {
+                    "store": "ouverture",
+                    "field": "annuel"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "etape-recap",
+            "title": {
+              "fr": "Récapitulatif",
+              "en": "Summary"
+            },
+            "icon": "list-checks",
+            "grid": {
+              "items": [
+                {
+                  "id": "recapsociete",
+                  "name": "recapSociete",
+                  "type": "text",
+                  "x": 0,
+                  "y": 0,
+                  "w": 24,
+                  "h": 1,
+                  "props": {
+                    "text": {
+                      "fr": "{{ ouverture.societe }} · SIRET {{ ouverture.siret }}",
+                      "en": "{{ ouverture.societe }} · Company no. {{ ouverture.siret }}"
+                    },
+                    "weight": "medium"
+                  }
+                },
+                {
+                  "id": "recapcontact",
+                  "name": "recapContact",
+                  "type": "text",
+                  "x": 0,
+                  "y": 1,
+                  "w": 24,
+                  "h": 1,
+                  "props": {
+                    "text": "{{ ouverture.contact }} · {{ ouverture.email }}",
+                    "tone": "muted"
+                  }
+                },
+                {
+                  "id": "recapformule",
+                  "name": "recapFormule",
+                  "type": "text",
+                  "x": 0,
+                  "y": 2,
+                  "w": 24,
+                  "h": 1,
+                  "props": {
+                    "text": {
+                      "fr": "Formule : {{ ouverture.formule }}",
+                      "en": "Plan: {{ ouverture.formule }}"
+                    },
+                    "tone": "muted"
+                  }
+                },
+                {
+                  "id": "conditions",
+                  "name": "conditions",
+                  "type": "checkbox",
+                  "x": 0,
+                  "y": 4,
+                  "w": 24,
+                  "h": 1,
+                  "props": {
+                    "label": {
+                      "fr": "J’accepte les conditions générales",
+                      "en": "I accept the terms and conditions"
+                    }
+                  },
+                  "data": {
+                    "store": "ouverture",
+                    "field": "accord"
+                  }
+                },
+                {
+                  "id": "envoyerdemande",
+                  "name": "envoyerDemande",
+                  "type": "button",
+                  "x": 16,
+                  "y": 6,
+                  "w": 8,
+                  "h": 1,
+                  "props": {
+                    "label": {
+                      "fr": "Envoyer la demande",
+                      "en": "Send the request"
+                    },
+                    "icon": "mail"
+                  },
+                  "events": {
+                    "click": [
+                      {
+                        "store": "ouverture",
+                        "method": "save",
+                        "onSuccess": [
+                          {
+                            "ui": "toast",
+                            "severity": "success",
+                            "summary": {
+                              "fr": "Demande envoyée : nous vous répondons sous 24 h",
+                              "en": "Request sent: we will reply within 24 h"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "nonVisual": [
+      {
+        "id": "store-ouverture",
+        "type": "store",
+        "name": "ouverture",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "object",
+          "fields": [
+            {
+              "field": "societe",
+              "type": "text",
+              "header": {
+                "fr": "Société",
+                "en": "Company"
+              }
+            },
+            {
+              "field": "siret",
+              "type": "text",
+              "header": {
+                "fr": "SIRET",
+                "en": "Company number"
+              }
+            },
+            {
+              "field": "secteur",
+              "type": "text"
+            },
+            {
+              "field": "adresse",
+              "type": "text",
+              "header": {
+                "fr": "Adresse",
+                "en": "Address"
+              }
+            },
+            {
+              "field": "contact",
+              "type": "text"
+            },
+            {
+              "field": "fonction",
+              "type": "text"
+            },
+            {
+              "field": "email",
+              "type": "text",
+              "header": {
+                "fr": "E-mail",
+                "en": "Email"
+              }
+            },
+            {
+              "field": "telephone",
+              "type": "text",
+              "header": {
+                "fr": "Téléphone",
+                "en": "Phone"
+              }
+            },
+            {
+              "field": "formule",
+              "type": "text",
+              "header": {
+                "fr": "Formule",
+                "en": "Plan"
+              }
+            },
+            {
+              "field": "debut",
+              "type": "date",
+              "header": {
+                "fr": "Début",
+                "en": "Start"
+              }
+            },
+            {
+              "field": "annuel",
+              "type": "boolean",
+              "default": true
+            },
+            {
+              "field": "accord",
+              "type": "boolean",
+              "default": false,
+              "header": {
+                "fr": "Accord",
+                "en": "Consent"
+              }
+            }
+          ],
+          "data": {
+            "fr": {
+              "societe": "Menuiserie Charvet",
+              "siret": "532 418 907 00014",
+              "secteur": "Bâtiment",
+              "adresse": "7 chemin des Pins, 69340 Francheville",
+              "contact": "Paul Charvet",
+              "fonction": "Gérant",
+              "email": "paul@menuiserie-charvet.example",
+              "telephone": "04 78 59 12 40",
+              "formule": "Pro — 59 € / mois",
+              "debut": "2027-01-04",
+              "annuel": true,
+              "accord": false
+            },
+            "en": {
+              "societe": "Charvet Joinery",
+              "siret": "532 418 907 00014",
+              "secteur": "Construction",
+              "adresse": "7 Pine Lane, 69340 Francheville",
+              "contact": "Paul Charvet",
+              "fonction": "Owner",
+              "email": "paul@charvet-joinery.example",
+              "telephone": "+33 4 78 59 12 40",
+              "formule": "Pro — €59 / month",
+              "debut": "2027-01-04",
+              "annuel": true,
+              "accord": false
+            }
+          }
+        }
+      }
+    ]
+  }
+}

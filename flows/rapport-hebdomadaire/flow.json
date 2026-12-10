@@ -1,0 +1,61 @@
+{
+  "name": "rapport-hebdomadaire",
+  "title": "Rapport hebdomadaire",
+  "steps": [
+    {
+      "id": "s1",
+      "name": "lundi",
+      "type": "trigger",
+      "trigger": {
+        "kind": "cron",
+        "expression": "0 7 * * 1",
+        "timezone": "Europe/Paris"
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "s2",
+      "name": "chiffres",
+      "type": "connector",
+      "connector": "postgres@1.0.1",
+      "credential": "project-db",
+      "params": {
+        "sql": "select\n  (select count(*) from auth.users where created_at > now() - interval '7 days')::int as inscrits,\n  (select count(*) from auth.users where last_sign_in_at > now() - interval '7 days')::int as actifs,\n  (select count(*) from auth.users)::int as total",
+        "max_rows": 1
+      },
+      "timeoutSeconds": 120,
+      "position": {
+        "x": 260,
+        "y": 0
+      }
+    },
+    {
+      "id": "s3",
+      "name": "envoi",
+      "type": "email",
+      "params": {
+        "to": "{{ vars.RAPPORT_EMAIL }}",
+        "subject": "Rapport de la semaine",
+        "text": "Nouveaux comptes : {{ steps.chiffres.rows[0].inscrits }}\nUtilisateurs actifs : {{ steps.chiffres.rows[0].actifs }}\nTotal : {{ steps.chiffres.rows[0].total }}",
+        "tag": "rapport"
+      },
+      "position": {
+        "x": 520,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "s1",
+      "to": "s2"
+    },
+    {
+      "from": "s2",
+      "to": "s3"
+    }
+  ]
+}

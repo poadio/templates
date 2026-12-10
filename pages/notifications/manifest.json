@@ -1,0 +1,29 @@
+{
+  "type": "page",
+  "id": "notifications",
+  "version": 1,
+  "title": {
+    "fr": "Notifications",
+    "en": "Notifications"
+  },
+  "description": {
+    "fr": "Le centre de notifications : les dernières, un filtre, « tout marquer comme lu » et les préférences.",
+    "en": "The notification centre: the latest ones, a filter, “mark all as read” and preferences."
+  },
+  "tags": [
+    "notifications",
+    "alertes",
+    "alerts",
+    "messages",
+    "inbox",
+    "boite",
+    "non lues",
+    "unread"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "account",
+  "order": 30,
+  "icon": "bell"
+}

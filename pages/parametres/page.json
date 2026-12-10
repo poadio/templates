@@ -1,0 +1,387 @@
+{
+  "page": {
+    "title": {
+      "fr": "Paramètres",
+      "en": "Settings"
+    },
+    "path": {
+      "fr": "/parametres",
+      "en": "/settings"
+    }
+  },
+  "rebind": [
+    {
+      "store": "reglages",
+      "main": true,
+      "hint": {
+        "fr": "Une fiche de réglages par utilisateur (filtrée sur user.id).",
+        "en": "One settings record per user (filtered on user.id)."
+      }
+    }
+  ],
+  "fragment": {
+    "items": [
+      {
+        "id": "titre",
+        "name": "titre",
+        "type": "heading",
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Paramètres",
+            "en": "Settings"
+          },
+          "level": "h1"
+        }
+      },
+      {
+        "id": "intro",
+        "name": "intro",
+        "type": "text",
+        "x": 0,
+        "y": 1,
+        "w": 18,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Les réglages de votre compte, enregistrés pour toute l’équipe.",
+            "en": "Your account settings, saved for the whole team."
+          },
+          "tone": "muted"
+        }
+      },
+      {
+        "id": "enregistrer",
+        "name": "enregistrer",
+        "type": "button",
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Enregistrer",
+            "en": "Save"
+          },
+          "icon": "save"
+        },
+        "events": {
+          "click": [
+            {
+              "store": "reglages",
+              "method": "save",
+              "onSuccess": [
+                {
+                  "ui": "toast",
+                  "severity": "success",
+                  "summary": {
+                    "fr": "Paramètres enregistrés",
+                    "en": "Settings saved"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "compte",
+        "name": "compte",
+        "type": "fieldset",
+        "x": 0,
+        "y": 2,
+        "w": 24,
+        "h": 4,
+        "props": {
+          "legend": {
+            "fr": "Compte",
+            "en": "Account"
+          },
+          "body": ""
+        }
+      },
+      {
+        "id": "societe",
+        "name": "societe",
+        "type": "field",
+        "x": 1,
+        "y": 3,
+        "w": 11,
+        "h": 2,
+        "props": {
+          "label": {
+            "fr": "Société",
+            "en": "Company"
+          }
+        },
+        "data": {
+          "store": "reglages",
+          "field": "societe"
+        }
+      },
+      {
+        "id": "siret",
+        "name": "siret",
+        "type": "field",
+        "x": 12,
+        "y": 3,
+        "w": 11,
+        "h": 2,
+        "props": {
+          "label": {
+            "fr": "SIRET",
+            "en": "Company number"
+          },
+          "mono": true
+        },
+        "data": {
+          "store": "reglages",
+          "field": "siret"
+        }
+      },
+      {
+        "id": "notifications",
+        "name": "notifications",
+        "type": "fieldset",
+        "x": 0,
+        "y": 6,
+        "w": 24,
+        "h": 4,
+        "props": {
+          "legend": {
+            "fr": "Notifications",
+            "en": "Notifications"
+          },
+          "body": ""
+        }
+      },
+      {
+        "id": "resume",
+        "name": "resume",
+        "type": "switch",
+        "x": 1,
+        "y": 7,
+        "w": 22,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Résumé hebdomadaire par e-mail",
+            "en": "Weekly summary by email"
+          }
+        },
+        "data": {
+          "store": "reglages",
+          "field": "resume_hebdo"
+        }
+      },
+      {
+        "id": "alerte",
+        "name": "alerte",
+        "type": "switch",
+        "x": 1,
+        "y": 8,
+        "w": 22,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Alerte à chaque nouvelle commande",
+            "en": "Alert on every new order"
+          }
+        },
+        "data": {
+          "store": "reglages",
+          "field": "alerte_commande"
+        }
+      },
+      {
+        "id": "preferences",
+        "name": "preferences",
+        "type": "fieldset",
+        "x": 0,
+        "y": 10,
+        "w": 24,
+        "h": 4,
+        "props": {
+          "legend": {
+            "fr": "Préférences",
+            "en": "Preferences"
+          },
+          "body": ""
+        }
+      },
+      {
+        "id": "langue",
+        "name": "langue",
+        "type": "select",
+        "x": 1,
+        "y": 11,
+        "w": 7,
+        "h": 2,
+        "props": {
+          "label": {
+            "fr": "Langue",
+            "en": "Language"
+          },
+          "options": [
+            "Français",
+            "English",
+            "Español"
+          ]
+        },
+        "data": {
+          "store": "reglages",
+          "field": "langue"
+        }
+      },
+      {
+        "id": "fuseau",
+        "name": "fuseau",
+        "type": "select",
+        "x": 8,
+        "y": 11,
+        "w": 8,
+        "h": 2,
+        "props": {
+          "label": {
+            "fr": "Fuseau horaire",
+            "en": "Time zone"
+          },
+          "options": [
+            "Europe/Paris",
+            "Europe/London",
+            "America/Montreal",
+            "Indian/Reunion"
+          ]
+        },
+        "data": {
+          "store": "reglages",
+          "field": "fuseau"
+        }
+      },
+      {
+        "id": "theme",
+        "name": "theme",
+        "type": "segmented",
+        "x": 16,
+        "y": 12,
+        "w": 7,
+        "h": 1,
+        "props": {
+          "options": {
+            "fr": [
+              "Clair",
+              "Sombre",
+              "Auto"
+            ],
+            "en": [
+              "Light",
+              "Dark",
+              "Auto"
+            ]
+          }
+        },
+        "data": {
+          "store": "reglages",
+          "field": "theme"
+        }
+      },
+      {
+        "id": "themelibelle",
+        "name": "themeLibelle",
+        "type": "text",
+        "x": 16,
+        "y": 11,
+        "w": 7,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Thème",
+            "en": "Theme"
+          },
+          "size": "sm",
+          "weight": "medium",
+          "valign": "bottom"
+        }
+      }
+    ],
+    "nonVisual": [
+      {
+        "id": "store-reglages",
+        "type": "store",
+        "name": "reglages",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "object",
+          "fields": [
+            {
+              "field": "societe",
+              "type": "text",
+              "header": {
+                "fr": "Société",
+                "en": "Company"
+              }
+            },
+            {
+              "field": "siret",
+              "type": "text",
+              "header": {
+                "fr": "SIRET",
+                "en": "Company number"
+              }
+            },
+            {
+              "field": "resume_hebdo",
+              "type": "boolean",
+              "default": true
+            },
+            {
+              "field": "alerte_commande",
+              "type": "boolean",
+              "default": false
+            },
+            {
+              "field": "langue",
+              "type": "text"
+            },
+            {
+              "field": "fuseau",
+              "type": "text"
+            },
+            {
+              "field": "theme",
+              "type": "text",
+              "header": {
+                "fr": "Thème",
+                "en": "Topic"
+              }
+            }
+          ],
+          "data": {
+            "fr": {
+              "societe": "Atelier Durand SARL",
+              "siret": "812 345 678 00021",
+              "resume_hebdo": true,
+              "alerte_commande": false,
+              "langue": "Français",
+              "fuseau": "Europe/Paris",
+              "theme": "Auto"
+            },
+            "en": {
+              "societe": "Atelier Durand SARL",
+              "siret": "812 345 678 00021",
+              "resume_hebdo": true,
+              "alerte_commande": false,
+              "langue": "English",
+              "fuseau": "Europe/Paris",
+              "theme": "Auto"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

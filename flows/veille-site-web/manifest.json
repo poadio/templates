@@ -1,0 +1,24 @@
+{
+  "type": "flow",
+  "id": "veille-site-web",
+  "version": 1,
+  "title": {
+    "fr": "Veille d’un site web",
+    "en": "Website monitor"
+  },
+  "description": {
+    "fr": "Toutes les 15 minutes, appelle une adresse (variable VEILLE_URL) ; si la réponse n’est pas un 200, une alerte part par e-mail (VEILLE_EMAIL).",
+    "en": "Every 15 minutes, calls an address (VEILLE_URL variable); when the answer is not a 200, an alert is e-mailed (VEILLE_EMAIL)."
+  },
+  "tags": [
+    "cron",
+    "planifié",
+    "schedule",
+    "http",
+    "surveillance",
+    "monitoring",
+    "alerte"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT"
+}

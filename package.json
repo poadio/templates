@@ -1,0 +1,18 @@
+{
+  "name": "poad-templates",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Reusable pieces for poad projects: pages, SQL examples, flow models. Validated against the real engine and published as index.json.",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build.mjs",
+    "engine-check": "node scripts/engine-check.mjs"
+  },
+  "dependencies": {
+    "@poadio/app-core": "0.7.55"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

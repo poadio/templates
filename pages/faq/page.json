@@ -1,0 +1,242 @@
+{
+  "page": {
+    "title": {
+      "fr": "Questions fréquentes",
+      "en": "FAQ"
+    },
+    "path": {
+      "fr": "/faq",
+      "en": "/faq"
+    }
+  },
+  "rebind": [
+    {
+      "store": "questions",
+      "main": true,
+      "hint": {
+        "fr": "Les questions (question, réponse, thème).",
+        "en": "The questions (question, answer, topic)."
+      }
+    }
+  ],
+  "fragment": {
+    "items": [
+      {
+        "id": "titre",
+        "name": "titre",
+        "type": "heading",
+        "x": 3,
+        "y": 0,
+        "w": 18,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Questions fréquentes",
+            "en": "Frequently asked questions"
+          },
+          "level": "h1",
+          "align": "center"
+        }
+      },
+      {
+        "id": "intro",
+        "name": "intro",
+        "type": "text",
+        "x": 3,
+        "y": 1,
+        "w": 18,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Vous ne trouvez pas votre réponse ? Écrivez-nous depuis la page Contact.",
+            "en": "Can’t find your answer? Write to us from the Contact page."
+          },
+          "align": "center",
+          "tone": "muted"
+        }
+      },
+      {
+        "id": "recherche",
+        "name": "recherche",
+        "type": "filter-bar",
+        "x": 3,
+        "y": 2,
+        "w": 18,
+        "h": 2,
+        "props": {
+          "searchPlaceholder": {
+            "fr": "Rechercher une question…",
+            "en": "Search a question…"
+          },
+          "filters": {
+            "fr": [
+              "theme=Thème|choice|Compte,Facturation,Données,Sécurité"
+            ],
+            "en": [
+              "theme=Topic|choice|Compte,Facturation,Données,Sécurité"
+            ]
+          }
+        },
+        "data": {
+          "store": "questions"
+        }
+      },
+      {
+        "id": "reponses",
+        "name": "reponses",
+        "type": "dataview",
+        "x": 3,
+        "y": 4,
+        "w": 18,
+        "h": 14,
+        "props": {
+          "alwaysShowPaginator": false,
+          "rowsPerPageOptions": "none",
+          "layout": "list",
+          "emptyMessage": {
+            "fr": "Aucune question ne correspond.",
+            "en": "No question matches."
+          }
+        },
+        "data": {
+          "store": "questions",
+          "fields": [
+            {
+              "field": "question",
+              "roles": [
+                "label"
+              ]
+            },
+            {
+              "field": "reponse",
+              "roles": [
+                "description"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "nonVisual": [
+      {
+        "id": "store-questions",
+        "type": "store",
+        "name": "questions",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "list",
+          "fields": [
+            {
+              "field": "id",
+              "type": "integer",
+              "hidden": true
+            },
+            {
+              "field": "question",
+              "type": "text",
+              "header": {
+                "fr": "Question",
+                "en": "Question"
+              }
+            },
+            {
+              "field": "reponse",
+              "type": "text",
+              "header": {
+                "fr": "Réponse",
+                "en": "Answer"
+              }
+            },
+            {
+              "field": "theme",
+              "type": "text",
+              "header": {
+                "fr": "Thème",
+                "en": "Topic"
+              }
+            }
+          ],
+          "data": {
+            "fr": [
+              {
+                "id": 1,
+                "question": "Comment inviter un collègue ?",
+                "reponse": "Depuis Équipe, bouton « Inviter » : il reçoit un e-mail et choisit son mot de passe.",
+                "theme": "Compte"
+              },
+              {
+                "id": 2,
+                "question": "Puis-je changer d’adresse e-mail ?",
+                "reponse": "Oui, dans Profil. Une confirmation est envoyée à la nouvelle adresse.",
+                "theme": "Compte"
+              },
+              {
+                "id": 3,
+                "question": "Où trouver mes factures ?",
+                "reponse": "Dans Paramètres, section Facturation : chaque facture se télécharge en PDF.",
+                "theme": "Facturation"
+              },
+              {
+                "id": 4,
+                "question": "Comment exporter mes données ?",
+                "reponse": "Chaque tableau a un bouton Exporter (CSV ou Excel), qui respecte vos filtres.",
+                "theme": "Données"
+              },
+              {
+                "id": 5,
+                "question": "Mes données sont-elles sauvegardées ?",
+                "reponse": "Chaque nuit, avec une conservation de 30 jours ; la restauration est testée chaque mois.",
+                "theme": "Sécurité"
+              },
+              {
+                "id": 6,
+                "question": "Que faire si j’oublie mon mot de passe ?",
+                "reponse": "Sur l’écran de connexion, « Mot de passe oublié » : un lien valable une heure vous est envoyé.",
+                "theme": "Sécurité"
+              }
+            ],
+            "en": [
+              {
+                "id": 1,
+                "question": "How do I invite a colleague?",
+                "reponse": "From Team, “Invite” button: they get an email and choose their password.",
+                "theme": "Compte"
+              },
+              {
+                "id": 2,
+                "question": "Can I change my email address?",
+                "reponse": "Yes, in Profile. A confirmation is sent to the new address.",
+                "theme": "Compte"
+              },
+              {
+                "id": 3,
+                "question": "Where are my invoices?",
+                "reponse": "In Settings, Billing section: each invoice downloads as a PDF.",
+                "theme": "Facturation"
+              },
+              {
+                "id": 4,
+                "question": "How do I export my data?",
+                "reponse": "Every table has an Export button (CSV or Excel) that keeps your filters.",
+                "theme": "Données"
+              },
+              {
+                "id": 5,
+                "question": "Is my data backed up?",
+                "reponse": "Every night, kept for 30 days; restoring is tested every month.",
+                "theme": "Sécurité"
+              },
+              {
+                "id": 6,
+                "question": "What if I forget my password?",
+                "reponse": "On the sign-in screen, “Forgot password”: a link valid for one hour is sent to you.",
+                "theme": "Sécurité"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

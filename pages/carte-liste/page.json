@@ -1,0 +1,254 @@
+{
+  "page": {
+    "title": {
+      "fr": "Nos agences",
+      "en": "Our branches"
+    },
+    "path": {
+      "fr": "/agences",
+      "en": "/branches"
+    }
+  },
+  "rebind": [
+    {
+      "store": "lieux",
+      "main": true,
+      "hint": {
+        "fr": "Les lieux (nom, adresse, latitude et longitude, ou une géométrie).",
+        "en": "The places (name, address, latitude and longitude, or a geometry)."
+      }
+    }
+  ],
+  "fragment": {
+    "items": [
+      {
+        "id": "titre",
+        "name": "titre",
+        "type": "heading",
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Nos agences",
+            "en": "Our branches"
+          },
+          "level": "h1"
+        }
+      },
+      {
+        "id": "intro",
+        "name": "intro",
+        "type": "text",
+        "x": 0,
+        "y": 1,
+        "w": 24,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Choisissez une agence dans la liste ou sur la carte.",
+            "en": "Pick a branch in the list or on the map."
+          },
+          "tone": "muted"
+        }
+      },
+      {
+        "id": "filtres",
+        "name": "filtres",
+        "type": "filter-bar",
+        "x": 0,
+        "y": 2,
+        "w": 8,
+        "h": 2,
+        "props": {
+          "searchPlaceholder": {
+            "fr": "Ville, nom…",
+            "en": "City, name…"
+          },
+          "filters": []
+        },
+        "data": {
+          "store": "lieux"
+        }
+      },
+      {
+        "id": "liste",
+        "name": "liste",
+        "type": "dataview",
+        "x": 0,
+        "y": 4,
+        "w": 8,
+        "h": 14,
+        "props": {
+          "alwaysShowPaginator": false,
+          "rowsPerPageOptions": "none",
+          "layout": "list"
+        },
+        "data": {
+          "store": "lieux",
+          "fields": [
+            {
+              "field": "nom",
+              "roles": [
+                "label"
+              ]
+            },
+            {
+              "field": "adresse",
+              "roles": [
+                "description"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "carte",
+        "name": "carte",
+        "type": "map",
+        "x": 8,
+        "y": 2,
+        "w": 16,
+        "h": 16,
+        "props": {
+          "fitToData": "load",
+          "selection": "highlight",
+          "fitToSelection": true
+        },
+        "data": {
+          "store": "lieux",
+          "fields": [
+            {
+              "field": "nom",
+              "roles": [
+                "label"
+              ]
+            },
+            {
+              "field": "latitude",
+              "roles": [
+                "latitude"
+              ]
+            },
+            {
+              "field": "longitude",
+              "roles": [
+                "longitude"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "nonVisual": [
+      {
+        "id": "store-lieux",
+        "type": "store",
+        "name": "lieux",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "list",
+          "fields": [
+            {
+              "field": "id",
+              "type": "integer",
+              "hidden": true
+            },
+            {
+              "field": "nom",
+              "type": "text",
+              "header": {
+                "fr": "Nom",
+                "en": "Name"
+              }
+            },
+            {
+              "field": "adresse",
+              "type": "text",
+              "header": {
+                "fr": "Adresse",
+                "en": "Address"
+              }
+            },
+            {
+              "field": "telephone",
+              "type": "text",
+              "header": {
+                "fr": "Téléphone",
+                "en": "Phone"
+              }
+            },
+            {
+              "field": "latitude",
+              "type": "number",
+              "header": {
+                "fr": "Latitude",
+                "en": "Latitude"
+              }
+            },
+            {
+              "field": "longitude",
+              "type": "number",
+              "header": {
+                "fr": "Longitude",
+                "en": "Longitude"
+              }
+            }
+          ],
+          "data": [
+            {
+              "id": 1,
+              "nom": "Agence Lyon Presqu’île",
+              "adresse": "12 rue de la République, 69002 Lyon",
+              "telephone": "04 78 00 00 00",
+              "latitude": 45.7606,
+              "longitude": 4.8357
+            },
+            {
+              "id": 2,
+              "nom": "Agence Villeurbanne",
+              "adresse": "45 cours Émile-Zola, 69100 Villeurbanne",
+              "telephone": "04 78 00 00 10",
+              "latitude": 45.7708,
+              "longitude": 4.88
+            },
+            {
+              "id": 3,
+              "nom": "Agence Grenoble",
+              "adresse": "8 place Grenette, 38000 Grenoble",
+              "telephone": "04 76 00 00 20",
+              "latitude": 45.1907,
+              "longitude": 5.7271
+            },
+            {
+              "id": 4,
+              "nom": "Agence Annecy",
+              "adresse": "3 rue Royale, 74000 Annecy",
+              "telephone": "04 50 00 00 30",
+              "latitude": 45.9003,
+              "longitude": 6.1257
+            },
+            {
+              "id": 5,
+              "nom": "Agence Valence",
+              "adresse": "20 avenue Victor-Hugo, 26000 Valence",
+              "telephone": "04 75 00 00 40",
+              "latitude": 44.9306,
+              "longitude": 4.8916
+            },
+            {
+              "id": 6,
+              "nom": "Agence Saint-Étienne",
+              "adresse": "5 place Jean-Jaurès, 42000 Saint-Étienne",
+              "telephone": "04 77 00 00 50",
+              "latitude": 45.4397,
+              "longitude": 4.3872
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

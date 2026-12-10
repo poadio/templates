@@ -1,0 +1,362 @@
+{
+  "page": {
+    "title": {
+      "fr": "Équipe",
+      "en": "Team"
+    },
+    "path": {
+      "fr": "/equipe",
+      "en": "/team"
+    }
+  },
+  "rebind": [
+    {
+      "store": "membres",
+      "main": true,
+      "hint": {
+        "fr": "Les membres (nom, e-mail, rôle, statut, dernière connexion).",
+        "en": "Members (name, email, role, status, last sign-in)."
+      }
+    }
+  ],
+  "fragment": {
+    "items": [
+      {
+        "id": "titre",
+        "name": "titre",
+        "type": "heading",
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Équipe",
+            "en": "Team"
+          },
+          "level": "h1"
+        }
+      },
+      {
+        "id": "visages",
+        "name": "visages",
+        "type": "avatar-group",
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 1,
+        "props": {
+          "names": [
+            "Camille Durand",
+            "Hugo Ferrand",
+            "Sarah Kone",
+            "Julien Morel",
+            "Léa Martin"
+          ],
+          "size": "sm",
+          "max": 4
+        }
+      },
+      {
+        "id": "inviter",
+        "name": "inviter",
+        "type": "button",
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Inviter",
+            "en": "Invite"
+          },
+          "icon": "user-plus"
+        },
+        "events": {
+          "click": [
+            {
+              "store": "membres",
+              "method": "insert"
+            }
+          ]
+        }
+      },
+      {
+        "id": "places",
+        "name": "places",
+        "type": "meter",
+        "x": 0,
+        "y": 1,
+        "w": 12,
+        "h": 2,
+        "props": {
+          "label": {
+            "fr": "Places utilisées",
+            "en": "Seats used"
+          },
+          "value": 7,
+          "max": 10,
+          "unit": ""
+        }
+      },
+      {
+        "id": "aide",
+        "name": "aide",
+        "type": "text",
+        "x": 12,
+        "y": 1,
+        "w": 12,
+        "h": 2,
+        "props": {
+          "text": {
+            "fr": "Les administrateurs gèrent les membres et la facturation ; les membres voient et modifient les données.",
+            "en": "Administrators manage members and billing; members see and edit data."
+          },
+          "tone": "muted",
+          "size": "sm"
+        }
+      },
+      {
+        "id": "liste",
+        "name": "liste",
+        "type": "table",
+        "x": 0,
+        "y": 3,
+        "w": 24,
+        "h": 12,
+        "props": {
+          "editMode": "row",
+          "striped": true,
+          "showSearch": true,
+          "showToolbar": true,
+          "searchPlaceholder": {
+            "fr": "Chercher un membre…",
+            "en": "Search members…"
+          }
+        },
+        "data": {
+          "store": "membres",
+          "fields": [
+            {
+              "field": "nom",
+              "type": "text",
+              "header": {
+                "fr": "Nom",
+                "en": "Name"
+              }
+            },
+            {
+              "field": "email",
+              "type": "text",
+              "header": {
+                "fr": "E-mail",
+                "en": "Email"
+              }
+            },
+            {
+              "field": "role",
+              "type": "text",
+              "header": {
+                "fr": "Rôle",
+                "en": "Role"
+              }
+            },
+            {
+              "field": "statut",
+              "type": "text",
+              "header": {
+                "fr": "Statut",
+                "en": "Status"
+              }
+            },
+            {
+              "field": "derniere_connexion",
+              "type": "datetime",
+              "header": {
+                "fr": "Dernière connexion",
+                "en": "Last sign-in"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "nonVisual": [
+      {
+        "id": "store-membres",
+        "type": "store",
+        "name": "membres",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "list",
+          "fields": [
+            {
+              "field": "id",
+              "type": "integer",
+              "hidden": true
+            },
+            {
+              "field": "nom",
+              "type": "text",
+              "header": {
+                "fr": "Nom",
+                "en": "Name"
+              }
+            },
+            {
+              "field": "email",
+              "type": "text",
+              "header": {
+                "fr": "E-mail",
+                "en": "Email"
+              }
+            },
+            {
+              "field": "role",
+              "type": "text",
+              "header": {
+                "fr": "Rôle",
+                "en": "Role"
+              }
+            },
+            {
+              "field": "statut",
+              "type": "text",
+              "header": {
+                "fr": "Statut",
+                "en": "Status"
+              }
+            },
+            {
+              "field": "derniere_connexion",
+              "type": "datetime",
+              "header": {
+                "fr": "Dernière connexion",
+                "en": "Last sign-in"
+              }
+            }
+          ],
+          "data": {
+            "fr": [
+              {
+                "id": 1,
+                "nom": "Camille Durand",
+                "email": "camille.durand@atelier.example",
+                "role": "Administratrice",
+                "statut": "Actif",
+                "derniere_connexion": "2026-12-10T08:41:00"
+              },
+              {
+                "id": 2,
+                "nom": "Hugo Ferrand",
+                "email": "hugo.ferrand@atelier.example",
+                "role": "Membre",
+                "statut": "Actif",
+                "derniere_connexion": "2026-12-10T09:12:00"
+              },
+              {
+                "id": 3,
+                "nom": "Sarah Kone",
+                "email": "sarah.kone@atelier.example",
+                "role": "Membre",
+                "statut": "Actif",
+                "derniere_connexion": "2026-12-09T17:05:00"
+              },
+              {
+                "id": 4,
+                "nom": "Julien Morel",
+                "email": "julien.morel@atelier.example",
+                "role": "Administrateur",
+                "statut": "Actif",
+                "derniere_connexion": "2026-12-09T11:30:00"
+              },
+              {
+                "id": 5,
+                "nom": "Léa Martin",
+                "email": "lea.martin@atelier.example",
+                "role": "Lecture seule",
+                "statut": "Invitée",
+                "derniere_connexion": null
+              },
+              {
+                "id": 6,
+                "nom": "Nicolas Petit",
+                "email": "nicolas.petit@atelier.example",
+                "role": "Membre",
+                "statut": "Suspendu",
+                "derniere_connexion": "2026-10-02T15:20:00"
+              },
+              {
+                "id": 7,
+                "nom": "Inès Bernard",
+                "email": "ines.bernard@atelier.example",
+                "role": "Membre",
+                "statut": "Actif",
+                "derniere_connexion": "2026-12-08T14:02:00"
+              }
+            ],
+            "en": [
+              {
+                "id": 1,
+                "nom": "Camille Durand",
+                "email": "camille.durand@atelier.example",
+                "role": "Administrator",
+                "statut": "Active",
+                "derniere_connexion": "2026-12-10T08:41:00"
+              },
+              {
+                "id": 2,
+                "nom": "Hugo Ferrand",
+                "email": "hugo.ferrand@atelier.example",
+                "role": "Member",
+                "statut": "Active",
+                "derniere_connexion": "2026-12-10T09:12:00"
+              },
+              {
+                "id": 3,
+                "nom": "Sarah Kone",
+                "email": "sarah.kone@atelier.example",
+                "role": "Member",
+                "statut": "Active",
+                "derniere_connexion": "2026-12-09T17:05:00"
+              },
+              {
+                "id": 4,
+                "nom": "Julien Morel",
+                "email": "julien.morel@atelier.example",
+                "role": "Administrator",
+                "statut": "Active",
+                "derniere_connexion": "2026-12-09T11:30:00"
+              },
+              {
+                "id": 5,
+                "nom": "Léa Martin",
+                "email": "lea.martin@atelier.example",
+                "role": "Read only",
+                "statut": "Invited",
+                "derniere_connexion": null
+              },
+              {
+                "id": 6,
+                "nom": "Nicolas Petit",
+                "email": "nicolas.petit@atelier.example",
+                "role": "Member",
+                "statut": "Suspended",
+                "derniere_connexion": "2026-10-02T15:20:00"
+              },
+              {
+                "id": 7,
+                "nom": "Inès Bernard",
+                "email": "ines.bernard@atelier.example",
+                "role": "Member",
+                "statut": "Active",
+                "derniere_connexion": "2026-12-08T14:02:00"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

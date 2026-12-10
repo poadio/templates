@@ -1,0 +1,31 @@
+{
+  "type": "page",
+  "id": "fiche-detail",
+  "version": 1,
+  "title": {
+    "fr": "Fiche détail",
+    "en": "Record details"
+  },
+  "description": {
+    "fr": "Une fiche en lecture : en-tête avec statut et actions, informations en deux colonnes, historique.",
+    "en": "A read-only record: header with status and actions, details in two columns, history."
+  },
+  "tags": [
+    "fiche",
+    "detail",
+    "details",
+    "record",
+    "lecture",
+    "read",
+    "contrat",
+    "contract",
+    "historique",
+    "history"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "data",
+  "order": 30,
+  "icon": "file-text"
+}

@@ -1,0 +1,465 @@
+{
+  "page": {
+    "title": {
+      "fr": "Contrat",
+      "en": "Contract"
+    },
+    "path": {
+      "fr": "/contrat",
+      "en": "/contract"
+    }
+  },
+  "rebind": [
+    {
+      "store": "contrat",
+      "main": true,
+      "hint": {
+        "fr": "Une fiche (par exemple la ligne dont l’identifiant est dans l’adresse).",
+        "en": "One record (for example the row whose id is in the address)."
+      }
+    },
+    {
+      "store": "historique",
+      "hint": {
+        "fr": "Les évènements liés à la fiche (date, libellé, détail).",
+        "en": "The events of the record (date, label, detail)."
+      }
+    }
+  ],
+  "fragment": {
+    "items": [
+      {
+        "id": "titre",
+        "name": "titre",
+        "type": "heading",
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 1,
+        "props": {
+          "text": "{{ contrat.reference }} · {{ contrat.client }}",
+          "level": "h1"
+        }
+      },
+      {
+        "id": "statut",
+        "name": "statut",
+        "type": "tag",
+        "x": 0,
+        "y": 1,
+        "w": 3,
+        "h": 1,
+        "props": {
+          "severity": "success",
+          "rounded": true
+        },
+        "data": {
+          "store": "contrat",
+          "field": "statut"
+        }
+      },
+      {
+        "id": "modifier",
+        "name": "modifier",
+        "type": "button",
+        "x": 16,
+        "y": 0,
+        "w": 4,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Modifier",
+            "en": "Edit"
+          },
+          "icon": "pencil",
+          "variant": "outline",
+          "severity": "secondary"
+        }
+      },
+      {
+        "id": "imprimer",
+        "name": "imprimer",
+        "type": "button",
+        "x": 20,
+        "y": 0,
+        "w": 4,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Imprimer",
+            "en": "Print"
+          },
+          "icon": "printer",
+          "variant": "outline",
+          "severity": "secondary"
+        },
+        "events": {
+          "click": [
+            {
+              "ui": "print"
+            }
+          ]
+        }
+      },
+      {
+        "id": "intro",
+        "name": "intro",
+        "type": "text",
+        "x": 3,
+        "y": 1,
+        "w": 13,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Contrat de maintenance, renouvelé chaque année au 1er janvier.",
+            "en": "Maintenance contract, renewed every year on January 1st."
+          },
+          "tone": "muted"
+        }
+      },
+      {
+        "id": "informations",
+        "name": "informations",
+        "type": "form",
+        "x": 0,
+        "y": 2,
+        "w": 16,
+        "h": 10,
+        "props": {
+          "title": {
+            "fr": "Informations",
+            "en": "Details"
+          },
+          "columns": "2",
+          "readonly": true,
+          "actions": false
+        },
+        "data": {
+          "store": "contrat",
+          "fields": [
+            {
+              "field": "reference",
+              "type": "text",
+              "header": {
+                "fr": "Référence",
+                "en": "Reference"
+              }
+            },
+            {
+              "field": "client",
+              "type": "text",
+              "header": {
+                "fr": "Client",
+                "en": "Customer"
+              }
+            },
+            {
+              "field": "formule",
+              "type": "text",
+              "header": {
+                "fr": "Formule",
+                "en": "Plan"
+              }
+            },
+            {
+              "field": "statut",
+              "type": "text",
+              "header": {
+                "fr": "Statut",
+                "en": "Status"
+              }
+            },
+            {
+              "field": "interlocuteur",
+              "type": "text",
+              "header": {
+                "fr": "Interlocuteur",
+                "en": "Contact person"
+              }
+            },
+            {
+              "field": "email",
+              "type": "text",
+              "header": {
+                "fr": "E-mail",
+                "en": "Email"
+              }
+            },
+            {
+              "field": "debut",
+              "type": "date",
+              "header": {
+                "fr": "Début",
+                "en": "Start"
+              }
+            },
+            {
+              "field": "fin",
+              "type": "date",
+              "header": {
+                "fr": "Fin",
+                "en": "End"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "montant",
+        "name": "montant",
+        "type": "kpi",
+        "x": 16,
+        "y": 2,
+        "w": 8,
+        "h": 3,
+        "props": {
+          "label": {
+            "fr": "Montant annuel",
+            "en": "Yearly amount"
+          },
+          "format": "currency",
+          "currency": "EUR",
+          "decimals": 0,
+          "trend": "none",
+          "caption": ""
+        },
+        "data": {
+          "store": "contrat",
+          "field": "montant_annuel"
+        }
+      },
+      {
+        "id": "consomme",
+        "name": "consomme",
+        "type": "progress",
+        "x": 16,
+        "y": 5,
+        "w": 8,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Heures consommées",
+            "en": "Hours used"
+          },
+          "severity": "info"
+        },
+        "data": {
+          "store": "contrat",
+          "field": "heures_consommees_pct"
+        }
+      },
+      {
+        "id": "frise",
+        "name": "frise",
+        "type": "timeline",
+        "x": 16,
+        "y": 6,
+        "w": 8,
+        "h": 6,
+        "props": {
+          "layout": "vertical"
+        },
+        "data": {
+          "store": "historique",
+          "fields": [
+            {
+              "field": "libelle",
+              "roles": [
+                "label"
+              ]
+            },
+            {
+              "field": "date",
+              "roles": [
+                "start"
+              ]
+            },
+            {
+              "field": "detail",
+              "roles": [
+                "description"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "nonVisual": [
+      {
+        "id": "store-contrat",
+        "type": "store",
+        "name": "contrat",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "object",
+          "fields": [
+            {
+              "field": "reference",
+              "type": "text",
+              "header": {
+                "fr": "Référence",
+                "en": "Reference"
+              }
+            },
+            {
+              "field": "client",
+              "type": "text",
+              "header": {
+                "fr": "Client",
+                "en": "Customer"
+              }
+            },
+            {
+              "field": "statut",
+              "type": "text",
+              "header": {
+                "fr": "Statut",
+                "en": "Status"
+              }
+            },
+            {
+              "field": "formule",
+              "type": "text",
+              "header": {
+                "fr": "Formule",
+                "en": "Plan"
+              }
+            },
+            {
+              "field": "interlocuteur",
+              "type": "text",
+              "header": {
+                "fr": "Interlocuteur",
+                "en": "Contact person"
+              }
+            },
+            {
+              "field": "email",
+              "type": "text",
+              "header": {
+                "fr": "E-mail",
+                "en": "Email"
+              }
+            },
+            {
+              "field": "debut",
+              "type": "date",
+              "header": {
+                "fr": "Début",
+                "en": "Start"
+              }
+            },
+            {
+              "field": "fin",
+              "type": "date",
+              "header": {
+                "fr": "Fin",
+                "en": "End"
+              }
+            },
+            {
+              "field": "montant_annuel",
+              "type": "number",
+              "header": {
+                "fr": "Montant annuel",
+                "en": "Yearly amount"
+              },
+              "format": {
+                "currency": "EUR",
+                "decimals": 0
+              }
+            },
+            {
+              "field": "heures_consommees_pct",
+              "type": "number",
+              "header": {
+                "fr": "Heures consommées (%)",
+                "en": "Hours used (%)"
+              }
+            }
+          ],
+          "data": {
+            "reference": "CT-2026-118",
+            "client": "Hôtel Beauséjour",
+            "statut": "Actif",
+            "formule": "Sérénité (24 h/24)",
+            "interlocuteur": "Claire Dumas",
+            "email": "claire.dumas@beausejour.example",
+            "debut": "2026-01-01",
+            "fin": "2026-12-31",
+            "montant_annuel": 8400,
+            "heures_consommees_pct": 62
+          }
+        }
+      },
+      {
+        "id": "store-historique",
+        "type": "store",
+        "name": "historique",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "list",
+          "fields": [
+            {
+              "field": "id",
+              "type": "integer",
+              "hidden": true
+            },
+            {
+              "field": "date",
+              "type": "date",
+              "header": {
+                "fr": "Date",
+                "en": "Date"
+              }
+            },
+            {
+              "field": "libelle",
+              "type": "text",
+              "header": {
+                "fr": "Libellé",
+                "en": "Label"
+              }
+            },
+            {
+              "field": "detail",
+              "type": "text",
+              "header": {
+                "fr": "Détail",
+                "en": "Detail"
+              }
+            }
+          ],
+          "data": [
+            {
+              "id": 1,
+              "date": "2026-11-28",
+              "libelle": "Visite préventive",
+              "detail": "Climatisation des chambres 1 à 12."
+            },
+            {
+              "id": 2,
+              "date": "2026-09-14",
+              "libelle": "Dépannage",
+              "detail": "Ballon d’eau chaude, intervention en 3 h."
+            },
+            {
+              "id": 3,
+              "date": "2026-06-02",
+              "libelle": "Avenant signé",
+              "detail": "Ajout de l’espace bien-être."
+            },
+            {
+              "id": 4,
+              "date": "2026-01-01",
+              "libelle": "Renouvellement",
+              "detail": "Formule Sérénité reconduite."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

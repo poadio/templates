@@ -1,0 +1,32 @@
+{
+  "type": "page",
+  "id": "carte-liste",
+  "version": 1,
+  "title": {
+    "fr": "Carte et liste",
+    "en": "Map and list"
+  },
+  "description": {
+    "fr": "Des lieux sur une carte et en liste ; choisir l’un met l’autre à jour.",
+    "en": "Places on a map and in a list; choosing one updates the other."
+  },
+  "tags": [
+    "carte",
+    "map",
+    "liste",
+    "list",
+    "lieux",
+    "places",
+    "agences",
+    "magasins",
+    "stores",
+    "geo",
+    "points"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "content",
+  "order": 50,
+  "icon": "map"
+}

@@ -1,0 +1,94 @@
+name: ci
+
+# Chaque élément est validé contre les VRAIS validateurs de poad : les pages par @poadio/app-core (celui de
+# l'engine), les SQL (pgTAP) et les flows (POST /flows/v1/flows/<id>/check) sur un engine réel démarré par le CLI.
+# Sur main, l'index est publié sur la branche « publication » : index.json (adresse stable lue par l'engine) et
+# <commit>/index.json (figé). Jamais de secret : le GITHUB_TOKEN seul.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: node scripts/validate.mjs
+      - run: node scripts/build.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: index
+          path: dist/index.json
+
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: CLI poad
+        run: npm install -g poad
+      - name: Projet poad jetable (engine proposé par le CLI, Valkey pour les flows)
+        run: |
+          mkdir -p "$RUNNER_TEMP/essai" && cd "$RUNNER_TEMP/essai"
+          poad init < /dev/null
+          printf '\n[valkey]\nautostart = true\n' >> poad/config.toml
+          poad start < /dev/null
+          grep '^engine' poad/config.toml
+      - name: SQL (pgTAP) et flows sur l'engine réel
+        run: node scripts/engine-check.mjs "$RUNNER_TEMP/essai"
+      - name: Journaux de l'engine en cas d'échec
+        if: failure()
+        run: cd "$RUNNER_TEMP/essai" && poad logs --since 30m | tail -200 || true
+
+  publish:
+    needs: [validate, engine]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: publication
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: index
+          path: ${{ runner.temp }}/index
+      - name: Publier sur la branche publication
+        env:
+          COMMIT: ${{ github.sha }}
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          dir="$RUNNER_TEMP/publication"
+          if git fetch origin publication 2>/dev/null; then
+            git worktree add "$dir" FETCH_HEAD
+            git -C "$dir" checkout -B publication
+          else
+            git worktree add --detach "$dir"
+            git -C "$dir" checkout --orphan publication
+            git -C "$dir" rm -rqf .
+          fi
+          mkdir -p "$dir/$COMMIT"
+          cp "$RUNNER_TEMP/index/index.json" "$dir/$COMMIT/index.json"
+          cp "$RUNNER_TEMP/index/index.json" "$dir/index.json"
+          sha=$(sha256sum "$dir/index.json" | cut -d' ' -f1)
+          jq -n --arg commit "$COMMIT" --arg sha256 "$sha" --arg built_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --argjson items "$(jq '.items | length' "$dir/index.json")" \
+            '{commit: $commit, sha256: $sha256, schema: 1, items: $items, built_at: $built_at}' > "$dir/latest.json"
+          git -C "$dir" add "$COMMIT/index.json" index.json latest.json
+          git -C "$dir" commit -qm "index $COMMIT"
+          git -C "$dir" push origin HEAD:refs/heads/publication
+          echo "Publié : publication/index.json (sha256 $sha)"

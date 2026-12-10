@@ -1,0 +1,24 @@
+{
+  "type": "sql",
+  "id": "recherche-plein-texte",
+  "version": 1,
+  "kind": "query",
+  "title": {
+    "fr": "Recherche plein texte en français",
+    "en": "French full-text search"
+  },
+  "description": {
+    "fr": "Colonne tsvector calculée, index GIN et configuration française sans accents ; recherche à la syntaxe web classée par pertinence.",
+    "en": "Generated tsvector column, GIN index and an accent-insensitive French configuration; web-syntax search ranked by relevance."
+  },
+  "tags": [
+    "recherche",
+    "search",
+    "plein texte",
+    "full-text",
+    "tsvector",
+    "unaccent"
+  ],
+  "min_engine": "0.92.58",
+  "license": "MIT"
+}

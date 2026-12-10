@@ -1,0 +1,32 @@
+{
+  "type": "page",
+  "id": "liste-filtres",
+  "version": 1,
+  "title": {
+    "fr": "Liste avec filtres",
+    "en": "Filtered list"
+  },
+  "description": {
+    "fr": "Un tableau paginé avec recherche, filtres en puces et un bouton pour ajouter une ligne.",
+    "en": "A paginated table with search, chip filters and a button to add a row."
+  },
+  "tags": [
+    "liste",
+    "list",
+    "tableau",
+    "table",
+    "filtre",
+    "filter",
+    "recherche",
+    "search",
+    "clients",
+    "customers",
+    "crud"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "data",
+  "order": 10,
+  "icon": "table"
+}

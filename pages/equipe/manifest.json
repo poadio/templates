@@ -1,0 +1,31 @@
+{
+  "type": "page",
+  "id": "equipe",
+  "version": 1,
+  "title": {
+    "fr": "Équipe",
+    "en": "Team"
+  },
+  "description": {
+    "fr": "Les membres, leur rôle et leur statut, les places utilisées et un bouton pour inviter.",
+    "en": "Members, their role and status, seats used and an invite button."
+  },
+  "tags": [
+    "equipe",
+    "team",
+    "membres",
+    "members",
+    "utilisateurs",
+    "users",
+    "roles",
+    "inviter",
+    "invite",
+    "droits"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "account",
+  "order": 40,
+  "icon": "users"
+}

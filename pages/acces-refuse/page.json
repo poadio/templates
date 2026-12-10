@@ -1,0 +1,53 @@
+{
+  "page": {
+    "title": {
+      "fr": "Accès refusé",
+      "en": "Access denied"
+    },
+    "path": {
+      "fr": "/acces-refuse",
+      "en": "/access-denied"
+    }
+  },
+  "rebind": [],
+  "fragment": {
+    "items": [
+      {
+        "id": "refus",
+        "name": "refus",
+        "type": "empty-state",
+        "x": 4,
+        "y": 2,
+        "w": 16,
+        "h": 8,
+        "props": {
+          "icon": "lock",
+          "size": "lg",
+          "bordered": false,
+          "whenEmpty": false,
+          "title": {
+            "fr": "Vous n’avez pas accès à cette page",
+            "en": "You do not have access to this page"
+          },
+          "text": {
+            "fr": "Elle est réservée à certains rôles. Demandez l’accès à un administrateur de votre équipe.",
+            "en": "It is reserved for some roles. Ask an administrator of your team for access."
+          },
+          "actionLabel": {
+            "fr": "Retour à l’accueil",
+            "en": "Back to home"
+          },
+          "actionIcon": "home"
+        },
+        "events": {
+          "click": [
+            {
+              "ui": "navigate",
+              "page": "$home"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

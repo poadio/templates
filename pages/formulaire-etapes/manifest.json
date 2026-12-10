@@ -1,0 +1,31 @@
+{
+  "type": "page",
+  "id": "formulaire-etapes",
+  "version": 1,
+  "title": {
+    "fr": "Formulaire en étapes",
+    "en": "Multi-step form"
+  },
+  "description": {
+    "fr": "Un parcours en quatre étapes : chaque étape a ses champs, la dernière récapitule avant l’envoi.",
+    "en": "A four-step journey: each step has its own fields, the last one sums up before sending."
+  },
+  "tags": [
+    "etapes",
+    "steps",
+    "assistant",
+    "wizard",
+    "parcours",
+    "stepper",
+    "inscription",
+    "onboarding",
+    "formulaire",
+    "form"
+  ],
+  "min_engine": "0.92.0",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "data",
+  "order": 50,
+  "icon": "milestone"
+}

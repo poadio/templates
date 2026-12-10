@@ -1,0 +1,24 @@
+{
+  "type": "sql",
+  "id": "rls-multi-instance",
+  "version": 1,
+  "kind": "policy",
+  "title": {
+    "fr": "RLS : application multi-instance",
+    "en": "RLS: multi-instance application"
+  },
+  "description": {
+    "fr": "Chaque ligne porte son instance (client, agence, sous-domaine) ; un utilisateur ne voit que les instances où il est inscrit. Fonction par code d’instance.",
+    "en": "Each row carries its instance (customer, agency, subdomain); a user only sees the instances they are enrolled in. Function by instance code."
+  },
+  "tags": [
+    "rls",
+    "multi-instance",
+    "tenant",
+    "locataire",
+    "instance",
+    "sous-domaine"
+  ],
+  "min_engine": "0.92.58",
+  "license": "MIT"
+}

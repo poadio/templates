@@ -1,0 +1,10 @@
+select has_view('public', 'mes_totaux_mensuels', 'la vue existe');
+select ok((select 'security_invoker=on' = any(reloptions) from pg_class where oid = 'public.mes_totaux_mensuels'::regclass), 'la vue est security_invoker');
+select create_user('alice');
+select create_user('bob');
+select act_as('alice');
+insert into public.commandes (montant, passee_le) values (10, '2026-03-02'), (15.5, '2026-03-20');
+select act_as('bob');
+insert into public.commandes (montant, passee_le) values (99, '2026-03-05');
+select act_as('alice');
+select results_eq('select commandes::int, total from public.mes_totaux_mensuels', $$values (2, 25.50::numeric)$$, 'Alice ne compte que ses commandes');

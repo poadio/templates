@@ -1,0 +1,135 @@
+# poad templates
+
+**Français** · [English](#english)
+
+Des **morceaux réutilisables** à insérer dans un projet [poad](https://poad.io) existant : des pages
+d'application, des exemples SQL (politiques RLS, vues, fonctions, requêtes) et des modèles de flows. Pour partir d'un
+**projet complet**, voir [poadio/demos](https://github.com/poadio/demos).
+
+La console de poad les propose là où on en a besoin :
+
+| Dossier | Dans la console | Dans le MCP |
+|---|---|---|
+| `pages/` | Applications › Nouvelle page › **Partir d'un gabarit** | `front_get_catalog { section: "templates" }`, puis `front_save { template }` |
+| `sql/` | Éditeur SQL › **Partir d'un exemple** | `front_get_catalog { section: "templates:sql" }` |
+| `flows/` | Flows › Nouveau flow › **Partir d'un modèle** | `front_get_catalog { section: "templates:flow" }`, puis `flow_save` |
+
+## Ajouter un élément = un PR ici
+
+Ajouter un élément se fait par un PR sur ce dépôt. Il n'y a pas de version de poad à publier : quand la CI passe sur
+`main`, l'index est publié et les projets le lisent à la relecture suivante (10 minutes au plus). L'engine garde aussi
+un instantané embarqué, qui sert quand le projet est hors ligne ou que l'index est injoignable.
+
+Chaque élément est un dossier `<type>/<id>/` qui contient un `manifest.json` :
+
+```json
+{
+  "type": "page | sql | flow",
+  "id": "kanban",
+  "version": 1,
+  "title": { "fr": "Kanban", "en": "Kanban" },
+  "description": { "fr": "Au moins 21 caractères…", "en": "At least 21 characters…" },
+  "tags": ["kanban", "tâches", "tasks"],
+  "min_engine": "0.92.0",
+  "license": "MIT"
+}
+```
+
+Champs propres à chaque type :
+
+- **page** : `category` (`data`, `steering`, `organization`, `content`, `account`, `system`), `order`, `icon`,
+  `preview` (une capture `preview.png`, obligatoire). Le contenu est dans `page.json` : `{ page, rebind, fragment }`,
+  avec les textes écrits `{ "fr": …, "en": … }`, uniquement des composants `@poadio/ui` et des stores locaux qui
+  portent des données d'exemple fictives.
+- **sql** : `kind` (`policy`, `view`, `function`, `query`). Le dossier contient `example.sql` (ce que l'utilisateur
+  insère) et `test.sql` (des assertions pgTAP, avec les aides de poad : `create_user`, `act_as`, `table_has_rls`,
+  `function_exposed`…).
+- **flow** : le contenu est `flow.json`, une définition au format de l'éditeur de flows de poad, dont le `name` est
+  égal à l'id.
+
+`min_engine` désigne la plus ancienne version d'engine qui sait se servir de l'élément. Un engine plus ancien ne le
+voit pas.
+
+## Ce que la CI vérifie
+
+Les éléments passent par les vrais validateurs de poad, pas par une copie de leurs règles :
+
+1. `node scripts/validate.mjs` vérifie les manifestes, l'absence de secret et les pages. Pour les pages, il utilise
+   `checkPageTemplate` de `@poadio/app-core`, celui que l'engine utilise : la page est appliquée en français et en
+   anglais, puis validée et ouverte sans affichage.
+2. `node scripts/engine-check.mjs <projet>` tourne sur un engine réel démarré par `poad init` + `poad start` :
+   - chaque exemple SQL est joué avec son test pgTAP par `poad test`, dans une transaction annulée ;
+   - chaque flow passe le validateur du service flows (`POST /flows/v1/flows/<id>/check`).
+3. Sur `main`, `node scripts/build.mjs` construit `dist/index.json`. La CI le publie sur la branche `publication` :
+   - `index.json` : la dernière version, à une adresse stable ;
+   - `<commit>/index.json` : une version figée ;
+   - `latest.json` : `{ commit, sha256, items }`.
+
+En local, avec un projet poad démarré (`poad run valkey` pour les flows, `poad run renderer` pour les captures) :
+
+```sh
+npm ci
+node scripts/validate.mjs
+node scripts/engine-check.mjs ~/mon-projet-jetable
+node scripts/capture-previews.mjs ~/mon-projet-jetable kanban   # pages/kanban/preview.png
+```
+
+## Index publié
+
+L'adresse par défaut est `https://raw.githubusercontent.com/poadio/templates/publication/index.json`. Elle se règle
+dans le projet (`[catalogs] templates_index` de `poad/config.toml`) ou par `POAD_TEMPLATES_INDEX_URL`.
+
+```json
+{ "schema": 1, "commit": "…", "built_at": "…", "repository": "poadio/templates",
+  "items": [ { "type": "sql", "id": "rls-proprietaire", "version": 1, "title": {…}, "description": {…},
+               "tags": […], "min_engine": "0.92.58", "license": "MIT", "sha256": "…",
+               "content": { "kind": "policy", "sql": "…", "test": "…" } } ] }
+```
+
+Ce dépôt est public : on n'y met jamais de clé, de jeton, d'adresse de projet hébergé ni de donnée personnelle
+réelle. Les données d'exemple sont fictives.
+
+Licence : MIT.
+
+---
+
+## English
+
+**Reusable pieces** to insert into an existing [poad](https://poad.io) project: application pages, SQL examples (RLS
+policies, views, functions, queries) and flow models. To start from a **complete project**, see
+[poadio/demos](https://github.com/poadio/demos).
+
+The poad console offers them where you need them:
+
+| Folder | In the console | In the MCP |
+|---|---|---|
+| `pages/` | Applications › New page › **Start from a template** | `front_get_catalog { section: "templates" }`, then `front_save { template }` |
+| `sql/` | SQL editor › **Start from an example** | `front_get_catalog { section: "templates:sql" }` |
+| `flows/` | Flows › New flow › **Start from a model** | `front_get_catalog { section: "templates:flow" }`, then `flow_save` |
+
+**Adding an item is a pull request here.** No poad release is needed. Once CI passes on `main`, the index is
+published, and projects pick it up on their next read (within 10 minutes). The engine also keeps an embedded
+snapshot, used when the project is offline or the index cannot be reached.
+
+Each item is a folder `<type>/<id>/` with a `manifest.json`. Every manifest has `type`, `id`, `version`, a `title` and
+a `description` in `{ fr, en }`, `tags`, `min_engine` and `license`. Some fields depend on the type:
+
+- **Pages**: `category`, `order`, `icon` and a required `preview.png`. The content is in `page.json`.
+- **SQL**: `kind`. The folder holds `example.sql` and a pgTAP `test.sql`.
+- **Flows**: the content is in `flow.json`, in the format of the poad flow editor.
+
+**CI checks every item against poad's real validators.**
+
+- Pages go through `checkPageTemplate` from `@poadio/app-core`, the validator the engine uses.
+- SQL and flows run on a real engine started with the CLI:
+  - SQL examples run with `poad test` (pgTAP, in a rolled-back transaction);
+  - flows go through `POST /flows/v1/flows/<id>/check`.
+
+On `main`, CI publishes the index to the `publication` branch. Its default address is
+`https://raw.githubusercontent.com/poadio/templates/publication/index.json`. A project can override it with
+`[catalogs] templates_index` or `POAD_TEMPLATES_INDEX_URL`.
+
+This repository is public: never put a key, token, hosted project address or real personal data in it. Sample data
+is fictitious.
+
+License: MIT.

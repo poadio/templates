@@ -1,0 +1,358 @@
+{
+  "page": {
+    "title": {
+      "fr": "Interventions",
+      "en": "Work orders"
+    },
+    "path": {
+      "fr": "/interventions",
+      "en": "/work-orders"
+    }
+  },
+  "rebind": [
+    {
+      "store": "interventions",
+      "main": true,
+      "hint": {
+        "fr": "Vos fiches : la liste et le formulaire lisent la même ligne courante.",
+        "en": "Your records: the list and the form read the same current row."
+      }
+    }
+  ],
+  "fragment": {
+    "items": [
+      {
+        "id": "titre",
+        "name": "titre",
+        "type": "heading",
+        "x": 0,
+        "y": 0,
+        "w": 14,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Interventions",
+            "en": "Work orders"
+          },
+          "level": "h1"
+        }
+      },
+      {
+        "id": "nouvelle",
+        "name": "nouvelle",
+        "type": "button",
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 1,
+        "props": {
+          "label": {
+            "fr": "Nouvelle intervention",
+            "en": "New work order"
+          },
+          "icon": "plus"
+        },
+        "events": {
+          "click": [
+            {
+              "store": "interventions",
+              "method": "insert"
+            }
+          ]
+        }
+      },
+      {
+        "id": "intro",
+        "name": "intro",
+        "type": "text",
+        "x": 0,
+        "y": 1,
+        "w": 18,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Choisissez une intervention pour l’ouvrir à droite.",
+            "en": "Pick a work order to open it on the right."
+          },
+          "tone": "muted"
+        }
+      },
+      {
+        "id": "liste",
+        "name": "liste",
+        "type": "dataview",
+        "x": 0,
+        "y": 2,
+        "w": 9,
+        "h": 14,
+        "props": {
+          "layout": "list",
+          "paginator": true,
+          "rows": 6,
+          "rowsPerPageOptions": "none",
+          "emptyMessage": {
+            "fr": "Aucune intervention.",
+            "en": "No work orders."
+          }
+        },
+        "data": {
+          "store": "interventions",
+          "fields": [
+            {
+              "field": "objet",
+              "roles": [
+                "label"
+              ]
+            },
+            {
+              "field": "client",
+              "roles": [
+                "description"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "fiche",
+        "name": "fiche",
+        "type": "form",
+        "x": 9,
+        "y": 2,
+        "w": 15,
+        "h": 14,
+        "props": {
+          "title": {
+            "fr": "Intervention",
+            "en": "Work order"
+          },
+          "columns": "2",
+          "saveLabel": {
+            "fr": "Enregistrer",
+            "en": "Save"
+          },
+          "cancelLabel": {
+            "fr": "Annuler",
+            "en": "Cancel"
+          }
+        },
+        "data": {
+          "store": "interventions",
+          "fields": [
+            {
+              "field": "numero",
+              "type": "text",
+              "header": {
+                "fr": "N°",
+                "en": "No."
+              }
+            },
+            {
+              "field": "statut",
+              "type": "text",
+              "header": {
+                "fr": "Statut",
+                "en": "Status"
+              }
+            },
+            {
+              "field": "objet",
+              "type": "text",
+              "header": {
+                "fr": "Objet",
+                "en": "Subject"
+              }
+            },
+            {
+              "field": "client",
+              "type": "text",
+              "header": {
+                "fr": "Client",
+                "en": "Customer"
+              }
+            },
+            {
+              "field": "technicien",
+              "type": "text",
+              "header": {
+                "fr": "Technicien",
+                "en": "Technician"
+              }
+            },
+            {
+              "field": "prevue_le",
+              "type": "date",
+              "header": {
+                "fr": "Prévue le",
+                "en": "Scheduled on"
+              }
+            },
+            {
+              "field": "notes",
+              "type": "text",
+              "header": {
+                "fr": "Notes",
+                "en": "Notes"
+              }
+            }
+          ]
+        },
+        "events": {
+          "submit": [
+            {
+              "store": "interventions",
+              "method": "save",
+              "onSuccess": [
+                {
+                  "ui": "toast",
+                  "severity": "success",
+                  "summary": {
+                    "fr": "Intervention enregistrée",
+                    "en": "Work order saved"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "nonVisual": [
+      {
+        "id": "store-interventions",
+        "type": "store",
+        "name": "interventions",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "list",
+          "fields": [
+            {
+              "field": "id",
+              "type": "integer",
+              "hidden": true
+            },
+            {
+              "field": "numero",
+              "type": "text",
+              "header": {
+                "fr": "N°",
+                "en": "No."
+              }
+            },
+            {
+              "field": "objet",
+              "type": "text",
+              "header": {
+                "fr": "Objet",
+                "en": "Subject"
+              }
+            },
+            {
+              "field": "client",
+              "type": "text",
+              "header": {
+                "fr": "Client",
+                "en": "Customer"
+              }
+            },
+            {
+              "field": "technicien",
+              "type": "text",
+              "header": {
+                "fr": "Technicien",
+                "en": "Technician"
+              }
+            },
+            {
+              "field": "statut",
+              "type": "text",
+              "header": {
+                "fr": "Statut",
+                "en": "Status"
+              }
+            },
+            {
+              "field": "prevue_le",
+              "type": "date",
+              "header": {
+                "fr": "Prévue le",
+                "en": "Scheduled on"
+              }
+            },
+            {
+              "field": "notes",
+              "type": "text",
+              "header": {
+                "fr": "Notes",
+                "en": "Notes"
+              }
+            }
+          ],
+          "data": [
+            {
+              "id": 1,
+              "numero": "INT-2041",
+              "objet": "Fuite sur chaudière",
+              "client": "Mme Lefort",
+              "technicien": "Julien Morel",
+              "statut": "En cours",
+              "prevue_le": "2026-12-12",
+              "notes": "Joint à remplacer, pièce commandée."
+            },
+            {
+              "id": 2,
+              "numero": "INT-2040",
+              "objet": "Volet roulant bloqué",
+              "client": "M. Benali",
+              "technicien": "Sarah Kone",
+              "statut": "Planifiée",
+              "prevue_le": "2026-12-11",
+              "notes": "Accès par le garage."
+            },
+            {
+              "id": 3,
+              "numero": "INT-2039",
+              "objet": "Remplacement d’un interphone",
+              "client": "Syndic Bellecour",
+              "technicien": "Julien Morel",
+              "statut": "Terminée",
+              "prevue_le": "2026-12-09",
+              "notes": "Modèle 2 fils installé."
+            },
+            {
+              "id": 4,
+              "numero": "INT-2038",
+              "objet": "Prise hors service",
+              "client": "SCI Les Tilleuls",
+              "technicien": "Hugo Ferrand",
+              "statut": "Terminée",
+              "prevue_le": "2026-12-08",
+              "notes": ""
+            },
+            {
+              "id": 5,
+              "numero": "INT-2037",
+              "objet": "Entretien annuel pompe à chaleur",
+              "client": "M. et Mme Garnier",
+              "technicien": "Sarah Kone",
+              "statut": "Planifiée",
+              "prevue_le": "2026-12-15",
+              "notes": "Prévoir 2 h."
+            },
+            {
+              "id": 6,
+              "numero": "INT-2036",
+              "objet": "Diagnostic humidité",
+              "client": "Mairie de Brignais",
+              "technicien": "Hugo Ferrand",
+              "statut": "En cours",
+              "prevue_le": "2026-12-10",
+              "notes": "Rapport à envoyer."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
