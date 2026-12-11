@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "license": "MIT",
+  "author": "Stéphane Zuccatti",
   "description": "Reusable pieces for poad projects: pages, SQL examples, flow models. Validated against the real engine and published as index.json.",
   "scripts": {
     "validate": "node scripts/validate.mjs",
