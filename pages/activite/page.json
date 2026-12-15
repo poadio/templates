@@ -73,13 +73,12 @@
             "fr": "Évènements cette semaine",
             "en": "Events this week"
           },
-          "aggregate": "count",
           "trend": "none",
           "caption": ""
         },
         "data": {
           "store": "evenements",
-          "field": "titre"
+          "calc": { "fn": "count" }
         }
       },
       {

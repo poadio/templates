@@ -91,7 +91,6 @@
           "format": "currency",
           "currency": "EUR",
           "decimals": 0,
-          "aggregate": "sum",
           "previous": "43680",
           "caption": {
             "fr": "vs novembre",
@@ -100,7 +99,7 @@
         },
         "data": {
           "store": "commandes",
-          "field": "montant"
+          "calc": { "fn": "sum", "field": "montant" }
         }
       },
       {
@@ -116,7 +115,6 @@
             "fr": "Commandes",
             "en": "Orders"
           },
-          "aggregate": "count",
           "previous": "8",
           "caption": {
             "fr": "vs novembre",
@@ -125,7 +123,7 @@
         },
         "data": {
           "store": "commandes",
-          "field": "montant"
+          "calc": { "fn": "count" }
         }
       },
       {
@@ -144,7 +142,6 @@
           "format": "currency",
           "currency": "EUR",
           "decimals": 0,
-          "aggregate": "avg",
           "previous": "4900",
           "caption": {
             "fr": "vs novembre",
@@ -153,7 +150,7 @@
         },
         "data": {
           "store": "commandes",
-          "field": "montant"
+          "calc": { "fn": "avg", "field": "montant" }
         }
       },
       {
