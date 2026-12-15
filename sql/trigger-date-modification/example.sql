@@ -15,3 +15,10 @@ create table public.taches (
 );
 create trigger taches_updated_at before update on public.taches
   for each row execute function public.poser_updated_at();
+
+-- RLS : sans lui, la table serait lisible ET modifiable par la clé anon (droits par défaut du schéma public).
+-- Les connectés lisent et écrivent ; des tâches par personne : voir rls-proprietaire.
+alter table public.taches enable row level security;
+create policy "taches : lecture des connectés" on public.taches for select to authenticated using (true);
+create policy "taches : ajout par les connectés" on public.taches for insert to authenticated with check (true);
+create policy "taches : modification par les connectés" on public.taches for update to authenticated using (true) with check (true);
