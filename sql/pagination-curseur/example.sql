@@ -7,6 +7,10 @@ create table public.billets (
   publie_le timestamptz not null default now()
 );
 create index billets_publie_le_id_idx on public.billets (publie_le desc, id desc);
+-- RLS : sans lui, la table serait lisible ET modifiable par la clé anon (droits par défaut du schéma public).
+-- Lecture des connectés ; pour un blog public, ajoute anon à la politique de lecture (voir rls-lecture-publique).
+alter table public.billets enable row level security;
+create policy "billets : lecture des connectés" on public.billets for select to authenticated using (true);
 
 -- La même chose en SQL : les 20 billets suivants après (p_apres_date, p_apres_id), du plus récent au plus ancien.
 create function public.billets_suivants(p_apres_date timestamptz default null, p_apres_id bigint default null, p_limite int default 20)

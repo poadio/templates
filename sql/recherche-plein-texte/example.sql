@@ -14,6 +14,10 @@ create table public.livres (
     setweight(to_tsvector('public.fr_sans_accents', resume), 'B')) stored
 );
 create index livres_recherche_idx on public.livres using gin (recherche);
+-- RLS : sans lui, la table serait lisible ET modifiable par la clé anon (droits par défaut du schéma public).
+-- Lecture des connectés ; un catalogue public ajoute anon à la politique de lecture (voir rls-lecture-publique).
+alter table public.livres enable row level security;
+create policy "livres : lecture des connectés" on public.livres for select to authenticated using (true);
 
 create function public.rechercher_livres(p_mots text, p_limite int default 20)
 returns table (id bigint, titre text, rang real)
