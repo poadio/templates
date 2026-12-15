@@ -11,7 +11,7 @@
     "engine-check": "node scripts/engine-check.mjs"
   },
   "dependencies": {
-    "@poadio/app-core": "0.7.91"
+    "@poadio/app-core": "0.7.92"
   },
   "engines": {
     "node": ">=22"
