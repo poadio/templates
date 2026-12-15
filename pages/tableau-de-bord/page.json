@@ -45,8 +45,8 @@
         "h": 1,
         "props": {
           "text": {
-            "fr": "Activité de décembre",
-            "en": "December activity"
+            "fr": "Activité",
+            "en": "Activity"
           },
           "level": "h1"
         }
@@ -91,11 +91,8 @@
           "format": "currency",
           "currency": "EUR",
           "decimals": 0,
-          "previous": "43680",
-          "caption": {
-            "fr": "vs novembre",
-            "en": "vs November"
-          }
+          "trend": "none",
+          "caption": ""
         },
         "data": {
           "store": "commandes",
@@ -115,11 +112,8 @@
             "fr": "Commandes",
             "en": "Orders"
           },
-          "previous": "8",
-          "caption": {
-            "fr": "vs novembre",
-            "en": "vs November"
-          }
+          "trend": "none",
+          "caption": ""
         },
         "data": {
           "store": "commandes",
@@ -142,11 +136,8 @@
           "format": "currency",
           "currency": "EUR",
           "decimals": 0,
-          "previous": "4900",
-          "caption": {
-            "fr": "vs novembre",
-            "en": "vs November"
-          }
+          "trend": "none",
+          "caption": ""
         },
         "data": {
           "store": "commandes",
@@ -169,12 +160,8 @@
           "format": "percent",
           "decimals": 1,
           "value": "0.024",
-          "previous": "0.031",
-          "goodWhen": "down",
-          "caption": {
-            "fr": "vs novembre",
-            "en": "vs November"
-          }
+          "trend": "none",
+          "caption": ""
         }
       },
       {
