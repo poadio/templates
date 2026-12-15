@@ -95,11 +95,8 @@
             "en": "Tickets solved"
           },
           "value": "14",
-          "previous": "11",
-          "caption": {
-            "fr": "vs semaine dernière",
-            "en": "vs last week"
-          }
+          "trend": "none",
+          "caption": ""
         }
       },
       {
@@ -117,12 +114,8 @@
           },
           "value": "3.2",
           "suffix": " h",
-          "previous": "4.1",
-          "goodWhen": "down",
-          "caption": {
-            "fr": "vs semaine dernière",
-            "en": "vs last week"
-          }
+          "trend": "none",
+          "caption": ""
         }
       },
       {
