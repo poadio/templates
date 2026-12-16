@@ -9,7 +9,7 @@
 // Rien n'est écrit sur la sortie qui ressemble à une clé : la clé de service est lue dans poad/secrets.toml et
 // seulement envoyée à l'engine local.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const repo = new URL('..', import.meta.url).pathname;
@@ -20,7 +20,8 @@ const pick = (text, section, key) => {
   const part = text.split(/^\[/m).find((s) => s.startsWith(`${section}]`)) ?? '';
   return (part.match(new RegExp(`^${key}\\s*=\\s*"?([^"\\n]+)"?`, 'm')) ?? [])[1];
 };
-const port = pick(toml('config.toml'), 'web', 'port');
+// le port de ce poste vit dans poad/local.toml (non versionné) ; les anciens projets l'avaient dans config.toml
+const port = (existsSync(join(project, 'poad', 'local.toml')) && pick(toml('local.toml'), 'web', 'port')) || pick(toml('config.toml'), 'web', 'port');
 const service = pick(toml('secrets.toml'), 'auth', 'service');
 if (!port || !service) throw new Error('projet poad incomplet : [web] port ou clé de service introuvable');
 const base = `http://localhost:${port}`;
