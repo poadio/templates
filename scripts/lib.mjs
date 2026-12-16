@@ -4,12 +4,50 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const ROOT = new URL('..', import.meta.url).pathname;
-export const TYPES = { pages: 'page', sql: 'sql', flows: 'flow' };
+export const TYPES = { pages: 'page', sql: 'sql', flows: 'flow', rooms: 'room' };
 export const SQL_KINDS = ['policy', 'view', 'function', 'query'];
 const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 const ID_RE = /^[a-z][a-z0-9-]{0,62}$/;
 const COMMON = ['type', 'id', 'version', 'title', 'description', 'tags', 'min_engine', 'license'];
-const EXTRA = { page: ['preview', 'category', 'order', 'icon'], sql: ['kind'], flow: ['preview'] };
+const EXTRA = { page: ['preview', 'category', 'order', 'icon'], sql: ['kind'], flow: ['preview'], room: [] };
+// Un salon (poad/rooms/<nom>/) : index.ts obligatoire, room.toml et client.ts facultatifs. Mêmes règles que l'engine
+// (services/functions/src/rooms.ts) : nom, droits create/join, max_players ; la construction réelle est faite par
+// scripts/engine-check.mjs.
+export const ROOM_FILES = ['index.ts', 'room.toml', 'client.ts'];
+export const ROOM_RESERVED = ['api'];
+const ROOM_RULE_KEYS = ['create', 'join', 'max_players'];
+const ROOM_ROLE = /^[a-z_][a-z0-9_-]{0,62}$/;
+const MAX_ROOM_FILE = 64 * 1024;
+
+/** Problèmes de room.toml (clé = valeur, une par ligne : textes, listes de textes, entiers). Vide s'il est bon. */
+export const roomRulesProblems = (text) => {
+  const out = [];
+  for (const [i, raw] of text.split('\n').entries()) {
+    const line = raw.replace(/\s+#.*$/, '').trim();
+    if (!line || line.startsWith('#')) continue;
+    const m = /^([a-z_]+)\s*=\s*(.+)$/.exec(line);
+    if (!m) {
+      out.push(`room.toml ligne ${i + 1} : « clé = valeur » attendu`);
+      continue;
+    }
+    const [, key, value] = m;
+    if (!ROOM_RULE_KEYS.includes(key)) out.push(`room.toml : clé inconnue « ${key} » (${ROOM_RULE_KEYS.join(', ')})`);
+    else if (key === 'max_players') {
+      const n = Number(value);
+      if (!Number.isInteger(n) || n < 1 || n > 10000) out.push('room.toml : max_players, un entier de 1 à 10000');
+    } else {
+      let v;
+      try {
+        v = JSON.parse(value);
+      } catch {
+        v = null;
+      }
+      const roles = typeof v === 'string' ? [v] : v;
+      if (!Array.isArray(roles) || !roles.length || roles.some((r) => typeof r !== 'string' || !ROOM_ROLE.test(r))) out.push(`room.toml : ${key}, "anon", "authenticated", "service_role" ou une liste de rôles`);
+    }
+  }
+  return out;
+};
 
 export const sha256 = (text) => createHash('sha256').update(text, 'utf8').digest('hex');
 const loc = (v, min) => v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).sort().join() === 'en,fr' && ['fr', 'en'].every((l) => typeof v[l] === 'string' && v[l].trim().length >= min);
@@ -54,6 +92,23 @@ export const readItems = () => {
           if (/^\s*(commit|rollback|begin)\s*;/im.test(sql)) p('example.sql : pas de commit / rollback / begin (l’exemple est joué dans une transaction)');
           if (!/\b(ok|is|isnt|results_eq|set_eq|throws_ok|lives_ok|is_empty|has_\w+|table_has_rls|tables_have_rls|function_(not_)?exposed|policies_are)\s*\(/.test(test)) p('test.sql : au moins une assertion pgTAP');
           content = { kind: m.kind, sql, test };
+        } else if (type === 'room') {
+          if (ROOM_RESERVED.includes(d)) p(`id : « ${d} » est réservé par /rooms/v1`);
+          for (const f of readdirSync(dir)) if (f !== 'manifest.json' && !ROOM_FILES.includes(f)) p(`fichier inattendu « ${f} » (${ROOM_FILES.join(', ')})`);
+          const files = {};
+          for (const f of ROOM_FILES) if (existsSync(join(dir, f))) files[f] = readFileSync(join(dir, f), 'utf8');
+          for (const [f, text] of Object.entries(files)) if (text.length > MAX_ROOM_FILE) p(`${f} : ${MAX_ROOM_FILE / 1024} Ko au plus`);
+          const code = files['index.ts'];
+          if (code === undefined) p('index.ts : le code du salon est obligatoire');
+          else {
+            if (!/from\s+['"]cloudflare:workers['"]/.test(code) || !/export\s+default\s+class\s+\w*\s*extends\s+DurableObject\b/.test(code)) p('index.ts : export default class … extends DurableObject (import de cloudflare:workers)');
+            if (!/this\.ctx\.acceptWebSocket\(/.test(code)) p('index.ts : les joueurs sont acceptés par this.ctx.acceptWebSocket(server)');
+            if (/\bserver\.accept\(\)/.test(code)) p('index.ts : server.accept() cache le joueur à poad (présence, max_players) : this.ctx.acceptWebSocket(server)');
+          }
+          if (files['room.toml'] !== undefined) for (const x of roomRulesProblems(files['room.toml'])) p(x);
+          if (files['client.ts'] !== undefined && !new RegExp(`rooms\\.join\\(\\s*['"]${d}['"]`).test(files['client.ts'])) p(`client.ts : poad.rooms.join('${d}', …) attendu`);
+          const { 'client.ts': client, ...room } = files;
+          content = { files: room, ...(client !== undefined ? { client } : {}) };
         } else {
           const def = JSON.parse(readFileSync(join(dir, 'flow.json'), 'utf8'));
           if (def.name !== d) p(`flow.json : name « ${d} » attendu`);
