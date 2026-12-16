@@ -1,0 +1,25 @@
+{
+  "type": "room",
+  "id": "compteur",
+  "version": 1,
+  "title": {
+    "fr": "Compteur partagé",
+    "en": "Shared counter"
+  },
+  "description": {
+    "fr": "Le plus petit salon temps réel : tous les joueurs voient le même nombre et peuvent l’augmenter ; la valeur est gardée entre deux parties, la présence est donnée par poad.",
+    "en": "The smallest real-time room: every player sees the same number and can increase it; the value is kept between two games, presence is handled by poad."
+  },
+  "tags": [
+    "salon",
+    "room",
+    "temps réel",
+    "realtime",
+    "compteur",
+    "counter",
+    "multijoueur",
+    "multiplayer"
+  ],
+  "min_engine": "0.93.130",
+  "license": "MIT"
+}
