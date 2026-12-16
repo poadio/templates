@@ -3,7 +3,8 @@
 **Français** · [English](#english)
 
 Des **morceaux réutilisables** à insérer dans un projet [poad](https://poad.io) existant : des pages
-d'application, des exemples SQL (politiques RLS, vues, fonctions, requêtes) et des modèles de flows. Pour partir d'un
+d'application, des exemples SQL (politiques RLS, vues, fonctions, requêtes), des modèles de flows et des salons temps
+réel. Pour partir d'un
 **projet complet**, voir [poadio/demos](https://github.com/poadio/demos).
 
 La console de poad les propose là où on en a besoin :
@@ -13,6 +14,7 @@ La console de poad les propose là où on en a besoin :
 | `pages/` | Applications › Nouvelle page › **Partir d'un gabarit** | `front_get_catalog { section: "templates" }`, puis `front_save { template }` |
 | `sql/` | Éditeur SQL › **Partir d'un exemple** | `front_get_catalog { section: "templates:sql" }` |
 | `flows/` | Flows › Nouveau flow › **Partir d'un modèle** | `front_get_catalog { section: "templates:flow" }`, puis `flow_save` |
+| `rooms/` | Temps réel › Salons (à venir) | `room_write_file` avec les fichiers de `content.files` |
 
 ## Ajouter un élément = un PR ici
 
@@ -24,7 +26,7 @@ Chaque élément est un dossier `<type>/<id>/` qui contient un `manifest.json` :
 
 ```json
 {
-  "type": "page | sql | flow",
+  "type": "page | sql | flow | room",
   "id": "kanban",
   "version": 1,
   "title": { "fr": "Kanban", "en": "Kanban" },
@@ -46,6 +48,11 @@ Champs propres à chaque type :
   `function_exposed`…).
 - **flow** : le contenu est `flow.json`, une définition au format de l'éditeur de flows de poad, dont le `name` est
   égal à l'id.
+- **room** : un salon temps réel, copié tel quel dans `poad/rooms/<id>/` du projet. `index.ts` (obligatoire) exporte
+  par défaut une classe qui étend `DurableObject` et accepte les joueurs par `this.ctx.acceptWebSocket` ;
+  `room.toml` (facultatif) dit qui ouvre et qui rejoint (`create`, `join`, `max_players`) ; `client.ts` (facultatif)
+  est l'extrait à coller dans l'application (`poad.rooms.join('<id>', …)`), il ne part pas dans le projet. Dans
+  l'index : `content = { files: { "index.ts", "room.toml" }, client }`. `min_engine` : 0.93.130 au moins.
 
 `min_engine` désigne la plus ancienne version d'engine qui sait se servir de l'élément. Un engine plus ancien ne le
 voit pas.
@@ -59,7 +66,9 @@ Les éléments passent par les vrais validateurs de poad, pas par une copie de l
    anglais, puis validée et ouverte sans affichage.
 2. `node scripts/engine-check.mjs <projet>` tourne sur un engine réel démarré par `poad init` + `poad start` :
    - chaque exemple SQL est joué avec son test pgTAP par `poad test`, dans une transaction annulée ;
-   - chaque flow passe le validateur du service flows (`POST /flows/v1/flows/<id>/check`).
+   - chaque flow passe le validateur du service flows (`POST /flows/v1/flows/<id>/check`) ;
+   - chaque salon est écrit sous le nom `modele-<id>`, construit par l'engine, puis un joueur y entre en WebSocket et
+     doit être accueilli ; le salon est effacé ensuite (sauté, sans échec, sur un engine sans salons).
 3. Sur `main`, `node scripts/build.mjs` construit `dist/index.json`. La CI le publie sur la branche `publication` :
    - `index.json` : la dernière version, à une adresse stable ;
    - `<commit>/index.json` : une version figée ;
@@ -70,7 +79,7 @@ En local, avec un projet poad démarré (`poad run valkey` pour les flows, `poad
 ```sh
 npm ci
 node scripts/validate.mjs
-node scripts/engine-check.mjs ~/mon-projet-jetable
+node scripts/engine-check.mjs ~/mon-projet-jetable              # ou : … ~/mon-projet-jetable rooms
 node scripts/capture-previews.mjs ~/mon-projet-jetable kanban   # pages/kanban/preview.png
 ```
 
@@ -96,7 +105,7 @@ Licence : MIT.
 ## English
 
 **Reusable pieces** to insert into an existing [poad](https://poad.io) project: application pages, SQL examples (RLS
-policies, views, functions, queries) and flow models. To start from a **complete project**, see
+policies, views, functions, queries), flow models and real-time rooms. To start from a **complete project**, see
 [poadio/demos](https://github.com/poadio/demos).
 
 The poad console offers them where you need them:
@@ -106,6 +115,7 @@ The poad console offers them where you need them:
 | `pages/` | Applications › New page › **Start from a template** | `front_get_catalog { section: "templates" }`, then `front_save { template }` |
 | `sql/` | SQL editor › **Start from an example** | `front_get_catalog { section: "templates:sql" }` |
 | `flows/` | Flows › New flow › **Start from a model** | `front_get_catalog { section: "templates:flow" }`, then `flow_save` |
+| `rooms/` | Realtime › Rooms (coming) | `room_write_file` with the files of `content.files` |
 
 **Adding an item is a pull request here.** No poad release is needed. Once CI passes on `main`, the index is
 published, and projects pick it up on their next read (within 10 minutes). The engine also keeps an embedded
@@ -117,13 +127,17 @@ a `description` in `{ fr, en }`, `tags`, `min_engine` and `license`. Some fields
 - **Pages**: `category`, `order`, `icon` and a required `preview.png`. The content is in `page.json`.
 - **SQL**: `kind`. The folder holds `example.sql` and a pgTAP `test.sql`.
 - **Flows**: the content is in `flow.json`, in the format of the poad flow editor.
+- **Rooms**: copied as is into `poad/rooms/<id>/`. `index.ts` is required (a default `DurableObject` class that accepts
+  players with `this.ctx.acceptWebSocket`); `room.toml` (`create`, `join`, `max_players`) and `client.ts` (the snippet
+  for the application, not copied into the project) are optional. `min_engine` 0.93.130 or later.
 
 **CI checks every item against poad's real validators.**
 
 - Pages go through `checkPageTemplate` from `@poadio/app-core`, the validator the engine uses.
-- SQL and flows run on a real engine started with the CLI:
+- SQL, flows and rooms run on a real engine started with the CLI:
   - SQL examples run with `poad test` (pgTAP, in a rolled-back transaction);
-  - flows go through `POST /flows/v1/flows/<id>/check`.
+  - flows go through `POST /flows/v1/flows/<id>/check`;
+  - rooms are written as `modele-<id>`, built by the engine, and a player must be welcomed over WebSocket.
 
 On `main`, CI publishes the index to the `publication` branch. Its default address is
 `https://raw.githubusercontent.com/poadio/templates/publication/index.json`. A project can override it with

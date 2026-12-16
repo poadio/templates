@@ -1,0 +1,17 @@
+# Qui peut ouvrir un salon « compteur » et qui peut le rejoindre.
+# Who may open a "compteur" room and who may join it.
+#
+# Valeurs / values : "anon" (toute personne qui a la clé du projet / anyone with the project key),
+# "authenticated" (utilisateur connecté / signed-in user), "service_role", ou une liste de rôles / or a list of roles.
+# service_role peut toujours tout / may always do everything.
+
+# Ouvrir un salon : le premier joueur d'un identifiant encore fermé (défaut : "authenticated").
+# Open a room: the first player of an id still closed (default: "authenticated").
+create = "anon"
+
+# Rejoindre un salon déjà ouvert (défaut : "anon"). / Join a room already open (default: "anon").
+join = "anon"
+
+# Au-delà, le joueur reçoit room_full (défaut : 100, de 1 à 10000).
+# Beyond, the player gets room_full (default: 100, from 1 to 10000).
+max_players = 32

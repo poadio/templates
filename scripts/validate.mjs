@@ -1,5 +1,5 @@
 // Valide chaque élément : manifeste, contenu, et pour les pages le VRAI validateur de l'engine (@poadio/app-core :
-// checkPageTemplate, puis la page ouverte sans affichage, stores chargés, comme le fait meta). Les SQL et les flows
+// checkPageTemplate, puis la page ouverte sans affichage, stores chargés, comme le fait meta). Les SQL, les flows et les salons
 // passent ensuite sur un engine réel (scripts/engine-check.mjs, CI).
 import { checkPageTemplate, inspectPageHeadless, newFront, pageTemplateFromItem, restDataClient, applyTemplate } from '@poadio/app-core';
 import { readItems } from './lib.mjs';
@@ -31,5 +31,5 @@ for (const it of items) {
   } else console.log(`✓ ${it.folder}/${it.manifest.id}`);
 }
 const count = (t) => items.filter((i) => i.type === t).length;
-console.log(`\n${count('page')} pages, ${count('sql')} SQL, ${count('flow')} flows${bad ? ` — ${bad} élément(s) refusé(s)` : ' : tout est valide'}`);
+console.log(`\n${count('page')} pages, ${count('sql')} SQL, ${count('flow')} flows, ${count('room')} salon(s)${bad ? ` — ${bad} élément(s) refusé(s)` : ' : tout est valide'}`);
 process.exit(bad ? 1 : 0);
