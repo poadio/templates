@@ -1,0 +1,26 @@
+{
+  "type": "sql",
+  "id": "atelier-post-it",
+  "version": 1,
+  "kind": "policy",
+  "title": {
+    "fr": "Atelier post-it : tableau blanc",
+    "en": "Sticky-note workshop: whiteboard"
+  },
+  "description": {
+    "fr": "La table d’un tableau blanc collaboratif (une ligne par élément), ses politiques (les lecteurs ne modifient rien) et la fusion champ par champ des écritures concurrentes.",
+    "en": "The table of a collaborative whiteboard (one row per element), its policies (readers change nothing) and the field-by-field merge of concurrent writes."
+  },
+  "tags": [
+    "tableau blanc",
+    "whiteboard",
+    "post-it",
+    "atelier",
+    "carte mentale",
+    "temps reel",
+    "realtime",
+    "rls"
+  ],
+  "min_engine": "0.93.126",
+  "license": "MIT"
+}

@@ -1,0 +1,707 @@
+{
+  "page": {
+    "title": {
+      "fr": "Atelier",
+      "en": "Workshop"
+    },
+    "path": {
+      "fr": "/atelier",
+      "en": "/workshop"
+    }
+  },
+  "rebind": [
+    {
+      "store": "elements",
+      "main": true,
+      "hint": {
+        "fr": "Les éléments du tableau : une ligne par élément (exemple SQL « Atelier post-it » : table board_items, temps réel).",
+        "en": "The board elements: one row per element (SQL example “Sticky-note workshop”: board_items table, realtime)."
+      }
+    }
+  ],
+  "fragment": {
+    "items": [
+      {
+        "id": "titre",
+        "name": "titre",
+        "type": "heading",
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Atelier post-it",
+            "en": "Sticky-note workshop"
+          },
+          "level": "h1"
+        }
+      },
+      {
+        "id": "presents",
+        "name": "presents",
+        "type": "avatar-group",
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 1,
+        "props": {
+          "names": {
+            "fr": [
+              "Camille Durand",
+              "Hugo Ferrand",
+              "Sarah Kone"
+            ],
+            "en": [
+              "Camille Durand",
+              "Hugo Ferrand",
+              "Sarah Kone"
+            ]
+          },
+          "size": "sm"
+        }
+      },
+      {
+        "id": "intro",
+        "name": "intro",
+        "type": "text",
+        "x": 0,
+        "y": 1,
+        "w": 24,
+        "h": 1,
+        "props": {
+          "text": {
+            "fr": "Double-cliquez pour poser un post-it ; les autres voient vos curseurs et vos changements en direct.",
+            "en": "Double-click to add a sticky note; the others see your cursors and changes live."
+          },
+          "tone": "muted"
+        }
+      },
+      {
+        "id": "tableau",
+        "name": "tableau",
+        "type": "whiteboard",
+        "x": 0,
+        "y": 2,
+        "w": 24,
+        "h": 16,
+        "props": {
+          "board": "atelier"
+        },
+        "data": {
+          "store": "elements",
+          "fields": [
+            {
+              "field": "id",
+              "roles": [
+                "key"
+              ]
+            },
+            {
+              "field": "kind",
+              "roles": [
+                "kind"
+              ]
+            },
+            {
+              "field": "x",
+              "roles": [
+                "x"
+              ]
+            },
+            {
+              "field": "y",
+              "roles": [
+                "y"
+              ]
+            },
+            {
+              "field": "width",
+              "roles": [
+                "width"
+              ]
+            },
+            {
+              "field": "height",
+              "roles": [
+                "height"
+              ]
+            },
+            {
+              "field": "label",
+              "roles": [
+                "label"
+              ]
+            },
+            {
+              "field": "color",
+              "roles": [
+                "color"
+              ]
+            },
+            {
+              "field": "source",
+              "roles": [
+                "source"
+              ]
+            },
+            {
+              "field": "target",
+              "roles": [
+                "target"
+              ]
+            },
+            {
+              "field": "points",
+              "roles": [
+                "points"
+              ]
+            },
+            {
+              "field": "parent",
+              "roles": [
+                "parent"
+              ]
+            },
+            {
+              "field": "image",
+              "roles": [
+                "image"
+              ]
+            },
+            {
+              "field": "locked",
+              "roles": [
+                "locked"
+              ]
+            },
+            {
+              "field": "z",
+              "roles": [
+                "z"
+              ]
+            },
+            {
+              "field": "clock",
+              "roles": [
+                "clock"
+              ]
+            },
+            {
+              "field": "board",
+              "roles": [
+                "group"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "nonVisual": [
+      {
+        "id": "store-elements",
+        "type": "store",
+        "name": "elements",
+        "props": {},
+        "store": {
+          "source": "data",
+          "shape": "list",
+          "fields": [
+            {
+              "field": "id",
+              "type": "text"
+            },
+            {
+              "field": "board",
+              "type": "text"
+            },
+            {
+              "field": "kind",
+              "type": "text"
+            },
+            {
+              "field": "x",
+              "type": "number"
+            },
+            {
+              "field": "y",
+              "type": "number"
+            },
+            {
+              "field": "width",
+              "type": "number"
+            },
+            {
+              "field": "height",
+              "type": "number"
+            },
+            {
+              "field": "label",
+              "type": "text"
+            },
+            {
+              "field": "color",
+              "type": "text"
+            },
+            {
+              "field": "source",
+              "type": "text"
+            },
+            {
+              "field": "target",
+              "type": "text"
+            },
+            {
+              "field": "points",
+              "type": "json"
+            },
+            {
+              "field": "parent",
+              "type": "text"
+            },
+            {
+              "field": "image",
+              "type": "text"
+            },
+            {
+              "field": "locked",
+              "type": "boolean"
+            },
+            {
+              "field": "z",
+              "type": "number"
+            },
+            {
+              "field": "clock",
+              "type": "json"
+            }
+          ],
+          "data": {
+            "fr": [
+              {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "board": "atelier",
+                "kind": "frame",
+                "x": 0,
+                "y": 0,
+                "width": 760,
+                "height": 420,
+                "label": "Idées",
+                "color": "gray",
+                "source": null,
+                "target": null,
+                "points": null,
+                "parent": null,
+                "image": null,
+                "locked": false,
+                "z": 0,
+                "clock": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000002",
+                "board": "atelier",
+                "kind": "note",
+                "x": 40,
+                "y": 60,
+                "width": 200,
+                "height": 200,
+                "label": "Atelier du lundi : une idée par post-it",
+                "color": "yellow",
+                "source": null,
+                "target": null,
+                "points": null,
+                "parent": null,
+                "image": null,
+                "locked": false,
+                "z": 1,
+                "clock": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000003",
+                "board": "atelier",
+                "kind": "note",
+                "x": 280,
+                "y": 60,
+                "width": 200,
+                "height": 200,
+                "label": "Tableau de bord des ventes",
+                "color": "pink",
+                "source": null,
+                "target": null,
+                "points": null,
+                "parent": null,
+                "image": null,
+                "locked": false,
+                "z": 2,
+                "clock": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000004",
+                "board": "atelier",
+                "kind": "note",
+                "x": 520,
+                "y": 60,
+                "width": 200,
+                "height": 200,
+                "label": "Application mobile",
+                "color": "blue",
+                "source": null,
+                "target": null,
+                "points": null,
+                "parent": null,
+                "image": null,
+                "locked": false,
+                "z": 3,
+                "clock": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000005",
+                "board": "atelier",
+                "kind": "rect",
+                "x": 280,
+                "y": 300,
+                "width": 200,
+                "height": 80,
+                "label": "À trier",
+                "color": "green",
+                "source": null,
+                "target": null,
+                "points": null,
+                "parent": null,
+                "image": null,
+                "locked": false,
+                "z": 4,
+                "clock": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000006",
+                "board": "atelier",
+                "kind": "arrow",
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "label": null,
+                "color": null,
+                "source": "00000000-0000-4000-8000-000000000003",
+                "target": "00000000-0000-4000-8000-000000000005",
+                "points": null,
+                "parent": null,
+                "image": null,
+                "locked": false,
+                "z": 5,
+                "clock": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000007",
+                "board": "atelier",
+                "kind": "mind",
+                "x": 840,
+                "y": 160,
+                "width": 160,
+                "height": 48,
+                "label": "Lancement",
+                "color": "purple",
+                "source": null,
+                "target": null,
+                "points": null,
+                "parent": null,
+                "image": null,
+                "locked": false,
+                "z": 6,
+                "clock": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000008",
+                "board": "atelier",
+                "kind": "mind",
+                "x": 1056,
+                "y": 90,
+                "width": 140,
+                "height": 44,
+                "label": "Site",
+                "color": "purple",
+                "source": null,
+                "target": null,
+                "points": null,
+                "parent": "00000000-0000-4000-8000-000000000007",
+                "image": null,
+                "locked": false,
+                "z": 7,
+                "clock": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000009",
+                "board": "atelier",
+                "kind": "mind",
+                "x": 1056,
+                "y": 160,
+                "width": 140,
+                "height": 44,
+                "label": "Presse",
+                "color": "purple",
+                "source": null,
+                "target": null,
+                "points": null,
+                "parent": "00000000-0000-4000-8000-000000000007",
+                "image": null,
+                "locked": false,
+                "z": 8,
+                "clock": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000010",
+                "board": "atelier",
+                "kind": "mind",
+                "x": 1056,
+                "y": 230,
+                "width": 140,
+                "height": 44,
+                "label": "Réseaux",
+                "color": "purple",
+                "source": null,
+                "target": null,
+                "points": null,
+                "parent": "00000000-0000-4000-8000-000000000007",
+                "image": null,
+                "locked": false,
+                "z": 9,
+                "clock": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000011",
+                "board": "atelier",
+                "kind": "text",
+                "x": 840,
+                "y": 10,
+                "width": 440,
+                "height": 40,
+                "label": "Carte mentale : Tab = enfant, Entrée = frère",
+                "color": null,
+                "source": null,
+                "target": null,
+                "points": null,
+                "parent": null,
+                "image": null,
+                "locked": false,
+                "z": 10,
+                "clock": {}
+              }
+            ],
+            "en": [
+              {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "board": "atelier",
+                "kind": "frame",
+                "x": 0,
+                "y": 0,
+                "width": 760,
+                "height": 420,
+                "label": "Ideas",
+                "color": "gray",
+                "source": null,
+                "target": null,
+                "points": null,
+                "parent": null,
+                "image": null,
+                "locked": false,
+                "z": 0,
+                "clock": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000002",
+                "board": "atelier",
+                "kind": "note",
+                "x": 40,
+                "y": 60,
+                "width": 200,
+                "height": 200,
+                "label": "Monday workshop: one idea per note",
+                "color": "yellow",
+                "source": null,
+                "target": null,
+                "points": null,
+                "parent": null,
+                "image": null,
+                "locked": false,
+                "z": 1,
+                "clock": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000003",
+                "board": "atelier",
+                "kind": "note",
+                "x": 280,
+                "y": 60,
+                "width": 200,
+                "height": 200,
+                "label": "Sales dashboard",
+                "color": "pink",
+                "source": null,
+                "target": null,
+                "points": null,
+                "parent": null,
+                "image": null,
+                "locked": false,
+                "z": 2,
+                "clock": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000004",
+                "board": "atelier",
+                "kind": "note",
+                "x": 520,
+                "y": 60,
+                "width": 200,
+                "height": 200,
+                "label": "Mobile app",
+                "color": "blue",
+                "source": null,
+                "target": null,
+                "points": null,
+                "parent": null,
+                "image": null,
+                "locked": false,
+                "z": 3,
+                "clock": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000005",
+                "board": "atelier",
+                "kind": "rect",
+                "x": 280,
+                "y": 300,
+                "width": 200,
+                "height": 80,
+                "label": "To sort",
+                "color": "green",
+                "source": null,
+                "target": null,
+                "points": null,
+                "parent": null,
+                "image": null,
+                "locked": false,
+                "z": 4,
+                "clock": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000006",
+                "board": "atelier",
+                "kind": "arrow",
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "label": null,
+                "color": null,
+                "source": "00000000-0000-4000-8000-000000000003",
+                "target": "00000000-0000-4000-8000-000000000005",
+                "points": null,
+                "parent": null,
+                "image": null,
+                "locked": false,
+                "z": 5,
+                "clock": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000007",
+                "board": "atelier",
+                "kind": "mind",
+                "x": 840,
+                "y": 160,
+                "width": 160,
+                "height": 48,
+                "label": "Launch",
+                "color": "purple",
+                "source": null,
+                "target": null,
+                "points": null,
+                "parent": null,
+                "image": null,
+                "locked": false,
+                "z": 6,
+                "clock": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000008",
+                "board": "atelier",
+                "kind": "mind",
+                "x": 1056,
+                "y": 90,
+                "width": 140,
+                "height": 44,
+                "label": "Website",
+                "color": "purple",
+                "source": null,
+                "target": null,
+                "points": null,
+                "parent": "00000000-0000-4000-8000-000000000007",
+                "image": null,
+                "locked": false,
+                "z": 7,
+                "clock": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000009",
+                "board": "atelier",
+                "kind": "mind",
+                "x": 1056,
+                "y": 160,
+                "width": 140,
+                "height": 44,
+                "label": "Press",
+                "color": "purple",
+                "source": null,
+                "target": null,
+                "points": null,
+                "parent": "00000000-0000-4000-8000-000000000007",
+                "image": null,
+                "locked": false,
+                "z": 8,
+                "clock": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000010",
+                "board": "atelier",
+                "kind": "mind",
+                "x": 1056,
+                "y": 230,
+                "width": 140,
+                "height": 44,
+                "label": "Social",
+                "color": "purple",
+                "source": null,
+                "target": null,
+                "points": null,
+                "parent": "00000000-0000-4000-8000-000000000007",
+                "image": null,
+                "locked": false,
+                "z": 9,
+                "clock": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000011",
+                "board": "atelier",
+                "kind": "text",
+                "x": 840,
+                "y": 10,
+                "width": 440,
+                "height": 40,
+                "label": "Mind map: Tab = child, Enter = sibling",
+                "color": null,
+                "source": null,
+                "target": null,
+                "points": null,
+                "parent": null,
+                "image": null,
+                "locked": false,
+                "z": 10,
+                "clock": {}
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
