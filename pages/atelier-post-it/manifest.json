@@ -1,0 +1,31 @@
+{
+  "type": "page",
+  "id": "atelier-post-it",
+  "version": 1,
+  "title": {
+    "fr": "Atelier post-it",
+    "en": "Sticky-note workshop"
+  },
+  "description": {
+    "fr": "Un tableau blanc collaboratif : post-it, formes, flèches, carte mentale, curseurs des autres en direct.",
+    "en": "A collaborative whiteboard: sticky notes, shapes, arrows, mind map, the others' cursors live."
+  },
+  "tags": [
+    "tableau blanc",
+    "whiteboard",
+    "post-it",
+    "atelier",
+    "workshop",
+    "carte mentale",
+    "mind map",
+    "brainstorming",
+    "collaboratif",
+    "temps reel"
+  ],
+  "min_engine": "0.93.128",
+  "license": "MIT",
+  "preview": "preview.png",
+  "category": "organization",
+  "order": 15,
+  "icon": "sticky-note"
+}
