@@ -22,22 +22,17 @@ field = "valeur"
 type = "integer"
 default = 0
 
-[on]
-# Un joueur arrive : il reçoit la valeur. / A player joins: they get the value.
-join = [{ room = "send", to = "player", type = "valeur", data = "{{ state.valeur }}" }]
+# L'état part tout seul aux joueurs (sync_state, par défaut) : complet à l'arrivée, puis chaque changement.
+# Aucun Envoyer : le client lit l'état par salon.on('state').
+# The state reaches the players by itself (sync_state, default): in full on arrival, then every change.
+# No Send: the client reads the state with salon.on('state').
 
-# Message { "type": "plus" } : +1, envoyé à tous. / +1, sent to everyone.
+# Message { "type": "plus" } : +1. / +1.
 [[on.message]]
 type = "plus"
-actions = [
-  { store = "state", method = "setField", field = "valeur", value = { op = "inc" } },
-  { room = "send", to = "all", type = "valeur", data = "{{ state.valeur }}" },
-]
+actions = [{ store = "state", method = "setField", field = "valeur", value = { op = "inc" } }]
 
 # Message { "type": "zero" } : remise à zéro. / Reset.
 [[on.message]]
 type = "zero"
-actions = [
-  { store = "state", method = "setField", field = "valeur", value = 0 },
-  { room = "send", to = "all", type = "valeur", data = "{{ state.valeur }}" },
-]
+actions = [{ store = "state", method = "setField", field = "valeur", value = 0 }]

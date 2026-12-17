@@ -5,9 +5,9 @@ import { createClient } from '@poadio/client-js';
 const poad = createClient(POAD_URL, ANON_KEY);
 const salon = poad.rooms.join('compteur', 'accueil');
 
-salon.on('message', (m) => {
-  if (m.type === 'valeur') afficherValeur(m.data);
-});
+// L'état du salon arrive tout seul : complet à l'entrée, puis à chaque changement
+// The room state arrives by itself: in full on entry, then on every change
+salon.on<{ valeur: number }>('state', (etat) => afficherValeur(etat.valeur));
 salon.on('presence', { event: 'sync' }, () => afficherPresents(Object.keys(salon.presenceState()).length));
 salon.on('error', (e) => afficherErreur(e.message));
 

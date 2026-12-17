@@ -1,7 +1,7 @@
 {
   "type": "room",
   "id": "compteur",
-  "version": 2,
+  "version": 3,
   "title": {
     "fr": "Compteur partagé",
     "en": "Shared counter"
@@ -22,6 +22,6 @@
     "sans code",
     "no code"
   ],
-  "min_engine": "0.93.131",
+  "min_engine": "0.93.132",
   "license": "MIT"
 }
