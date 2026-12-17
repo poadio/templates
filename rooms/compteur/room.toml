@@ -1,17 +1,43 @@
-# Qui peut ouvrir un salon « compteur » et qui peut le rejoindre.
-# Who may open a "compteur" room and who may join it.
+# Compteur partagé, sans code : tous les joueurs d'un salon voient le même nombre et peuvent l'augmenter.
+# Shared counter, no code: every player of a room sees the same number and can increase it.
 #
-# Valeurs / values : "anon" (toute personne qui a la clé du projet / anyone with the project key),
-# "authenticated" (utilisateur connecté / signed-in user), "service_role", ou une liste de rôles / or a list of roles.
-# service_role peut toujours tout / may always do everything.
+# Le salon tourne avec le moteur des pages de poad : mêmes actions, mêmes formules {{ }}.
+# The room runs on the poad page engine: same actions, same {{ }} formulas.
+# Chaque événement et chaque action part au puits : poad logs rooms room=compteur room_event=message
+# Every event and every action goes to the log sink: poad logs rooms room=compteur room_event=message
 
-# Ouvrir un salon : le premier joueur d'un identifiant encore fermé (défaut : "authenticated").
-# Open a room: the first player of an id still closed (default: "authenticated").
+# Qui ouvre un salon, qui le rejoint ("anon", "authenticated", "service_role" ou une liste de rôles).
+# Who opens a room, who joins it ("anon", "authenticated", "service_role" or a list of roles).
 create = "anon"
-
-# Rejoindre un salon déjà ouvert (défaut : "anon"). / Join a room already open (default: "anon").
 join = "anon"
-
-# Au-delà, le joueur reçoit room_full (défaut : 100, de 1 à 10000).
-# Beyond, the player gets room_full (default: 100, from 1 to 10000).
 max_players = 32
+
+# Vide depuis 30 s, le salon s'arrête et la valeur repart de 0.
+# Empty for 30 s, the room stops and the value starts again from 0.
+empty_timeout = 30
+
+# L'état partagé / the shared state
+[[state]]
+field = "valeur"
+type = "integer"
+default = 0
+
+[on]
+# Un joueur arrive : il reçoit la valeur. / A player joins: they get the value.
+join = [{ room = "send", to = "player", type = "valeur", data = "{{ state.valeur }}" }]
+
+# Message { "type": "plus" } : +1, envoyé à tous. / +1, sent to everyone.
+[[on.message]]
+type = "plus"
+actions = [
+  { store = "state", method = "setField", field = "valeur", value = { op = "inc" } },
+  { room = "send", to = "all", type = "valeur", data = "{{ state.valeur }}" },
+]
+
+# Message { "type": "zero" } : remise à zéro. / Reset.
+[[on.message]]
+type = "zero"
+actions = [
+  { store = "state", method = "setField", field = "valeur", value = 0 },
+  { room = "send", to = "all", type = "valeur", data = "{{ state.valeur }}" },
+]

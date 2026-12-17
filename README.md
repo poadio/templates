@@ -14,7 +14,7 @@ La console de poad les propose là où on en a besoin :
 | `pages/` | Applications › Nouvelle page › **Partir d'un gabarit** | `front_get_catalog { section: "templates" }`, puis `front_save { template }` |
 | `sql/` | Éditeur SQL › **Partir d'un exemple** | `front_get_catalog { section: "templates:sql" }` |
 | `flows/` | Flows › Nouveau flow › **Partir d'un modèle** | `front_get_catalog { section: "templates:flow" }`, puis `flow_save` |
-| `rooms/` | Temps réel › Salons (à venir) | `room_write_file` avec les fichiers de `content.files` |
+| `rooms/` | Projet › Salons | `room_write_file` avec les fichiers de `content.files` |
 
 ## Ajouter un élément = un PR ici
 
@@ -48,11 +48,13 @@ Champs propres à chaque type :
   `function_exposed`…).
 - **flow** : le contenu est `flow.json`, une définition au format de l'éditeur de flows de poad, dont le `name` est
   égal à l'id.
-- **room** : un salon temps réel, copié tel quel dans `poad/rooms/<id>/` du projet. `index.ts` (obligatoire) exporte
-  par défaut une classe qui étend `DurableObject` et accepte les joueurs par `this.ctx.acceptWebSocket` ;
-  `room.toml` (facultatif) dit qui ouvre et qui rejoint (`create`, `join`, `max_players`) ; `client.ts` (facultatif)
-  est l'extrait à coller dans l'application (`poad.rooms.join('<id>', …)`), il ne part pas dans le projet. Dans
-  l'index : `content = { files: { "index.ts", "room.toml" }, client }`. `min_engine` : 0.93.130 au moins.
+- **room** : un salon temps réel, copié tel quel dans `poad/rooms/<id>/` du projet. **Sans code** (de préférence,
+  engine 0.93.131 au moins) : `room.toml` seul déclare les règles, l'état, les événements et leurs actions (format :
+  `infra/docs/rooms.md`, schéma `@poadio/app-core/schema/room.v1.json`). **En code** : `index.ts` exporte par défaut
+  une classe qui étend `DurableObject` et accepte les joueurs par `this.ctx.acceptWebSocket` ; `room.toml`
+  (facultatif) dit qui ouvre et qui rejoint (`create`, `join`, `max_players`). `client.ts` (facultatif) est l'extrait
+  à coller dans l'application (`poad.rooms.join('<id>', …)`), il ne part pas dans le projet. Dans l'index :
+  `content = { files: { "room.toml", "index.ts"? }, client }`. `min_engine` : 0.93.130 au moins (0.93.131 sans code).
 
 `min_engine` désigne la plus ancienne version d'engine qui sait se servir de l'élément. Un engine plus ancien ne le
 voit pas.

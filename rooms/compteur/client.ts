@@ -6,7 +6,7 @@ const poad = createClient(POAD_URL, ANON_KEY);
 const salon = poad.rooms.join('compteur', 'accueil');
 
 salon.on('message', (m) => {
-  if (m.type === 'valeur') afficherValeur(m.valeur);
+  if (m.type === 'valeur') afficherValeur(m.data);
 });
 salon.on('presence', { event: 'sync' }, () => afficherPresents(Object.keys(salon.presenceState()).length));
 salon.on('error', (e) => afficherErreur(e.message));

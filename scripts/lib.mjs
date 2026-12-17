@@ -10,9 +10,10 @@ const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 const ID_RE = /^[a-z][a-z0-9-]{0,62}$/;
 const COMMON = ['type', 'id', 'version', 'title', 'description', 'tags', 'min_engine', 'license'];
 const EXTRA = { page: ['preview', 'category', 'order', 'icon'], sql: ['kind'], flow: ['preview'], room: [] };
-// Un salon (poad/rooms/<nom>/) : index.ts obligatoire, room.toml et client.ts facultatifs. Mêmes règles que l'engine
-// (services/functions/src/rooms.ts) : nom, droits create/join, max_players ; la construction réelle est faite par
-// scripts/engine-check.mjs.
+// Un salon (poad/rooms/<nom>/) : en code (index.ts, room.toml facultatif pour les règles) ou sans code (room.toml seul,
+// engine 0.93.131 : état, événements, actions) ; client.ts facultatif. Mêmes règles que l'engine
+// (services/functions/src/rooms.ts) : nom, droits create/join, max_players ; la déclaration sans code et la
+// construction réelle sont vérifiées par l'engine (scripts/engine-check.mjs).
 export const ROOM_FILES = ['index.ts', 'room.toml', 'client.ts'];
 export const ROOM_RESERVED = ['api'];
 const ROOM_RULE_KEYS = ['create', 'join', 'max_players'];
@@ -47,6 +48,13 @@ export const roomRulesProblems = (text) => {
     }
   }
   return out;
+};
+
+const cmpSemver = (a, b) => {
+  const x = a.split('.').map(Number);
+  const y = b.split('.').map(Number);
+  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i];
+  return 0;
 };
 
 export const sha256 = (text) => createHash('sha256').update(text, 'utf8').digest('hex');
@@ -99,13 +107,17 @@ export const readItems = () => {
           for (const f of ROOM_FILES) if (existsSync(join(dir, f))) files[f] = readFileSync(join(dir, f), 'utf8');
           for (const [f, text] of Object.entries(files)) if (text.length > MAX_ROOM_FILE) p(`${f} : ${MAX_ROOM_FILE / 1024} Ko au plus`);
           const code = files['index.ts'];
-          if (code === undefined) p('index.ts : le code du salon est obligatoire');
-          else {
+          const nocode = code === undefined && files['room.toml'] !== undefined;
+          if (code === undefined && !nocode) p('index.ts (salon en code) ou room.toml (salon sans code) attendu');
+          else if (nocode) {
+            if (!/^\s*(\[\[state\]\]|\[on\]|\[\[on\.|\[stores\.|\[timers\.)/m.test(files['room.toml'])) p('room.toml : un salon sans code déclare un état ([[state]]) ou des événements ([on])');
+            if (SEMVER.test(m.min_engine ?? '') && cmpSemver(m.min_engine, '0.93.131') < 0) p('min_engine : 0.93.131 au moins pour un salon sans code');
+          } else {
             if (!/from\s+['"]cloudflare:workers['"]/.test(code) || !/export\s+default\s+class\s+\w*\s*extends\s+DurableObject\b/.test(code)) p('index.ts : export default class … extends DurableObject (import de cloudflare:workers)');
             if (!/this\.ctx\.acceptWebSocket\(/.test(code)) p('index.ts : les joueurs sont acceptés par this.ctx.acceptWebSocket(server)');
             if (/\bserver\.accept\(\)/.test(code)) p('index.ts : server.accept() cache le joueur à poad (présence, max_players) : this.ctx.acceptWebSocket(server)');
           }
-          if (files['room.toml'] !== undefined) for (const x of roomRulesProblems(files['room.toml'])) p(x);
+          if (files['room.toml'] !== undefined && !nocode) for (const x of roomRulesProblems(files['room.toml'])) p(x);
           if (files['client.ts'] !== undefined && !new RegExp(`rooms\\.join\\(\\s*['"]${d}['"]`).test(files['client.ts'])) p(`client.ts : poad.rooms.join('${d}', …) attendu`);
           const { 'client.ts': client, ...room } = files;
           content = { files: room, ...(client !== undefined ? { client } : {}) };
