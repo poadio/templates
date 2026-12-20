@@ -1,0 +1,16 @@
+{
+  "type": "flow",
+  "id": "a-chaque-ligne",
+  "version": 1,
+  "title": {
+    "fr": "À chaque nouvelle ligne ou modification",
+    "en": "On each new or changed row"
+  },
+  "description": {
+    "fr": "Lancé par la base : à chaque ligne ajoutée ou modifiée dans une table (public.demandes, à remplacer par la tienne), un e-mail part à l’équipe (variable ALERTE_EMAIL) avec la ligne, et dit s’il s’agit d’une création ou d’une modification.",
+    "en": "Started by the database: for each row inserted or updated in a table (public.demandes, replace it with yours), an e-mail goes to the team (ALERTE_EMAIL variable) with the row, saying whether it was created or changed."
+  },
+  "tags": ["base", "database", "table", "ligne", "row", "insert", "update", "déclencheur", "trigger", "e-mail"],
+  "min_engine": "0.92.0",
+  "license": "MIT"
+}

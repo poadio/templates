@@ -1,0 +1,49 @@
+{
+  "name": "a-chaque-ligne",
+  "title": "À chaque nouvelle ligne ou modification",
+  "steps": [
+    {
+      "id": "s1",
+      "name": "ligne",
+      "type": "trigger",
+      "trigger": { "kind": "database", "table": "public.demandes", "events": ["insert", "update"] },
+      "position": { "x": 0, "y": 0 }
+    },
+    {
+      "id": "s2",
+      "name": "nouvelle",
+      "type": "if",
+      "params": { "left": "{{ trigger.event }}", "op": "eq", "right": "db.insert" },
+      "position": { "x": 260, "y": 0 }
+    },
+    {
+      "id": "s3",
+      "name": "creation",
+      "type": "email",
+      "params": {
+        "to": "{{ vars.ALERTE_EMAIL }}",
+        "subject": "Nouvelle ligne dans {{ trigger.table }}",
+        "text": "Une ligne a été ajoutée :\n\n{{ trigger.record }}",
+        "tag": "base"
+      },
+      "position": { "x": 520, "y": -80 }
+    },
+    {
+      "id": "s4",
+      "name": "modification",
+      "type": "email",
+      "params": {
+        "to": "{{ vars.ALERTE_EMAIL }}",
+        "subject": "Ligne modifiée dans {{ trigger.table }}",
+        "text": "Avant :\n{{ trigger.old_record }}\n\nAprès :\n{{ trigger.record }}",
+        "tag": "base"
+      },
+      "position": { "x": 520, "y": 80 }
+    }
+  ],
+  "edges": [
+    { "from": "s1", "to": "s2" },
+    { "from": "s2", "port": "true", "to": "s3" },
+    { "from": "s2", "port": "false", "to": "s4" }
+  ]
+}
