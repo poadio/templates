@@ -71,7 +71,6 @@
         "h": 15,
         "props": {
           "view": "month",
-          "date": "2026-12-01",
           "frenchHolidays": true,
           "editable": true
         },

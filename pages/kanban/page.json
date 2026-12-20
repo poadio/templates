@@ -126,6 +126,18 @@
               "roles": [
                 "status"
               ]
+            },
+            {
+              "field": "echeance",
+              "roles": [
+                "end"
+              ]
+            },
+            {
+              "field": "responsable",
+              "roles": [
+                "resource"
+              ]
             }
           ]
         }

@@ -42,7 +42,8 @@ Champs propres à chaque type :
 - **page** : `category` (`data`, `steering`, `organization`, `content`, `account`, `system`), `order`, `icon`,
   `preview` (une capture `preview.png`, obligatoire). Le contenu est dans `page.json` : `{ page, rebind, fragment }`,
   avec les textes écrits `{ "fr": …, "en": … }`, uniquement des composants `@poadio/ui` et des stores locaux qui
-  portent des données d'exemple fictives.
+  portent des données d'exemple fictives. Aucune date écrite en dur dans un composant (un calendrier s'ouvre sur
+  aujourd'hui) : `checkPageTemplate` le refuse ; les dates des lignes d'exemple des stores restent permises.
 - **sql** : `kind` (`policy`, `view`, `function`, `query`). Le dossier contient `example.sql` (ce que l'utilisateur
   insère) et `test.sql` (des assertions pgTAP, avec les aides de poad : `create_user`, `act_as`, `table_has_rls`,
   `function_exposed`…).

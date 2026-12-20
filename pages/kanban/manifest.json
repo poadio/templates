@@ -1,7 +1,7 @@
 {
   "type": "page",
   "id": "kanban",
-  "version": 1,
+  "version": 2,
   "title": {
     "fr": "Kanban",
     "en": "Kanban"
@@ -22,7 +22,7 @@
     "project",
     "agile"
   ],
-  "min_engine": "0.92.0",
+  "min_engine": "0.93.158",
   "license": "MIT",
   "preview": "preview.png",
   "category": "organization",
